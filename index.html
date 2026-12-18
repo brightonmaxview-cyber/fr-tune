@@ -364,6 +364,24 @@ body.app .st{cursor:pointer}
 .sdl{margin:10px 0 12px;padding-left:22px;line-height:1.75;font-size:14px}
 .bk{font-size:11px;font-weight:700;color:#ffcf7a;border:1px solid #5a4316;background:#1c150a;border-radius:10px;padding:1px 8px}
 body.app .bk,body.app .gaugeonly{display:none!important}
+.bkn{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:9px 12px;border:1px solid #5a4316;background:#1c150a;border-radius:12px;color:#ffcf7a;font-size:13px;line-height:1.5}
+.bkn>b{flex:none;padding:2px 9px;border-radius:9px;background:#ffb020;color:#1c1204;font-size:12px}
+/* ---- app setup guide */
+.wzs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 14px}
+.wzs button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px;border:1px solid var(--line);border-radius:10px;background:#0d0d10;color:var(--dim);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.wzs b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);font:800 13px var(--num)}
+.wzs .ok{color:var(--txt)}.wzs .ok b{border-color:var(--ok);background:#0f2a18;color:var(--ok)}
+.wzs .on{border-color:var(--red2);color:#fff;background:#1a0a0d}.wzs .on b{border-color:var(--red2);background:var(--red);color:#fff}
+.wzh{font-size:18px;font-weight:800;margin:0 0 8px}
+.wzl{margin:0 0 12px;padding:0;list-style:none;counter-reset:w}
+.wzl li{position:relative;padding:8px 0 8px 34px;border-top:1px solid var(--line);line-height:1.6;font-size:14px}
+.wzl li::before{counter-increment:w;content:counter(w);position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:#1d1d24;font:700 12px/22px var(--num);text-align:center}
+.wzx{padding:10px 12px;border-radius:12px;margin:0 0 12px;font-size:14px;line-height:1.55}
+.wzx.ok{background:#0f2a18;border:1px solid #1d5a33;color:#7ff0a8}.wzx.warn{background:#17120a;border:1px solid #3a2a12;color:#ffcf7a}.wzx.info{background:#0e1820;border:1px solid #1d3a50;color:#9fdcff}
+.wzc{display:inline-block;font:800 16px var(--num);color:#fff;background:#18181d;border:1px solid var(--line2);border-radius:7px;padding:1px 8px}
+.wzk{text-align:center;margin-top:12px;font-size:13px}.wzk a{color:var(--dim)}
+.wzb{margin:0 0 12px}.wzl a{color:var(--cy)}
+.setst{margin-top:10px;display:grid;gap:4px;font-size:14px}.setst .ok{color:var(--ok)}.setst .no{color:var(--warn)}
 /* ---- opening screen (~2 s): the gauge needle sweeps like a car's self-test */
 #spl{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:radial-gradient(620px 380px at 50% 42%,rgba(232,32,44,.22),transparent 70%) #08080a;transition:opacity .4s,visibility .4s}
 #spl.out{opacity:0;visibility:hidden;pointer-events:none}
@@ -402,6 +420,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 </nav>
 <div class="st"><span class="dot" id="dot"></span><span id="stt">กำลังเชื่อมต่อ</span></div></header>
 <main id="main">
+<div class="bkn gaugeonly"><b>ระบบสำรอง</b><span class="grow">หน้าเว็บในเกจ · ระบบหลักคือแอป <b>FR TUNE</b> — สแกน QR ที่จอเกจ เมนู "เชื่อมต่อมือถือ"</span></div>
 <div class="nolink hide" id="noLink"><span class="grow">ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง</span><button class="b s" id="noLinkB">วิธีเชื่อมต่อ</button></div>
 
 <!-- ================= GAUGE ================= -->
@@ -550,9 +569,8 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <div class="card"><h2>ข้อมูลเกจ</h2><div class="dim" id="info">-</div></div>
 <div class="card"><h2>แอป FR TUNE</h2>
 <div class="dim" style="line-height:1.6">แอปเดียวใช้ได้ทั้งตอนไม่มีเกจ (จูนไฟล์ในมือถือ) และตอนต่อเกจ (ค่าสด · ไฟล์ใน SD · รหัสเสีย · ตั้งค่า) · ครั้งแรกต้องติดตั้งใบรับรองของเกจในมือถือ 1 ครั้ง</div>
-<div class="row" style="margin-top:8px"><button class="b r s apponly" id="lkOpen">🔗 เชื่อมต่อเกจ</button><a class="b s" id="caGet" href="/ca.crt">ติดตั้งใบรับรองเกจ</a><a class="b s" id="appGet" href="https://brightonmaxview-cyber.github.io/fr-tune/" target="_blank" rel="noopener">เปิดแอป (ต้องมีเน็ต ครั้งแรก)</a></div>
-<div class="dim" id="lkInfo" style="margin-top:6px"></div>
-<div class="gaugeonly" style="margin-top:8px;font-size:13px;color:#ffcf7a">หน้านี้เป็นระบบสำรอง (หน้าเว็บในเกจ) · แนะนำใช้แอป FR TUNE — สแกน QR ที่จอเกจ เมนู "เชื่อมต่อมือถือ"</div></div>
+<div class="row" style="margin-top:8px"><button class="b r s apponly" id="lkOpen">📋 คู่มือตั้งค่า / เชื่อมต่อเกจ</button><a class="b s" id="caGet" href="/ca.crt">ติดตั้งใบรับรองเกจ</a><a class="b s" id="appGet" href="https://brightonmaxview-cyber.github.io/fr-tune/" target="_blank" rel="noopener">เปิดแอป (ต้องมีเน็ต ครั้งแรก)</a></div>
+<div class="setst apponly" id="lkInfo"></div></div>
 </div>
 </div>
 </section>
@@ -668,19 +686,13 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
  <div class="note">ถ้าหน้าเกจไม่ขึ้นไฟล์: กด "บันทึกลงมือถือแทน" แล้วเปิด <b>192.168.4.1</b> ใน Safari / Chrome → ห้องจูน → ไฟล์ → ⬆ อัปโหลดลง SD</div>
 </div></div>
 
-<!-- app: connect to the gauge over https (its own certificate, installed once) -->
+<!-- app: setup guide, 4 steps (install app → gauge Wi-Fi → certificate → test); remembers what is done -->
 <div class="mod" id="mLink"><div class="mb">
- <div class="mh2">🔗 เชื่อมต่อเกจ<button class="b s" data-close>✕</button></div>
- <div class="msg" id="lkSt" style="margin:0 0 4px"></div>
- <ol class="sdl">
-  <li>เปิดกุญแจรถ ให้เกจติด แล้วต่อ <b>Wi-Fi ของเกจ</b> ที่มือถือ</li>
-  <li><b>ครั้งแรกครั้งเดียว:</b> ติดตั้งใบรับรองของเกจ<br><a class="b s r" id="lkCa" href="http://192.168.4.1/ca.crt" target="_blank" rel="noopener">ติดตั้งใบรับรอง</a>
-   <div class="dim" style="line-height:1.6;margin-top:6px"><b>iPhone:</b> กด อนุญาต → เปิด การตั้งค่า → <i>ดาวน์โหลดโปรไฟล์แล้ว</i> → ติดตั้ง → แล้วไปที่ ทั่วไป → เกี่ยวกับ → <i>การตั้งค่าความเชื่อถือใบรับรอง</i> → เปิด "FEEL RACING Smart Gauge CA"<br>
-   <b>Android:</b> การตั้งค่า → ความปลอดภัย → การเข้ารหัสและข้อมูลเข้าสู่ระบบ → ติดตั้งใบรับรอง → <i>ใบรับรอง CA</i> → เลือกไฟล์ FeelRacingGauge.crt</div></li>
-  <li>ทดสอบ: <a class="b s" href="https://192.168.4.1/" target="_blank" rel="noopener">เปิดหน้าทดสอบ</a> ต้องขึ้น ✓ "https ใช้งานได้"</li>
-  <li>กลับมาที่แอป — แอปต่อเกจให้เองภายในไม่กี่วินาที (Chrome อาจถามขอเข้าถึงอุปกรณ์ในเครือข่าย → อนุญาต)</li>
- </ol>
- <div class="note">ใบรับรองนี้รับรองได้แค่เกจ (192.168.4.1) เท่านั้น ไม่มีผลกับเว็บอื่น · เปลี่ยนเกจตัวใหม่ต้องติดตั้งอีกครั้ง · ถ้าลิงก์ไม่ขึ้น ให้เปิด Safari / Chrome แล้วพิมพ์ <b>192.168.4.1/ca.crt</b> · หน้าเว็บเกจเดิม <b>192.168.4.1</b> ยังใช้ได้เสมอ</div>
+ <div class="mh2">📋 ตั้งค่าแอปกับเกจ<button class="b s" data-close>✕</button></div>
+ <div class="wzs" id="wzS"></div>
+ <div id="wzB"></div>
+ <div class="row wzn"><button class="b s" id="wzP">‹ ย้อนกลับ</button><span class="grow"></span><button class="b r" id="wzN">ถัดไป ›</button></div>
+ <div class="wzk" id="wzK"><a href="#" id="wzSkip">ข้ามไปก่อน — ใช้จูนไฟล์ในมือถืออย่างเดียว</a></div>
 </div></div>
 
 <!-- gauge: a BIN that came from the tune app -->
@@ -1974,10 +1986,10 @@ $('#gSpan').onchange=gDraw;
 function appInit(){
  document.body.classList.add('app');
  $('#stt').textContent='ไม่ได้ต่อเกจ';$('#binInT').textContent='📂 เพิ่มไฟล์จากมือถือ';$('#binHd').textContent='ในมือถือ (แอป)';
- $('#caGet').href=GAUGE+'/ca.crt';$('#caGet').target='_blank';$('#lkCa').href=GAUGE+'/ca.crt';
+ $('#caGet').href=GAUGE+'/ca.crt';$('#caGet').target='_blank';
  $('.st').onclick=linkWin;$('#noLinkB').onclick=linkWin;$('#lkOpen').onclick=linkWin;
  setInterval(linkTry,3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)linkTry();});
- linkShow();linkTry();
+ linkShow();linkTry();wzInit();
  $('#xdfNote').textContent='XDF ที่เลือกจะถูกเก็บไว้ในแอป และเปิดให้เองครั้งต่อไป';
  $('#svNote').textContent='ส่งเข้าเกจตอนเปิดกุญแจ แล้วอัดลงกล่องที่จอเกจ เมนู "อัดไฟล์ ECU"';
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(e){}
@@ -1988,10 +2000,10 @@ let linkBusy=false;
 async function linkTry(){
  if(!APP||LINK||linkBusy||document.hidden)return;linkBusy=true;
  try{const r=await gFetch('/cfg',null,4000,true);if(r.ok){const c=await r.json();cfg={...cfg,...c};linkUp(c);}}catch(e){}
- linkBusy=false;
+ linkBusy=false;if(!LINK&&wzOn()){wzTry++;wzDraw();}
 }
 function linkUp(c){
- LINK=true;pollFail=0;document.body.classList.add('linked');store('gaugeCa',c.ca||'');
+ LINK=true;pollFail=0;document.body.classList.add('linked');store('gaugeCa',c.ca||'');store('linkedAt',Date.now());if(wzOn())wzI=3;
  linkShow();showLive();tMsg('ต่อเกจแล้ว ✓','ok');
  postJ('/api/time',{t:Math.floor(Date.now()/1000)}).catch(()=>{});   // keeps the gauge's certificate young
  if($('#mFile').classList.contains('on'))loadSd();
@@ -2004,11 +2016,76 @@ function unlink(){
 function linkShow(){
  if(!APP)return;
  $('#noLink').classList.toggle('hide',LINK||tab==='tune');
- const ca=load('gaugeCa','');
- say('#lkSt',LINK?'ต่อเกจแล้ว ✓'+(ca?' · ใบรับรอง '+ca:''):'ยังไม่ได้ต่อเกจ — แอปลองต่อให้ทุก 3 วินาที',LINK?'ok':'warn');
- $('#lkInfo').textContent=LINK?'ต่อเกจอยู่ ✓'+(ca?' · ใบรับรองเกจ '+ca:''):'ยังไม่ได้ต่อเกจ';
+ const at=load('linkedAt',0),cert=load('certAt',0),d=at?new Date(at):null,
+  row=(ok,a,b)=>'<div class="'+(ok?'ok':'no')+'">'+(ok?'✓ '+a:'• '+b)+'</div>';
+ $('#lkInfo').innerHTML=row(isInst(),'ติดตั้งแอปแล้ว','ยังไม่ได้ติดตั้งแอป (เปิดอยู่ในเบราว์เซอร์)')+
+  row(at,'ใบรับรองเกจใช้ได้แล้ว',cert?'กดโหลดใบรับรองแล้ว แต่ยังต่อเกจไม่สำเร็จ':'ยังไม่ได้ติดตั้งใบรับรองเกจ')+
+  row(LINK,'ต่อเกจอยู่ตอนนี้','ยังไม่ได้ต่อเกจ'+(d?' · ต่อสำเร็จล่าสุด '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' '+d.toTimeString().slice(0,5):''));
+ wzDraw();
 }
-function linkWin(){linkShow();mod('#mLink',true);linkTry();}
+function linkWin(){wzOpen();linkTry();}
+/* ---- setup guide (app): ① install app ② gauge Wi-Fi ③ certificate ④ test — what is done is remembered */
+const UA=navigator.userAgent,OS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(UA)?'and':'pc';
+function isInst(){return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;}
+let wzI=0,wzTry=0,instEv=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;wzDraw();});
+addEventListener('appinstalled',()=>{instEv=null;linkShow();});
+const wzOn=()=>$('#mLink').classList.contains('on');
+function wzDone(i){const ever=!!load('linkedAt',0);return i===0?isInst():i===1?LINK||ever:i===2?ever:LINK;}
+function wzFirst(){if(load('linkedAt',0))return LINK?3:1;for(let i=0;i<4;i++)if(!wzDone(i))return i;return 3;}
+function wzOpen(i){wzI=i==null?wzFirst():i;wzTry=0;mod('#mLink',true);wzDraw();}
+function wzInit(){
+ $('#wzP').onclick=()=>{if(wzI>0){wzI--;wzDraw();}};
+ $('#wzN').onclick=()=>{if(wzI<3){wzI++;wzTry=0;wzDraw();if(wzI===3)linkTry();}else if(LINK)mod('#mLink',false);else{wzTry=0;linkTry();wzDraw();}};
+ $('#wzSkip').onclick=e=>{e.preventDefault();store('setupSkip',1);mod('#mLink',false);};
+ $('#wzS').onclick=e=>{const b=e.target.closest('button');if(b){wzI=+b.dataset.i;wzDraw();if(wzI===3)linkTry();}};
+ $('#wzB').addEventListener('click',e=>{
+  if(e.target.closest('#wzCa')){store('certAt',Date.now());setTimeout(linkShow,500);}
+  if(e.target.closest('#wzInst')&&instEv){instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;linkShow();});}
+ });
+ if(!load('linkedAt',0)&&!load('setupSkip',0))setTimeout(()=>{if(!LINK)wzOpen();},2300);   // first time: open right after the opening screen
+}
+function wzDraw(){
+ if(!$('#wzS')||!wzOn())return;
+ const N=['แอป','Wi-Fi เกจ','ใบรับรอง','ทดสอบ'],ios=OS==='ios',and=OS==='and';
+ $('#wzS').innerHTML=N.map((n,i)=>'<button data-i="'+i+'" class="'+(i===wzI?'on ':'')+(wzDone(i)?'ok':'')+'"><b>'+(wzDone(i)?'✓':i+1)+'</b>'+n+'</button>').join('');
+ const li=a=>'<ol class="wzl">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>',box=(c,t)=>'<div class="wzx '+c+'">'+t+'</div>';
+ let h='';
+ if(wzI===0){
+  h='<div class="wzh">① ติดตั้งแอปลงมือถือ</div>';
+  if(isInst())h+=box('ok','✓ ติดตั้งแอปแล้ว — ครั้งต่อไปเปิดจากไอคอน <b>FR TUNE</b> ได้เลย ไม่ต้องมีเน็ต');
+  else{
+   h+=box('info','ตอนนี้เปิดอยู่ในเบราว์เซอร์ · ติดตั้งครั้งเดียว ใช้ได้แม้ไม่มีเน็ต');
+   if(instEv)h+='<div class="wzb"><button class="b r" id="wzInst">📲 ติดตั้งแอป</button></div>';
+   h+=ios?li(['เปิดหน้านี้ด้วย <b>Safari</b> (ถ้าเปิดจาก LINE / Facebook ให้กด ⋯ › เปิดใน Safari)','กดปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรขึ้น) ที่แถบล่าง','เลื่อนหา <b>เพิ่มไปยังหน้าจอโฮม</b> › กด <b>เพิ่ม</b>','ปิดหน้านี้ แล้วเปิดแอป <b>FR TUNE</b> จากหน้าจอโฮม — แอปจะพาทำขั้นต่อไป'])
+    :and?li(['กด <b>⋮</b> มุมขวาบนของ Chrome','เลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b>','เปิดแอป <b>FR TUNE</b> จากหน้าจอ — แอปจะพาทำขั้นต่อไป'])
+    :li(['กดไอคอนติดตั้ง ⊕ ที่ช่องที่อยู่ของ Chrome / Edge','หรือใช้ในเบราว์เซอร์ต่อไปก็ได้ กด ถัดไป']);
+  }
+ }else if(wzI===1){
+  h='<div class="wzh">② ต่อ Wi-Fi ของเกจ</div>';
+  if(LINK)h+=box('ok','✓ ต่อเกจอยู่ตอนนี้');
+  h+=li(['เปิดกุญแจรถ ให้เกจติด','ที่เกจ: เมนู › <b>เชื่อมต่อมือถือ</b> › เปิดสวิตช์ Wi-Fi',
+   'ที่มือถือ: ตั้งค่า › Wi-Fi › เลือก <span class="wzc">FeelRacing</span><br>รหัส <span class="wzc">12345678</span> <span class="dim">(ดูได้ที่จอเกจ)</span>',
+   ios?'ถ้าขึ้น <i>ไม่มีการเชื่อมต่ออินเทอร์เน็ต</i> — ไม่เป็นไร ใช้ต่อได้':and?'ถ้าขึ้น <i>Wi-Fi นี้ไม่มีอินเทอร์เน็ต</i> — กด <b>เชื่อมต่อต่อไป / ใช่</b>':'ถ้าขึ้น ไม่มีอินเทอร์เน็ต — ไม่เป็นไร ใช้ต่อได้']);
+ }else if(wzI===2){
+  h='<div class="wzh">③ ติดตั้งใบรับรองของเกจ <span class="dim">(ครั้งเดียว)</span></div>';
+  if(wzDone(2))h+=box('ok','✓ ใบรับรองใช้ได้แล้ว ไม่ต้องทำซ้ำ (เปลี่ยนเกจตัวใหม่ค่อยทำอีกครั้ง)');
+  else h+=box('info','ต้องต่อ Wi-Fi ของเกจอยู่ก่อน แล้วกดปุ่มนี้'+(load('certAt',0)?' · <b>กดไปแล้ว</b> — ทำตามข้อด้านล่างให้ครบ':''));
+  h+='<div class="wzb"><a class="b r" id="wzCa" href="'+GAUGE+'/ca.crt" target="_blank" rel="noopener">⬇ โหลดใบรับรองจากเกจ</a></div>';
+  h+=ios?li(['กด <b>อนุญาต</b> › ปิด','เปิด <b>ตั้งค่า</b> › แตะ <b>ดาวน์โหลดโปรไฟล์แล้ว</b> (บนสุด) › <b>ติดตั้ง</b> › ใส่รหัสเครื่อง › ติดตั้ง','ตั้งค่า › ทั่วไป › เกี่ยวกับ › <b>การตั้งค่าความเชื่อถือใบรับรอง</b> (ล่างสุด) › เปิดสวิตช์ <b>FEEL RACING</b>','กลับมาที่แอป แล้วกด ถัดไป'])
+   :and?li(['ไฟล์ <b>FeelRacingGauge.crt</b> จะถูกโหลดลงเครื่อง','เปิด <b>ตั้งค่า</b> › ค้นหาคำว่า <b>ใบรับรอง CA</b><br><span class="dim">(หรือ ความปลอดภัย › การเข้ารหัสและข้อมูลเข้าสู่ระบบ › ติดตั้งใบรับรอง › ใบรับรอง CA)</span>','กด <b>ติดตั้งต่อไป</b> › เลือกไฟล์ FeelRacingGauge.crt','กลับมาที่แอป แล้วกด ถัดไป'])
+   :li(['เปิดไฟล์ที่โหลดมา › <b>Install Certificate</b>','เลือกเก็บใน <b>Trusted Root Certification Authorities</b>','กลับมาที่แอป แล้วกด ถัดไป']);
+  h+='<div class="dim" style="font-size:13px">ใบรับรองนี้ใช้ได้กับเกจ (192.168.4.1) เท่านั้น ไม่มีผลกับเว็บอื่น · ถ้าปุ่มไม่โหลด เปิด Safari / Chrome แล้วพิมพ์ <b>192.168.4.1/ca.crt</b></div>';
+ }else{
+  h='<div class="wzh">④ ทดสอบการเชื่อมต่อ</div>';
+  if(LINK)h+=box('ok','<b style="font-size:17px">✓ ต่อเกจสำเร็จ พร้อมใช้งาน</b><br>ครั้งต่อไป: แค่ต่อ Wi-Fi ของเกจ แล้วเปิดแอป — แอปต่อให้เอง');
+  else h+=box('warn','กำลังค้นหาเกจ...'+(wzTry?' (ลองแล้ว '+wzTry+' ครั้ง)':''))+(wzTry>=2?'<div class="dim" style="margin:0 0 6px">ยังไม่เจอ ลองเช็ค:</div>'+li(['มือถือต่อ Wi-Fi <b>FeelRacing</b> อยู่ (ขั้นที่ ②)','ติดตั้งใบรับรอง และเปิดความเชื่อถือแล้ว (ขั้นที่ ③)','ถ้ามือถือถามขอเข้าถึง <i>อุปกรณ์ในเครือข่าย</i> — กด <b>อนุญาต</b>','ลองเปิด <a href="https://192.168.4.1/" target="_blank" rel="noopener">https://192.168.4.1</a> ถ้าขึ้น ✓ แปลว่าใบรับรองใช้ได้']):'');
+ }
+ $('#wzB').innerHTML=h;
+ $('#wzP').disabled=wzI===0;
+ $('#wzN').textContent=wzI<3?'ถัดไป ›':LINK?'เริ่มใช้งาน ✓':'ลองอีกครั้ง';
+ $('#wzK').classList.toggle('hide',!!load('linkedAt',0));
+}
 // app side: the link to the gauge page carries the saved file
 async function sendWin(n){
  const a=$('#sdGo');a.classList.add('dis');a.removeAttribute('href');$('#sdName').textContent=n;$('#sdDl').onclick=null;
