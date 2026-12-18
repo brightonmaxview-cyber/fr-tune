@@ -432,6 +432,50 @@ body.app .bk,body.app .gaugeonly{display:none!important}
 .sp-l i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--red2));box-shadow:0 0 8px var(--red2);animation:spL 1.85s ease-out forwards}
 @keyframes spL{to{width:100%}}
 @media(prefers-reduced-motion:reduce){.sp-a,.sp-n,.sp-l i{animation:none}.sp-l i{width:100%}#spl,.sp-in{transition:none}}
+/* ---- app: sign-in steps (first open) ① account ② my gauge ③ start */
+#gate{position:fixed;inset:0;z-index:90;overflow:auto;display:none;padding:max(16px,env(safe-area-inset-top)) 16px 30px;background:radial-gradient(700px 420px at 50% -120px,rgba(232,32,44,.22),transparent 70%) #08080a}
+#gate.on{display:block;animation:fi .25s ease}
+.gt{max-width:420px;margin:0 auto}
+.gt .gb{display:flex;justify-content:center;margin:16px 0 4px}
+.gsteps{display:flex;gap:6px;margin:14px 0 18px}
+.gsteps span{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--dim);padding-top:8px;border-top:3px solid #24242b}
+.gsteps span.on{color:#fff;border-color:var(--red2)}.gsteps span.ok{color:var(--ok);border-color:var(--ok)}
+.gh{font-size:22px;font-weight:900;margin:4px 0 6px}
+.gp{color:var(--dim);font-size:14px;line-height:1.6;margin-bottom:14px}
+.gf label{display:block;font-size:13px;color:var(--dim);margin:12px 0 5px;font-weight:700}
+.gf input{width:100%;padding:12px;font-size:16px}
+.gbtn{width:100%;padding:14px!important;font-size:16px!important;margin-top:10px}
+.gl{display:grid;gap:8px;margin:6px 0 16px}
+.gl div{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0d0d10;font-size:14px}
+.gl b{font-size:18px;width:26px;text-align:center}
+.glink{display:block;text-align:center;margin-top:14px;color:var(--dim);font-size:13.5px;background:none;border:0;width:100%;cursor:pointer;text-decoration:underline;font-family:inherit}
+.gbox{padding:11px 13px;border-radius:12px;font-size:14px;line-height:1.55;margin:8px 0}
+.gbox.ok{background:#0b1f13;border:1px solid #1d5a35;color:#9ff0bd}.gbox.warn{background:#17120a;border:1px solid #3a2a12;color:#ffcf7a}
+.gspin{width:38px;height:38px;margin:26px auto;border-radius:50%;border:4px solid #24242b;border-top-color:var(--red2);animation:gsp 1s linear infinite}
+@keyframes gsp{to{transform:rotate(360deg)}}
+/* ---- app: chat button in the top bar, announcements, contacts, chat */
+.hb{position:relative;display:none;align-items:center;justify-content:center;width:36px;height:30px;border:1px solid var(--line);border-radius:16px;background:#121216;color:#fff;font-size:15px;cursor:pointer;flex:none}
+body.app.acin .hb{display:inline-flex}
+.hb i{position:absolute;top:-5px;right:-5px;min-width:17px;height:17px;border-radius:9px;background:var(--red);font:700 10.5px/17px var(--num);font-style:normal;padding:0 4px;box-shadow:0 0 8px var(--red2)}
+.nws{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:11px 13px;border-radius:12px;border:1px solid #23324a;background:#0c1320;color:#cfe3ff;font-size:14px;line-height:1.5}
+.nws.k1{border-color:#4a3a10;background:#17120a;color:#ffe2a8}.nws.k2{border-color:#5a1d25;background:#1c0a0d;color:#ffc6cb}
+.nws .grow{min-width:0;white-space:pre-wrap;word-break:break-word}.nws .grow b{display:block;color:#fff;font-size:15px;white-space:normal}
+.nws a{color:inherit;font-weight:800}.nws small{display:block;opacity:.6;font-size:11px;margin-top:3px;white-space:normal}
+.nws button{background:none;border:0;color:inherit;font-size:16px;cursor:pointer;padding:0 2px;opacity:.7}
+.nl .nws{margin-bottom:8px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.ctl a,.ctl div{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line2);border-radius:11px;background:#0d0d10;color:#fff;text-decoration:none;font-size:13px;min-width:0}
+.ctl span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--dim)}.ctl span b{display:block;color:#fff;font-size:14px}
+.ctl em{font-style:normal;font-size:20px;flex:none}
+#mChat .mb{display:flex;flex-direction:column;height:min(660px,92vh);padding:12px}
+.cmsgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:8px 2px;min-height:0}
+.cm{max-width:82%;padding:8px 11px;border-radius:14px;font-size:14.5px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.cm.u{align-self:flex-end;background:var(--red);border-bottom-right-radius:4px}
+.cm.a{align-self:flex-start;background:#1d1d23;border:1px solid var(--line2);border-bottom-left-radius:4px}
+.cm small{display:block;font-size:10.5px;opacity:.7;margin-top:2px}
+.cday{align-self:center;font-size:11.5px;color:var(--dim);margin:6px 0;text-align:center}
+.cin{display:flex;gap:8px;margin-top:8px;align-items:flex-end}
+.cin textarea{flex:1;min-height:44px;max-height:120px;resize:none;background:#0a0a0c;color:#fff;border:1px solid var(--line2);border-radius:12px;padding:10px;font:inherit;font-size:16px}
 </style></head><body>
 <div id="spl" aria-hidden="true"><div class="sp-in">
 <svg class="sp-g" viewBox="0 0 120 120"><defs><linearGradient id="spG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e8202c"/><stop offset="1" stop-color="#ff7a40"/></linearGradient></defs>
@@ -441,6 +485,11 @@ body.app .bk,body.app .gaugeonly{display:none!important}
 <div class="sp-s" id="splS">FR TUNE</div>
 <div class="sp-l"><i></i></div>
 </div></div>
+<div id="gate" class="apponly"><div class="gt">
+ <div class="gb"><div class="brand sp-b"><i></i><b>FEEL <em>RACING</em></b></div></div>
+ <div class="gsteps" id="gSt"><span>① บัญชี</span><span>② เกจของฉัน</span><span>③ เริ่มใช้งาน</span></div>
+ <div id="gBody"></div>
+</div></div>
 <script>(function(){var s=document.getElementById('spl'),a=location.protocol==='https:'||/[?&]pwa(&|$)/.test(location.search),r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.getElementById('splS').textContent=a?'FR TUNE · แอปจูนเครื่อง':'ระบบสำรอง · หน้าเว็บในเกจ';
 setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},450);},r?900:2000);})();</script>
@@ -448,10 +497,11 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <nav id="nav">
 <button data-t="dash" class="on">เกจ</button><button data-t="tune">ห้องจูน</button><button data-t="afr">เก็บ AFR<span class="rd hide" id="capDot"></span></button><button data-t="graph">กราฟ</button><button data-t="dtc">รหัสเสีย<span class="bd hide" id="dtcBd"></span></button><button data-t="set">ตั้งค่า</button>
 </nav>
-<div class="st"><span class="dot" id="dot"></span><span id="stt">กำลังเชื่อมต่อ</span></div></header>
+<div class="st"><span class="dot" id="dot"></span><span id="stt">กำลังเชื่อมต่อ</span></div><button class="hb" id="chatB" title="แชทกับร้าน" aria-label="แชทกับร้าน">💬<i class="hide" id="chatBd"></i></button></header>
 <main id="main">
 <div class="bkn gaugeonly"><b>ระบบสำรอง</b><span class="grow">หน้าเว็บในเกจ · ระบบหลักคือแอป <b>FR TUNE</b> — สแกน QR ที่จอเกจ เมนู "เชื่อมต่อมือถือ"</span></div>
 <div class="nolink hide" id="noLink"><span class="grow">ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง</span><button class="b s" id="noLinkB">วิธีเชื่อมต่อ</button></div>
+<div id="newsTop" class="apponly"></div>
 
 <!-- ================= GAUGE ================= -->
 <section id="dash" class="on">
@@ -600,16 +650,18 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <div class="card"><h2>ข้อมูลเกจ</h2><div class="dim" id="info">-</div></div>
 <div class="card apponly" id="acCard"><h2>บัญชีของฉัน <span class="r dim" id="acState"></span></h2>
 <div id="acOut">
-<div class="dim" style="margin-bottom:8px">เข้าสู่ระบบเพื่อรับอัปเดตของเกจคุณ และคุยกับแอดมิน (ต้องมีอินเทอร์เน็ต)</div>
-<div class="kv" style="grid-template-columns:auto 1fr"><span class="l">อีเมล</span><input id="acEm" type="email" autocomplete="email" inputmode="email"><span class="l">รหัสผ่าน</span><input id="acPw" type="password" autocomplete="current-password" placeholder="6 ตัวขึ้นไป"></div>
-<div class="row" style="margin-top:10px"><button class="b r" id="acIn1">เข้าสู่ระบบ</button><button class="b" id="acNew">สมัครใหม่</button><button class="b s o" id="acFor">ลืมรหัสผ่าน</button></div>
+<div class="dim" style="margin-bottom:8px">ยังไม่ได้เข้าสู่ระบบ — เข้าสู่ระบบเพื่อรับอัปเดตของเกจ ประกาศจากร้าน และแชทกับร้าน (ต้องมีอินเทอร์เน็ต)</div>
+<button class="b r" id="acGate">เข้าสู่ระบบ / สมัครสมาชิก</button>
 </div>
 <div id="acIn" class="hide">
 <div id="acMe" style="font-weight:800"></div>
 <div class="dim" id="acG" style="margin-top:6px;line-height:1.6"></div>
-<div class="row" style="margin-top:10px"><button class="b s o" id="acOutB">ออกจากระบบ</button></div>
+<div class="kv" style="grid-template-columns:auto 1fr;margin-top:10px"><span class="l">ชื่อ</span><input id="acName" maxlength="60" autocomplete="name" placeholder="ชื่อที่ให้ร้านเรียก"><span class="l">เบอร์โทร</span><input id="acPhone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="ไม่บังคับ"></div>
+<div class="row" style="margin-top:10px"><button class="b s" id="acSave">บันทึกข้อมูล</button><button class="b s o" id="acOutB">ออกจากระบบ</button></div>
 </div>
-<div class="msg" id="acMsg"></div></div><div class="card apponly" id="fwCard"><h2>อัปเดตเกจ (สาย USB)</h2>
+<div class="msg" id="acMsg"></div></div>
+<div class="card apponly" id="ctCard"><h2>ติดต่อร้าน <span class="r"><button class="b s r" id="ctChat">💬 แชทกับร้าน</button></span></h2><div class="ctl" id="ctList"><div class="dim">ยังไม่มีข้อมูล (ต้องต่ออินเทอร์เน็ตครั้งแรก)</div></div></div>
+<div class="card apponly" id="nwCard"><h2>ประกาศจากร้าน</h2><div class="nl" id="nwList"><div class="dim">ยังไม่มีประกาศ</div></div></div><div class="card apponly" id="fwCard"><h2>อัปเดตเกจ (สาย USB)</h2>
 <div class="dim" id="fwInfo">ใช้คอมพิวเตอร์ เปิดแอปนี้ด้วย Chrome หรือ Edge แล้วเสียบสาย USB เข้าเกจ</div>
 <div class="row" style="margin-top:8px"><button class="b r" id="fwGo">🔌 เสียบสายแล้ว — อัปเดตเกจ</button></div>
 <div class="bar" id="fwBar"><i></i></div><div class="msg" id="fwMsg"></div>
@@ -748,6 +800,15 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
  <div class="wzk" id="wzK"><a href="#" id="wzSkip">ข้ามไปก่อน — ใช้จูนไฟล์ในมือถืออย่างเดียว</a></div>
 </div></div>
 
+<!-- app: chat with the shop (Firebase chats/{uid}) -->
+<div class="mod" id="mChat"><div class="mb">
+ <div class="mh2">💬 แชทกับร้าน FEEL RACING<button class="b s" data-close>✕</button></div>
+ <div class="dim" style="font-size:12px">ต้องมีอินเทอร์เน็ต · ร้านจะตอบกลับในแชทนี้ (มีจุดแดงที่ปุ่ม 💬 เมื่อร้านตอบ)</div>
+ <div class="cmsgs" id="chList"></div>
+ <div class="cin"><textarea id="chTx" maxlength="1000" rows="1" placeholder="พิมพ์ข้อความ..."></textarea><button class="b r" id="chGo">ส่ง</button></div>
+ <div class="msg" id="chMsg"></div>
+</div></div>
+
 <!-- gauge: a BIN that came from the tune app -->
 <div class="mod" id="mRecv"><div class="mb">
  <div class="mh2">📥 รับไฟล์จากแอปจูน<button class="b s" data-close>✕</button></div>
@@ -761,7 +822,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <script>
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function say(id,t,c){const e=$(id);e.textContent=t;e.className='msg '+(c||'');}
 function bar(id,p){const b=$(id);if(p==null){b.style.display='none';return}b.style.display='block';b.firstElementChild.style.width=p+'%';}
 /* ---- talking to the gauge ----
@@ -1994,63 +2055,173 @@ async function fwUpdate(){
 }
 $('#fwGo').onclick=fwUpdate;
 
-/* ================= บัญชีลูกค้า (Firebase: login, เกจของฉัน, ออนไลน์) — admin: github.io/fr-admin ================= */
+/* ================= บัญชีลูกค้า (Firebase) — admin: github.io/fr-admin =================
+   first open of the app: sign-in steps (#gate) ① account ② my gauge ③ start.
+   "my gauge" comes from the account (users/{uid}/gauges, linkedAt): after a new phone / a new install
+   the app knows the gauge was set up before and does not ask for the setup again.
+   then: presence (lastSeen), my gauge → account, feature unlocks, announcements (news), contacts, chat */
 const FB_CFG={apiKey:"AIzaSyBeKr6IK9geMM11IB9GLbQ-r_D_KMdLhnA",authDomain:"admin-feelracing.firebaseapp.com",projectId:"admin-feelracing",storageBucket:"admin-feelracing.firebasestorage.app",messagingSenderId:"1002926383533",appId:"1:1002926383533:web:46b5906edac34263b0c124"};
 const FBV='10.12.2';
-let FB=null,fbUser=null,fbLoading=null;
+let FB=null,fbUser=null,fbLoading=null,fbKnown=false;   // fbKnown: Firebase has said who is signed in
+const tms=t=>t&&t.toMillis?t.toMillis():0;
 function fbInit(){
  if(FB)return Promise.resolve(FB);if(fbLoading)return fbLoading;
  const B='https://www.gstatic.com/firebasejs/'+FBV+'/';
  fbLoading=Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]).then(([a,au,fs])=>{
   const app=a.initializeApp(FB_CFG),auth=au.getAuth(app);auth.languageCode='th';
   FB={au,fs,auth,db:fs.getFirestore(app)};
-  au.onAuthStateChanged(auth,u=>{fbUser=u;acShow();if(u){acPing(true);acSync();acLic();}fwLoad();});
+  au.onAuthStateChanged(auth,u=>{
+   const was=fbUser&&fbUser.uid;fbUser=u;fbKnown=true;
+   if(u)store('acUser',{uid:u.uid,email:u.email||''});else{['acUser','linkSent','acProf'].forEach(k=>localStorage.removeItem(k));}
+   if(!u||was!==u.uid)chatStop();
+   acShow();
+   if(u){acPing(true);acSync();acLic();chatWatch();acRestore().then(r=>{if(gate.step==='check')gateDecide(r);else acAutoSetup(r);});}
+   newsLoad();ctLoad();fwLoad();gateAuto();});
   return FB;}).catch(e=>{fbLoading=null;throw e;});
  return fbLoading;}
-const AC_ERR={'auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/wrong-password':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ยังไม่มีบัญชีนี้ — กด สมัครใหม่',
+const AC_ERR={'auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/wrong-password':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ยังไม่มีบัญชีนี้ — กด สมัครสมาชิกใหม่',
  'auth/email-already-in-use':'อีเมลนี้สมัครแล้ว — กด เข้าสู่ระบบ','auth/weak-password':'รหัสผ่านต้องมี 6 ตัวขึ้นไป','auth/invalid-email':'อีเมลไม่ถูกต้อง','auth/missing-password':'ใส่รหัสผ่าน',
- 'auth/too-many-requests':'ลองผิดหลายครั้ง — รอสักครู่แล้วลองใหม่','auth/network-request-failed':'ต่ออินเทอร์เน็ตไม่ได้ — ถ้าต่อ Wi-Fi เกจอยู่ ให้สลับไปใช้เน็ตมือถือก่อน'};
-const acErr=e=>AC_ERR[e&&e.code]||('ไม่สำเร็จ'+(e&&e.code?' ('+e.code+')':''));
-function acShow(){
- $('#acOut').classList.toggle('hide',!!fbUser);$('#acIn').classList.toggle('hide',!fbUser);
- $('#acState').textContent=fbUser?'● เข้าสู่ระบบแล้ว':'';
- if(!fbUser)return;
- $('#acMe').textContent=fbUser.email;
- const g=acGaugeLocal(),fl=g?featList(g.lic):'',pd=licPending();$('#acG').innerHTML=g?`เกจของฉัน: <b>#${g.serial||'-'}</b> · รหัส ${esc(g.id.toUpperCase())} · FW ${esc(g.fw||'-')}`+(fl?'<br>ฟีเจอร์พิเศษ: <b style="color:#2fd36b">'+esc(fl)+'</b>':'')+(pd&&pd.id===g.id?'<br><b style="color:#ffb020">★ มีฟีเจอร์ใหม่จากแอดมิน — ต่อ Wi-Fi เกจแล้วเปิดแอป จะติดตั้งให้เอง</b>':''):'ยังไม่เคยต่อเกจ — ต่อ Wi-Fi เกจ แล้วเปิดแอป เกจจะผูกกับบัญชีนี้เอง';}
-async function acDo(kind){
- const em=$('#acEm').value.trim(),pw=$('#acPw').value;
- if(!em){say('#acMsg','ใส่อีเมล','err');return;}
- say('#acMsg','กำลังติดต่อ...');
+ 'auth/too-many-requests':'ลองหลายครั้งเกินไป — รอสักครู่แล้วลองใหม่','auth/network-request-failed':'ต่ออินเทอร์เน็ตไม่ได้ — ถ้าต่อ Wi-Fi เกจอยู่ ให้สลับไปใช้เน็ตมือถือก่อน'};
+const acErr=e=>AC_ERR[e&&e.code]||(e&&e.code?'ไม่สำเร็จ ('+e.code+')':'ต่ออินเทอร์เน็ตไม่ได้ — ลองใหม่เมื่อมีเน็ต');
+const emOk=s=>/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(s);
+
+/* ---- sign-in steps */
+const gate={step:''};
+const gateOn=()=>$('#gate').classList.contains('on');
+function gateNeed(){return APP&&!fbUser&&!load('acUser',null)&&!sessionStorage.getItem('gateSkip');}
+function gateOpen(s){if(!APP)return;$('#gate').classList.add('on');gtDraw(s||'hi');}
+function gateClose(){$('#gate').classList.remove('on');gate.step='';}
+// Firebase answered: nobody signed in (and online) -> the steps; somebody signed in while the steps are open -> step ②
+function gateAuto(){
+ if(!APP)return;
+ if(fbUser){if(gateOn()&&['hi','in','new','forgot'].includes(gate.step))gtDraw('check');return;}
+ if(fbKnown&&!sessionStorage.getItem('gateSkip')&&!gateOn())gateOpen('hi');}
+function gtDraw(s){
+ gate.step=s;const st=s==='check'||s==='gyes'||s==='gno'?1:0;
+ $('#gSt').innerHTML=['① บัญชี','② เกจของฉัน','③ เริ่มใช้งาน'].map((n,i)=>'<span class="'+(i<st?'ok':i===st?'on':'')+'">'+(i<st?'✓ '+n.slice(2):n)+'</span>').join('');
+ const off=!navigator.onLine,warn=off?'<div class="gbox warn">ยังไม่มีอินเทอร์เน็ต — เข้าสู่ระบบครั้งแรกต้องต่อเน็ต<br><span style="font-size:13px">ถ้าต่อ Wi-Fi ของเกจอยู่ ให้สลับไปใช้เน็ตมือถือก่อน แล้วกลับมาที่แอป</span></div>':'';
+ const f=(id,l,ty,ac,ph,mx)=>'<label for="'+id+'">'+l+'</label><input id="'+id+'" type="'+ty+'" autocomplete="'+ac+'"'+(ph?' placeholder="'+ph+'"':'')+(mx?' maxlength="'+mx+'"':'')+(ty==='email'?' inputmode="email" autocapitalize="off"':'')+'>';
+ let h='';
+ if(s==='hi'){
+  h='<div class="gh">ยินดีต้อนรับสู่ FR TUNE</div><div class="gp">แอปจูนและดูค่าเครื่องยนต์ คู่กับ Smart Gauge ของ FEEL RACING · เข้าสู่ระบบครั้งเดียว ครั้งต่อไปเปิดใช้ได้เลย</div>'+
+   '<div class="gl"><div><b>🛠</b>จูนไฟล์ ECU ได้ในมือถือ</div><div><b>📈</b>ดูค่าสด กราฟ และรหัสเสียจากเกจ</div><div><b>⬆</b>รับอัปเดตและฟีเจอร์ใหม่ของเกจคุณ</div><div><b>💬</b>แชทถามร้านได้ทันที</div></div>'+warn+
+   '<button class="b r gbtn" data-g="in">เข้าสู่ระบบ</button><button class="b gbtn" data-g="new">สมัครสมาชิกใหม่</button>'+
+   (off?'<button class="glink" data-g="skip">ใช้งานไปก่อน แล้วค่อยเข้าสู่ระบบตอนมีเน็ต</button>':'');
+ }else if(s==='in'){
+  h='<div class="gh">เข้าสู่ระบบ</div><div class="gp">ใช้อีเมลที่สมัครไว้</div>'+warn+'<div class="gf">'+f('gEm','อีเมล','email','username','you@email.com',120)+f('gPw','รหัสผ่าน','password','current-password','',64)+'</div>'+
+   '<button class="b r gbtn" id="gGo" data-g="do-in">เข้าสู่ระบบ</button><div class="msg" id="gMsg"></div>'+
+   '<button class="glink" data-g="forgot">ลืมรหัสผ่าน?</button><button class="glink" data-g="new">ยังไม่มีบัญชี — สมัครสมาชิกใหม่</button><button class="glink" data-g="hi">‹ ย้อนกลับ</button>';
+ }else if(s==='new'){
+  h='<div class="gh">สมัครสมาชิก</div><div class="gp">ใช้รับอัปเดต ฟีเจอร์พิเศษ และแชทกับร้าน · ร้านเห็นแค่ชื่อ อีเมล และเบอร์ที่ใส่</div>'+warn+'<div class="gf">'+
+   f('gNm','ชื่อ (ให้ร้านเรียก)','text','name','เช่น ต้น · ร้านต้นซิ่ง',60)+f('gPh','เบอร์โทร (ไม่บังคับ)','tel','tel','08x-xxx-xxxx',20)+f('gEm','อีเมล','email','email','you@email.com',120)+
+   f('gPw','ตั้งรหัสผ่าน (6 ตัวขึ้นไป)','password','new-password','',64)+f('gPw2','ใส่รหัสผ่านอีกครั้ง','password','new-password','',64)+'</div>'+
+   '<button class="b r gbtn" id="gGo" data-g="do-new">สมัครสมาชิก</button><div class="msg" id="gMsg"></div>'+
+   '<button class="glink" data-g="in">มีบัญชีแล้ว — เข้าสู่ระบบ</button><button class="glink" data-g="hi">‹ ย้อนกลับ</button>';
+ }else if(s==='forgot'){
+  h='<div class="gh">ลืมรหัสผ่าน</div><div class="gp">ใส่อีเมลที่สมัครไว้ ระบบจะส่งลิงก์ตั้งรหัสใหม่ไปให้</div>'+warn+'<div class="gf">'+f('gEm','อีเมล','email','username','you@email.com',120)+'</div>'+
+   '<button class="b r gbtn" id="gGo" data-g="do-forgot">ส่งลิงก์ตั้งรหัสใหม่</button><div class="msg" id="gMsg"></div><button class="glink" data-g="in">‹ กลับไปเข้าสู่ระบบ</button>';
+ }else if(s==='check'){
+  h='<div class="gh">กำลังตรวจสอบบัญชี</div><div class="gp">ดูว่าบัญชีนี้เคยต่อเกจไว้หรือยัง...</div><div class="gspin"></div>';
+  if(fbUser&&FB)acRestore().then(gateDecide);
+ }else if(s==='gyes'){
+  const g=acGaugeLocal(),nm=(load('acProf',{})||{}).name;
+  h='<div class="gh">ยินดีต้อนรับกลับ'+(nm?' คุณ'+esc(nm):'')+'</div>'+
+   '<div class="gbox ok">✓ บัญชีนี้มีเกจแล้ว'+(g&&g.serial?' · เกจหมายเลข <b>#'+g.serial+'</b>':'')+(g&&g.fw?' · FW '+esc(g.fw):'')+'<br>ไม่ต้องตั้งค่าใหม่ — ต่อ Wi-Fi ของเกจ แล้วแอปจะต่อให้เอง</div>'+
+   '<div class="gp" style="font-size:13px">เปลี่ยนมือถือเครื่องใหม่? ต้องติดตั้งใบรับรองของเกจในเครื่องใหม่ 1 ครั้ง — กด “คู่มือเชื่อมต่อเกจ” ด้านล่าง</div>'+
+   '<button class="b r gbtn" data-g="start">เริ่มใช้งาน ›</button><button class="glink" data-g="setup">เปิดคู่มือเชื่อมต่อเกจ</button>';
+ }else if(s==='gno'){
+  h='<div class="gh">เชื่อมต่อเกจของคุณ</div><div class="gp">บัญชีนี้ยังไม่เคยต่อเกจ · ทำครั้งเดียว 4 ขั้นตอน (ประมาณ 3 นาที) ต้องเปิดกุญแจรถให้เกจติดก่อน</div>'+
+   '<div class="gl"><div><b>①</b>ติดตั้งแอปลงหน้าจอโฮม</div><div><b>②</b>ต่อ Wi-Fi ของเกจ</div><div><b>③</b>ติดตั้งใบรับรองของเกจ</div><div><b>④</b>ทดสอบการเชื่อมต่อ</div></div>'+
+   '<button class="b r gbtn" data-g="setup">เริ่มตั้งค่าเชื่อมต่อเกจ ›</button><button class="b gbtn" data-g="later">ยังไม่มีเกจ / ทำทีหลัง — ไปจูนไฟล์ก่อน</button>';
+ }
+ $('#gBody').innerHTML=h;
+ const i=$('#gBody input');if(i&&!('ontouchstart' in window))i.focus();
+ $('#gBody').querySelectorAll('input').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter'&&$('#gGo'))$('#gGo').click();});
+}
+async function gateDo(k){
+ const v=id=>{const e=$('#'+id);return e?e.value:'';};
+ if(['hi','in','new','forgot'].includes(k)){gtDraw(k);return;}
+ if(k==='skip'){sessionStorage.setItem('gateSkip','1');gateClose();acAutoSetup(null);return;}
+ if(k==='start'){gateClose();return;}
+ if(k==='setup'){gateClose();wzOpen();return;}
+ if(k==='later'){store('setupSkip',1);gateClose();return;}
+ const em=v('gEm').trim(),pw=v('gPw'),btn=$('#gGo');
+ if(!emOk(em)){say('#gMsg','ใส่อีเมลให้ถูกต้อง','err');return;}
+ if(k==='do-new'){
+  const nm=v('gNm').trim();if(!nm){say('#gMsg','ใส่ชื่อ','err');return;}
+  if(pw.length<6){say('#gMsg','รหัสผ่านต้องมี 6 ตัวขึ้นไป','err');return;}
+  if(pw!==v('gPw2')){say('#gMsg','ใส่รหัสผ่านสองช่องไม่ตรงกัน','err');return;}}
+ else if(k==='do-in'&&!pw){say('#gMsg','ใส่รหัสผ่าน','err');return;}
+ btn.disabled=true;say('#gMsg','กำลังติดต่อ...');
  try{const {au,auth}=await fbInit();
-  if(kind==='forgot'){await au.sendPasswordResetEmail(auth,em);say('#acMsg','ส่งลิงก์ตั้งรหัสใหม่ไปที่ '+em+' แล้ว (ดูในกล่องจดหมาย / จดหมายขยะ)','ok');return;}
-  if(kind==='new'){const c=await au.createUserWithEmailAndPassword(auth,em,pw);await acPing(true,true);say('#acMsg','สมัครเรียบร้อย ✓','ok');}
-  else{await au.signInWithEmailAndPassword(auth,em,pw);say('#acMsg','เข้าสู่ระบบแล้ว ✓','ok');}
-  $('#acPw').value='';
- }catch(e){say('#acMsg',e&&e.code?acErr(e):'ต่ออินเทอร์เน็ตไม่ได้ — ลองใหม่เมื่อมีเน็ต','err');}}
-$('#acIn1').onclick=()=>acDo('in');$('#acNew').onclick=()=>acDo('new');$('#acFor').onclick=()=>acDo('forgot');
-$('#acOutB').onclick=async()=>{try{const {au,auth}=await fbInit();await au.signOut(auth);say('#acMsg','ออกจากระบบแล้ว');}catch(e){}};
-// presence: users/{uid}.lastSeen while the app is open and online (admin sees "online")
+  if(k==='do-forgot'){await au.sendPasswordResetEmail(auth,em);say('#gMsg','ส่งลิงก์ไปที่ '+em+' แล้ว — ดูในกล่องจดหมาย / จดหมายขยะ แล้วกลับมาเข้าสู่ระบบ','ok');btn.disabled=false;return;}
+  if(k==='do-new'){const prof={name:v('gNm').trim().slice(0,60),phone:v('gPh').trim().slice(0,20)};store('acProf',prof);
+   const c=await au.createUserWithEmailAndPassword(auth,em,pw);fbUser=c.user;await acPing(true,true,prof);}
+  else await au.signInWithEmailAndPassword(auth,em,pw);
+  if(gate.step!=='check')gtDraw('check');
+ }catch(e){say('#gMsg',acErr(e),'err');btn.disabled=false;}}
+$('#gate').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)gateDo(b.dataset.g);});
+function gateDecide(r){if(gate.step==='check')gtDraw(r?'gyes':'gno');}
+
+/* ---- my account */
+function acShow(){
+ const c=load('acUser',null),u=fbUser||(!fbKnown&&c?c:null);
+ document.body.classList.toggle('acin',!!u);
+ $('#acOut').classList.toggle('hide',!!u);$('#acIn').classList.toggle('hide',!u);
+ $('#acState').textContent=u?(fbUser?'● เข้าสู่ระบบแล้ว':'● ออฟไลน์'):'';
+ if(!u)return;
+ $('#acMe').textContent=u.email||'';profShow();
+ const g=acGaugeLocal(),fl=g?featList(g.lic):'',pd=licPending();
+ $('#acG').innerHTML=g?`เกจของฉัน: <b>#${g.serial||'-'}</b> · รหัส ${esc(g.id.toUpperCase())} · FW ${esc(g.fw||'-')}`+(fl?'<br>ฟีเจอร์พิเศษ: <b style="color:#2fd36b">'+esc(fl)+'</b>':'')+(pd&&pd.id===g.id?'<br><b style="color:#ffb020">★ มีฟีเจอร์ใหม่จากร้าน — ต่อ Wi-Fi เกจแล้วเปิดแอป จะติดตั้งให้เอง</b>':''):'ยังไม่เคยต่อเกจ — ต่อ Wi-Fi เกจ แล้วเปิดแอป เกจจะผูกกับบัญชีนี้เอง';}
+function profShow(){const p=load('acProf',{})||{};['acName','acPhone'].forEach((id,i)=>{const e=$('#'+id);if(e&&document.activeElement!==e)e.value=(i?p.phone:p.name)||'';});}
+$('#acGate').onclick=()=>gateOpen(navigator.onLine?'in':'hi');
+$('#acSave').onclick=async()=>{
+ const p={name:$('#acName').value.trim().slice(0,60),phone:$('#acPhone').value.trim().slice(0,20)};
+ if(!fbUser){say('#acMsg','ต้องต่ออินเทอร์เน็ตก่อน','err');return;}
+ try{const {fs,db}=await fbInit();await fs.setDoc(fs.doc(db,'users',fbUser.uid),p,{merge:true});store('acProf',p);say('#acMsg','บันทึกแล้ว ✓','ok');}
+ catch(e){say('#acMsg','บันทึกไม่ได้ — ต้องต่ออินเทอร์เน็ต','err');}};
+$('#acOutB').onclick=async()=>{if(!confirm('ออกจากระบบ?'))return;try{const {au,auth}=await fbInit();await au.signOut(auth);}catch(e){['acUser','acProf'].forEach(k=>localStorage.removeItem(k));fbKnown=true;acShow();gateOpen('hi');}};
+// presence: users/{uid}.lastSeen while the app is open and online (admin sees "online"); linkedAt = this account has set up a gauge
 let acPingAt=0;
-async function acPing(force,isNew){
+async function acPing(force,isNew,prof){
  if(!fbUser||!FB||!navigator.onLine||(document.visibilityState!=='visible'&&!force))return;
  if(!force&&Date.now()-acPingAt<110000)return;acPingAt=Date.now();
- const {fs,db}=FB,d={email:fbUser.email,lastSeen:fs.serverTimestamp(),app:(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone?'installed':'browser'};
+ const {fs,db}=FB,d={email:fbUser.email||'',lastSeen:fs.serverTimestamp(),app:isInst()?'installed':'browser'};
  if(isNew)d.createdAt=fs.serverTimestamp();
- try{await fs.setDoc(fs.doc(db,'users',fbUser.uid),d,{merge:true});}catch(e){}}
+ if(prof){d.name=prof.name||'';d.phone=prof.phone||'';}
+ const link=load('linkedAt',0)&&localStorage.getItem('linkSent')!==fbUser.uid;if(link)d.linkedAt=fs.serverTimestamp();
+ try{await fs.setDoc(fs.doc(db,'users',fbUser.uid),d,{merge:true});if(link)localStorage.setItem('linkSent',fbUser.uid);}catch(e){}}
 setInterval(()=>acPing(false),30000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')acPing(false);});
-window.addEventListener('online',()=>{if(FB){acPing(true);acSync();acLic();}else if(APP)fwLoad();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){acPing(false);if(FB&&fbUser&&navigator.onLine)newsLoad();}});
+window.addEventListener('online',()=>{if(FB){acPing(true);acSync();acLic();newsLoad();ctLoad();}else if(APP){fbInit().catch(()=>{});fwLoad();}if(gateOn()&&gate.step==='hi')gtDraw('hi');});
+window.addEventListener('offline',()=>{if(gateOn()&&gate.step==='hi')gtDraw('hi');});
+// what the account knows: profile + its gauges. A gauge in the account = set up before (also after a new install / phone)
+async function acRestore(){
+ if(!fbUser||!FB)return null;const {fs,db}=FB,uid=fbUser.uid;let g=null,linked=0;
+ try{const u=await fs.getDoc(fs.doc(db,'users',uid));
+  if(u.exists()){const d=u.data();linked=tms(d.linkedAt);store('acProf',{name:d.name||'',phone:d.phone||''});profShow();}
+  const q=await fs.getDocs(fs.collection(db,'users',uid,'gauges'));
+  q.forEach(x=>{const d=x.data(),t=tms(d.lastSeen);if(!g||t>g.t)g={id:x.id,serial:d.serial||0,fw:d.fw||'',model:d.model||'',lic:d.lic||'',ecm:d.ecm||'',at:t||Date.now(),t};});
+ }catch(e){}
+ if(g&&!acGaugeLocal()){delete g.t;store('myGauge',g);localStorage.setItem('myGaugeSent',uid+'|'+g.id+'|'+g.fw+'|'+g.serial);acLic();}
+ const has=!!(g||linked||acGaugeLocal()||load('linkedAt',0));
+ if(has)store('acHasGauge',1);
+ acShow();return has?(g||acGaugeLocal()||{}):null;}
+// signed in from before, never set up a gauge: open the setup guide once (as before)
+function acAutoSetup(r){
+ if(!APP||r||LINK||load('acHasGauge',0)||load('linkedAt',0)||load('setupSkip',0)||gateOn()||wzOn()||acAutoSetup.done)return;
+ acAutoSetup.done=1;setTimeout(()=>{if(!LINK&&!gateOn()&&!wzOn())wzOpen();},1500);}
 // the gauge seen on the gauge Wi-Fi (no internet there) is kept here and sent to the account later
 function acGaugeLocal(){try{return JSON.parse(localStorage.getItem('myGauge')||'null');}catch(e){return null;}}
 function acGauge(c,serial){
  if(!c.id)return;const g={id:c.id,serial:serial>0?serial:0,fw:c.fw||'',model:c.model||'',lic:c.lic||'',ecm:c.ecm||'',at:Date.now()};
  try{localStorage.setItem('myGauge',JSON.stringify(g));localStorage.removeItem('myGaugeSent');}catch(e){}
- if(fbUser)acShow();acSync();}
+ store('acHasGauge',1);acShow();acSync();}
 async function acSync(){
  const g=acGaugeLocal();if(!g||!fbUser||!FB||!navigator.onLine)return;
  const key=g.id+'|'+g.fw+'|'+g.serial;if(localStorage.getItem('myGaugeSent')===fbUser.uid+'|'+key)return;
  const {fs,db}=FB;
- try{await fs.setDoc(fs.doc(db,'users',fbUser.uid,'gauges',g.id),{serial:g.serial,fw:g.fw,model:g.model,lic:g.lic,ecm:g.ecm,seenAt:new Date(g.at),lastSeen:fs.serverTimestamp()},{merge:true});
+ try{await fs.setDoc(fs.doc(db,'users',fbUser.uid,'gauges',g.id),{serial:g.serial|0,fw:String(g.fw).slice(0,16),model:String(g.model).slice(0,40),lic:String(g.lic).slice(0,176),ecm:String(g.ecm).slice(0,40),seenAt:new Date(g.at),lastSeen:fs.serverTimestamp()},{merge:true});
   localStorage.setItem('myGaugeSent',fbUser.uid+'|'+key);}catch(e){}}
 // feature unlock made by the admin (users/{uid}/licenses/{chip}) -> kept here -> put into the gauge on its Wi-Fi
 let featNames=[];
@@ -2070,7 +2241,99 @@ function featList(lic){
  if(!lic||lic.length<12)return '';const f=parseInt(lic.substr(10,2),16)||0;if(!f)return '';
  let n=featNames;if(!n.length){try{n=JSON.parse(localStorage.getItem('featNames')||'[]');}catch(e){}}
  const on=[];for(let i=0;i<8;i++)if(f&(1<<i))on.push(n[i]||('ฟีเจอร์ '+(i+1)));return on.join(', ');}
-if(APP)setTimeout(()=>{if(navigator.onLine)fbInit().catch(()=>{});},1200);if(APP)setTimeout(fwLoad,1500);
+
+/* ---- announcements from the shop (news, active only) - kept on the phone for the gauge Wi-Fi */
+const safeUrl=u=>{try{const x=new URL(String(u||''));return x.protocol==='https:'?x.href:'';}catch(e){return '';}};
+let NEWS=load('news',[]);
+async function newsLoad(){
+ if(FB&&navigator.onLine){const {fs,db}=FB;
+  try{const q=await fs.getDocs(fs.query(fs.collection(db,'news'),fs.where('active','==',true)));
+   NEWS=q.docs.map(d=>{const x=d.data();return{id:d.id,title:String(x.title||''),body:String(x.body||''),kind:+x.kind||0,pinned:!!x.pinned,link:safeUrl(x.link),t:tms(x.updatedAt)||tms(x.createdAt)};})
+    .sort((a,b)=>(b.pinned-a.pinned)||(b.t-a.t));store('news',NEWS);}catch(e){}}
+ newsShow();}
+function newsHtml(n,x){
+ return '<div class="nws k'+(n.kind===1?1:n.kind===2?2:0)+'"><div class="grow"><b>'+(n.pinned?'📌 ':'')+esc(n.title)+'</b>'+esc(n.body)+
+  (n.link?'<br><a href="'+esc(n.link)+'" target="_blank" rel="noopener noreferrer">เปิดลิงก์ ›</a>':'')+
+  '<small>'+(n.t?new Date(n.t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'')+'</small></div>'+(x?'<button data-nx="'+esc(n.id)+'" aria-label="ปิด">✕</button>':'')+'</div>';}
+function newsShow(){
+ if(!APP)return;const seen=load('newsSeen',[]);
+ $('#newsTop').innerHTML=NEWS.filter(n=>!seen.includes(n.id+'|'+n.t)).slice(0,2).map(n=>newsHtml(n,true)).join('');
+ $('#nwList').innerHTML=NEWS.length?NEWS.map(n=>newsHtml(n,false)).join(''):'<div class="dim">ยังไม่มีประกาศ</div>';}
+$('#newsTop').onclick=e=>{const b=e.target.closest('[data-nx]');if(!b)return;const n=NEWS.find(x=>x.id===b.dataset.nx);if(!n)return;
+ const s=load('newsSeen',[]);s.push(n.id+'|'+n.t);store('newsSeen',s.slice(-100));newsShow();};
+
+/* ---- contact channels of the shop (settings/contact) */
+const CT_T={line:['💚','LINE'],facebook:['📘','Facebook'],messenger:['💬','Messenger'],phone:['📞','โทร'],instagram:['📷','Instagram'],tiktok:['🎵','TikTok'],youtube:['▶️','YouTube'],website:['🌐','เว็บไซต์'],email:['✉️','อีเมล'],map:['📍','แผนที่ร้าน'],text:['ℹ️','ข้อมูล']};
+function ctHref(c){
+ const v=String(c.value||'').trim(),id=/^@?[\w.\-]{1,60}$/.test(v);if(!v)return '';
+ switch(c.type){
+  case 'phone':{const d=v.replace(/[^\d+]/g,'');return d.length>=3?'tel:'+d:'';}
+  case 'email':return emOk(v)?'mailto:'+v:'';
+  case 'line':return safeUrl(v)||(id?(v[0]==='@'?'https://line.me/R/ti/p/'+encodeURIComponent(v):'https://line.me/ti/p/~'+encodeURIComponent(v)):'');
+  case 'facebook':return safeUrl(v)||(id?'https://www.facebook.com/'+encodeURIComponent(v.replace(/^@/,'')):'');
+  case 'messenger':return safeUrl(v)||(id?'https://m.me/'+encodeURIComponent(v.replace(/^@/,'')):'');
+  case 'instagram':return safeUrl(v)||(id?'https://www.instagram.com/'+encodeURIComponent(v.replace(/^@/,'')):'');
+  case 'tiktok':return safeUrl(v)||(id?'https://www.tiktok.com/@'+encodeURIComponent(v.replace(/^@/,'')):'');
+  case 'text':return '';
+  default:return safeUrl(v);}}
+let CT=load('contact',null);
+async function ctLoad(){
+ if(FB&&navigator.onLine){const {fs,db}=FB;try{const s=await fs.getDoc(fs.doc(db,'settings','contact'));CT=s.exists()?s.data():{items:[]};store('contact',CT);}catch(e){}}
+ ctShow();}
+function ctShow(){
+ if(!APP)return;const it=(CT&&Array.isArray(CT.items)?CT.items:[]).slice(0,20);
+ $('#ctList').innerHTML=it.length?it.map(c=>{const t=CT_T[c.type]||CT_T.text,h=ctHref(c),inner='<em>'+t[0]+'</em><span><b>'+esc(c.label||t[1])+'</b>'+esc(c.value||'')+'</span>';
+  return h?'<a href="'+esc(h)+'"'+(/^https:/.test(h)?' target="_blank" rel="noopener noreferrer"':'')+'>'+inner+'</a>':'<div>'+inner+'</div>';}).join('')
+  :'<div class="dim" style="border:0;background:none;padding:0;color:var(--dim)">'+(CT?'ร้านยังไม่ได้ใส่ช่องทางติดต่อ — ใช้แชทได้เลย':'ยังไม่มีข้อมูล (ต้องต่ออินเทอร์เน็ตครั้งแรก)')+'</div>';}
+
+/* ---- chat with the shop: chats/{uid} (lastAt, lastFrom, userReadAt, adminReadAt) + chats/{uid}/messages */
+let chUnsub=null,chDocUnsub=null,chMsgs=[],chMeta={},chReadAt=0;
+function chatWatch(){
+ if(!FB||!fbUser||chDocUnsub)return;const {fs,db}=FB;
+ chDocUnsub=fs.onSnapshot(fs.doc(db,'chats',fbUser.uid),s=>{chMeta=s.exists()?s.data():{};chBadge();},()=>{});}
+function chatStop(){[chUnsub,chDocUnsub].forEach(f=>{if(f)f();});chUnsub=chDocUnsub=null;chMsgs=[];chMeta={};chBadge();}
+const chOpen=()=>$('#mChat').classList.contains('on');
+function chUnread(){return chMeta.lastFrom==='admin'&&tms(chMeta.lastAt)>tms(chMeta.userReadAt);}
+function chBadge(){const u=chUnread(),b=$('#chatBd');b.classList.toggle('hide',!u);b.textContent=u?'1':'';if(u&&chOpen())chRead();}
+async function chatOpen(){
+ if(!fbUser){gateOpen(navigator.onLine?'in':'hi');return;}
+ mod('#mChat',true);chDraw();say('#chMsg',navigator.onLine?'':'ไม่มีอินเทอร์เน็ต — ถ้าต่อ Wi-Fi เกจอยู่ ข้อความจะส่งไม่ได้','warn');
+ try{const {fs,db}=await fbInit();
+  if(!chUnsub)chUnsub=fs.onSnapshot(fs.query(fs.collection(db,'chats',fbUser.uid,'messages'),fs.orderBy('at'),fs.limitToLast(150)),
+   s=>{chMsgs=s.docs.map(d=>d.data());chDraw();if(chOpen())chRead();},e=>say('#chMsg','โหลดแชทไม่ได้'+(e&&e.code?' ('+e.code+')':''),'err'));
+  chRead();}catch(e){say('#chMsg','ต้องต่ออินเทอร์เน็ตก่อน','err');}}
+async function chRead(){
+ if(!FB||!fbUser||!navigator.onLine||Date.now()-chReadAt<2000||(!chUnread()&&chMeta.userReadAt))return;chReadAt=Date.now();const {fs,db}=FB;
+ try{await fs.setDoc(fs.doc(db,'chats',fbUser.uid),{userReadAt:fs.serverTimestamp(),email:fbUser.email||''},{merge:true});}catch(e){}}
+function chDraw(){
+ const el=$('#chList');
+ if(!chMsgs.length){el.innerHTML='<div class="cday">เริ่มคุยกับร้านได้เลย — ถามเรื่องเกจ การจูน หรือขอฟีเจอร์เพิ่ม</div>';return;}
+ let h='',day='';
+ for(const m of chMsgs){const d=new Date(tms(m.at)||Date.now()),ds=d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});
+  if(ds!==day){day=ds;h+='<div class="cday">'+esc(ds)+'</div>';}
+  h+='<div class="cm '+(m.from==='admin'?'a':'u')+'">'+esc(m.text)+'<small>'+(m.from==='admin'?'ร้าน · ':'')+d.toTimeString().slice(0,5)+'</small></div>';}
+ el.innerHTML=h;el.scrollTop=el.scrollHeight;}
+async function chSend(){
+ const t=$('#chTx').value.trim();if(!t||!fbUser)return;
+ if(t.length>1000){say('#chMsg','ข้อความยาวเกิน 1000 ตัวอักษร','err');return;}
+ if(!navigator.onLine){say('#chMsg','ไม่มีอินเทอร์เน็ต — ถ้าต่อ Wi-Fi เกจอยู่ ให้สลับไปใช้เน็ตมือถือ','err');return;}
+ const btn=$('#chGo');btn.disabled=true;
+ try{const {fs,db}=await fbInit(),b=fs.writeBatch(db);
+  b.set(fs.doc(db,'chats',fbUser.uid),{email:fbUser.email||'',lastText:t.slice(0,120),lastAt:fs.serverTimestamp(),lastFrom:'user',userReadAt:fs.serverTimestamp()},{merge:true});
+  b.set(fs.doc(fs.collection(db,'chats',fbUser.uid,'messages')),{from:'user',text:t,at:fs.serverTimestamp()});
+  await b.commit();$('#chTx').value='';say('#chMsg','');}
+ catch(e){say('#chMsg',e&&e.code==='permission-denied'?'ส่งถี่เกินไป — รอ 2 วินาทีแล้วส่งใหม่':'ส่งไม่สำเร็จ — ลองใหม่','err');}
+ btn.disabled=false;}
+$('#chGo').onclick=chSend;
+$('#chTx').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!('ontouchstart' in window)){e.preventDefault();chSend();}};
+$('#chatB').onclick=chatOpen;$('#ctChat').onclick=chatOpen;
+
+/* ---- start (app only): sign-in steps at once when nobody signed in on this phone; Firebase loads right away */
+if(APP){
+ acShow();newsShow();ctShow();
+ if(gateNeed())setTimeout(()=>gateOpen('hi'),60);
+ fbInit().catch(()=>{if(!gateNeed())acAutoSetup(null);});
+ setTimeout(fwLoad,1500);}
 /* ================= settings ================= */async function loadCfg(){
  try{const c=await getJ('/cfg');cfg={...cfg,...c};
   $('#wS').value=c.ssid||'';$('#wP').value=c.pass||'';$('#sShift').value=c.shift;$('#sScale').value=c.scale;$('#sBri').value=c.bright;$('#sEct').value=c.ectHot;$('#sBat').value=c.battLow;
@@ -2228,7 +2491,7 @@ async function linkTry(){
  linkBusy=false;if(!LINK&&wzOn()){wzTry++;wzDraw();}
 }
 function linkUp(c){
- LINK=true;pollFail=0;document.body.classList.add('linked');store('gaugeCa',c.ca||'');store('linkedAt',Date.now());if(wzOn())wzI=3;
+ LINK=true;pollFail=0;document.body.classList.add('linked');store('gaugeCa',c.ca||'');store('linkedAt',Date.now());store('acHasGauge',1);acPing(true);if(wzOn())wzI=3;
  linkShow();showLive();tMsg('ต่อเกจแล้ว ✓','ok');
  postJ('/api/time',{t:Math.floor(Date.now()/1000)}).catch(()=>{});   // keeps the gauge's certificate young
  if($('#mFile').classList.contains('on'))loadSd();
@@ -2268,7 +2531,7 @@ function wzInit(){
   if(e.target.closest('#wzCa')){store('certAt',Date.now());setTimeout(linkShow,500);}
   if(e.target.closest('#wzInst')&&instEv){instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;linkShow();});}
  });
- if(!load('linkedAt',0)&&!load('setupSkip',0))setTimeout(()=>{if(!LINK)wzOpen();},2300);   // first time: open right after the opening screen
+ // first time: the sign-in steps decide (step ②: does the account have a gauge?); signed in from before: acAutoSetup
 }
 function wzDraw(){
  if(!$('#wzS')||!wzOn())return;
