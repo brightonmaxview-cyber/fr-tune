@@ -362,8 +362,41 @@ body.app .st{cursor:pointer}
 .nolink.hide{display:none}
 .b.dis{opacity:.4;pointer-events:none}
 .sdl{margin:10px 0 12px;padding-left:22px;line-height:1.75;font-size:14px}
+.bk{font-size:11px;font-weight:700;color:#ffcf7a;border:1px solid #5a4316;background:#1c150a;border-radius:10px;padding:1px 8px}
+body.app .bk,body.app .gaugeonly{display:none!important}
+/* ---- opening screen (~2 s): the gauge needle sweeps like a car's self-test */
+#spl{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:radial-gradient(620px 380px at 50% 42%,rgba(232,32,44,.22),transparent 70%) #08080a;transition:opacity .4s,visibility .4s}
+#spl.out{opacity:0;visibility:hidden;pointer-events:none}
+.sp-in{display:flex;flex-direction:column;align-items:center;gap:14px;transition:transform .45s}
+#spl.out .sp-in{transform:scale(1.06)}
+.sp-g{width:min(38vmin,150px);height:auto;overflow:visible}
+.sp-g .c{fill:none;transform:rotate(135deg);transform-origin:60px 60px}
+.sp-t{stroke:#1f1f26;stroke-width:8;stroke-linecap:round;stroke-dasharray:235.6 400}
+.sp-k{stroke:#4a4a54;stroke-width:5;stroke-dasharray:1.5 17.35}
+.sp-a{stroke:url(#spG);stroke-width:8;stroke-linecap:round;stroke-dasharray:235.6 400;stroke-dashoffset:235.6;filter:drop-shadow(0 0 6px rgba(255,70,80,.55));animation:spA 1.6s cubic-bezier(.5,0,.3,1) .15s both}
+.sp-n{transform-origin:60px 60px;transform:rotate(-135deg);animation:spN 1.6s cubic-bezier(.5,0,.3,1) .15s both}
+.sp-n line{stroke:#fff;stroke-width:3;stroke-linecap:round}
+@keyframes spA{0%{stroke-dashoffset:235.6}55%{stroke-dashoffset:0}100%{stroke-dashoffset:200}}
+@keyframes spN{0%{transform:rotate(-135deg)}55%{transform:rotate(135deg)}100%{transform:rotate(-94deg)}}
+.sp-b{gap:12px}.sp-b i{width:30px;height:21px}.sp-b b{font-size:28px}
+.sp-s{font-size:13px;color:var(--dim);letter-spacing:1px}
+.sp-l{width:min(52vw,200px);height:3px;border-radius:2px;background:#1f1f26;overflow:hidden}
+.sp-l i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--red2));box-shadow:0 0 8px var(--red2);animation:spL 1.85s ease-out forwards}
+@keyframes spL{to{width:100%}}
+@media(prefers-reduced-motion:reduce){.sp-a,.sp-n,.sp-l i{animation:none}.sp-l i{width:100%}#spl,.sp-in{transition:none}}
 </style></head><body>
-<header><div class="brand"><i></i><b>FEEL <em>RACING</em></b><span>Race Telemetry</span></div>
+<div id="spl" aria-hidden="true"><div class="sp-in">
+<svg class="sp-g" viewBox="0 0 120 120"><defs><linearGradient id="spG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e8202c"/><stop offset="1" stop-color="#ff7a40"/></linearGradient></defs>
+<circle class="c sp-t" cx="60" cy="60" r="50"/><circle class="c sp-k" cx="60" cy="60" r="40"/><circle class="c sp-a" cx="60" cy="60" r="50"/>
+<g class="sp-n"><line x1="60" y1="64" x2="60" y2="22"/></g><circle cx="60" cy="60" r="6" fill="#ff4650"/><circle cx="60" cy="60" r="2.5" fill="#08080a"/></svg>
+<div class="brand sp-b"><i></i><b>FEEL <em>RACING</em></b></div>
+<div class="sp-s" id="splS">FR TUNE</div>
+<div class="sp-l"><i></i></div>
+</div></div>
+<script>(function(){var s=document.getElementById('spl'),a=location.protocol==='https:'||/[?&]pwa(&|$)/.test(location.search),r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('splS').textContent=a?'FR TUNE · แอปจูนเครื่อง':'ระบบสำรอง · หน้าเว็บในเกจ';
+setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},450);},r?900:2000);})();</script>
+<header><div class="brand"><i></i><b>FEEL <em>RACING</em></b><span>Race Telemetry</span><small class="bk">สำรอง</small></div>
 <nav id="nav">
 <button data-t="dash" class="on">เกจ</button><button data-t="tune">ห้องจูน</button><button data-t="afr">เก็บ AFR<span class="rd hide" id="capDot"></span></button><button data-t="graph">กราฟ</button><button data-t="dtc">รหัสเสีย<span class="bd hide" id="dtcBd"></span></button><button data-t="set">ตั้งค่า</button>
 </nav>
@@ -518,7 +551,8 @@ body.app .st{cursor:pointer}
 <div class="card"><h2>แอป FR TUNE</h2>
 <div class="dim" style="line-height:1.6">แอปเดียวใช้ได้ทั้งตอนไม่มีเกจ (จูนไฟล์ในมือถือ) และตอนต่อเกจ (ค่าสด · ไฟล์ใน SD · รหัสเสีย · ตั้งค่า) · ครั้งแรกต้องติดตั้งใบรับรองของเกจในมือถือ 1 ครั้ง</div>
 <div class="row" style="margin-top:8px"><button class="b r s apponly" id="lkOpen">🔗 เชื่อมต่อเกจ</button><a class="b s" id="caGet" href="/ca.crt">ติดตั้งใบรับรองเกจ</a><a class="b s" id="appGet" href="https://brightonmaxview-cyber.github.io/fr-tune/" target="_blank" rel="noopener">เปิดแอป (ต้องมีเน็ต ครั้งแรก)</a></div>
-<div class="dim" id="lkInfo" style="margin-top:6px"></div></div>
+<div class="dim" id="lkInfo" style="margin-top:6px"></div>
+<div class="gaugeonly" style="margin-top:8px;font-size:13px;color:#ffcf7a">หน้านี้เป็นระบบสำรอง (หน้าเว็บในเกจ) · แนะนำใช้แอป FR TUNE — สแกน QR ที่จอเกจ เมนู "เชื่อมต่อมือถือ"</div></div>
 </div>
 </div>
 </section>
