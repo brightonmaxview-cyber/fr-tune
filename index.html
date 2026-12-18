@@ -598,7 +598,18 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <div class="bar" id="lgBar"><i></i></div><div class="msg" id="lgMsg"></div>
 <div class="dim">ขนาดจอ 320 × 240 · ตอนเปิดเครื่องจะมีแถบโหลดสีแดงบาง ๆ ที่ขอบล่างของรูป</div></div>
 <div class="card"><h2>ข้อมูลเกจ</h2><div class="dim" id="info">-</div></div>
-<div class="card apponly" id="fwCard"><h2>อัปเดตเกจ (สาย USB)</h2>
+<div class="card apponly" id="acCard"><h2>บัญชีของฉัน <span class="r dim" id="acState"></span></h2>
+<div id="acOut">
+<div class="dim" style="margin-bottom:8px">เข้าสู่ระบบเพื่อรับอัปเดตของเกจคุณ และคุยกับแอดมิน (ต้องมีอินเทอร์เน็ต)</div>
+<div class="kv" style="grid-template-columns:auto 1fr"><span class="l">อีเมล</span><input id="acEm" type="email" autocomplete="email" inputmode="email"><span class="l">รหัสผ่าน</span><input id="acPw" type="password" autocomplete="current-password" placeholder="6 ตัวขึ้นไป"></div>
+<div class="row" style="margin-top:10px"><button class="b r" id="acIn1">เข้าสู่ระบบ</button><button class="b" id="acNew">สมัครใหม่</button><button class="b s o" id="acFor">ลืมรหัสผ่าน</button></div>
+</div>
+<div id="acIn" class="hide">
+<div id="acMe" style="font-weight:800"></div>
+<div class="dim" id="acG" style="margin-top:6px;line-height:1.6"></div>
+<div class="row" style="margin-top:10px"><button class="b s o" id="acOutB">ออกจากระบบ</button></div>
+</div>
+<div class="msg" id="acMsg"></div></div><div class="card apponly" id="fwCard"><h2>อัปเดตเกจ (สาย USB)</h2>
 <div class="dim" id="fwInfo">ใช้คอมพิวเตอร์ เปิดแอปนี้ด้วย Chrome หรือ Edge แล้วเสียบสาย USB เข้าเกจ</div>
 <div class="row" style="margin-top:8px"><button class="b r" id="fwGo">🔌 เสียบสายแล้ว — อัปเดตเกจ</button></div>
 <div class="bar" id="fwBar"><i></i></div><div class="msg" id="fwMsg"></div>
@@ -1909,7 +1920,7 @@ async function licCheck(c){
   return ok?new DataView(b.buffer).getUint32(16,true):0;}catch(e){return -1;}}
 function licShow(c){
  if(c.lic===undefined)return;
- licCheck(c).then(n=>{const e=$('#info');if(!e||n<0)return;
+ licCheck(c).then(n=>{if(APP&&c.id&&n>0)acGauge(c,n);const e=$('#info');if(!e||n<0)return;
   e.insertAdjacentHTML('beforeend',n>0?`<br><b style="color:#34dc76">✓ เกจแท้ FEEL RACING</b> · เครื่องหมายเลข ${n}`:'<br><b style="color:#ff686e">⚠ เกจนี้ตรวจสอบไม่ผ่าน — ไม่ใช่เกจแท้</b>');});
 }
 let fwMeta=null;
@@ -1971,6 +1982,65 @@ async function fwUpdate(){
 $('#fwGo').onclick=fwUpdate;
 if(APP)fwLoad();
 
+/* ================= บัญชีลูกค้า (Firebase: login, เกจของฉัน, ออนไลน์) — admin: github.io/fr-admin ================= */
+const FB_CFG={apiKey:"AIzaSyBeKr6IK9geMM11IB9GLbQ-r_D_KMdLhnA",authDomain:"admin-feelracing.firebaseapp.com",projectId:"admin-feelracing",storageBucket:"admin-feelracing.firebasestorage.app",messagingSenderId:"1002926383533",appId:"1:1002926383533:web:46b5906edac34263b0c124"};
+const FBV='10.12.2';
+let FB=null,fbUser=null,fbLoading=null;
+function fbInit(){
+ if(FB)return Promise.resolve(FB);if(fbLoading)return fbLoading;
+ const B='https://www.gstatic.com/firebasejs/'+FBV+'/';
+ fbLoading=Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]).then(([a,au,fs])=>{
+  const app=a.initializeApp(FB_CFG),auth=au.getAuth(app);auth.languageCode='th';
+  FB={au,fs,auth,db:fs.getFirestore(app)};
+  au.onAuthStateChanged(auth,u=>{fbUser=u;acShow();if(u){acPing(true);acSync();}});
+  return FB;}).catch(e=>{fbLoading=null;throw e;});
+ return fbLoading;}
+const AC_ERR={'auth/invalid-credential':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/wrong-password':'อีเมลหรือรหัสผ่านไม่ถูกต้อง','auth/user-not-found':'ยังไม่มีบัญชีนี้ — กด สมัครใหม่',
+ 'auth/email-already-in-use':'อีเมลนี้สมัครแล้ว — กด เข้าสู่ระบบ','auth/weak-password':'รหัสผ่านต้องมี 6 ตัวขึ้นไป','auth/invalid-email':'อีเมลไม่ถูกต้อง','auth/missing-password':'ใส่รหัสผ่าน',
+ 'auth/too-many-requests':'ลองผิดหลายครั้ง — รอสักครู่แล้วลองใหม่','auth/network-request-failed':'ต่ออินเทอร์เน็ตไม่ได้ — ถ้าต่อ Wi-Fi เกจอยู่ ให้สลับไปใช้เน็ตมือถือก่อน'};
+const acErr=e=>AC_ERR[e&&e.code]||('ไม่สำเร็จ'+(e&&e.code?' ('+e.code+')':''));
+function acShow(){
+ $('#acOut').classList.toggle('hide',!!fbUser);$('#acIn').classList.toggle('hide',!fbUser);
+ $('#acState').textContent=fbUser?'● เข้าสู่ระบบแล้ว':'';
+ if(!fbUser)return;
+ $('#acMe').textContent=fbUser.email;
+ const g=acGaugeLocal();$('#acG').innerHTML=g?`เกจของฉัน: <b>#${g.serial||'-'}</b> · รหัส ${esc(g.id.toUpperCase())} · FW ${esc(g.fw||'-')}`:'ยังไม่เคยต่อเกจ — ต่อ Wi-Fi เกจ แล้วเปิดแอป เกจจะผูกกับบัญชีนี้เอง';}
+async function acDo(kind){
+ const em=$('#acEm').value.trim(),pw=$('#acPw').value;
+ if(!em){say('#acMsg','ใส่อีเมล','err');return;}
+ say('#acMsg','กำลังติดต่อ...');
+ try{const {au,auth}=await fbInit();
+  if(kind==='forgot'){await au.sendPasswordResetEmail(auth,em);say('#acMsg','ส่งลิงก์ตั้งรหัสใหม่ไปที่ '+em+' แล้ว (ดูในกล่องจดหมาย / จดหมายขยะ)','ok');return;}
+  if(kind==='new'){const c=await au.createUserWithEmailAndPassword(auth,em,pw);await acPing(true,true);say('#acMsg','สมัครเรียบร้อย ✓','ok');}
+  else{await au.signInWithEmailAndPassword(auth,em,pw);say('#acMsg','เข้าสู่ระบบแล้ว ✓','ok');}
+  $('#acPw').value='';
+ }catch(e){say('#acMsg',e&&e.code?acErr(e):'ต่ออินเทอร์เน็ตไม่ได้ — ลองใหม่เมื่อมีเน็ต','err');}}
+$('#acIn1').onclick=()=>acDo('in');$('#acNew').onclick=()=>acDo('new');$('#acFor').onclick=()=>acDo('forgot');
+$('#acOutB').onclick=async()=>{try{const {au,auth}=await fbInit();await au.signOut(auth);say('#acMsg','ออกจากระบบแล้ว');}catch(e){}};
+// presence: users/{uid}.lastSeen while the app is open and online (admin sees "online")
+let acPingAt=0;
+async function acPing(force,isNew){
+ if(!fbUser||!FB||!navigator.onLine||(document.visibilityState!=='visible'&&!force))return;
+ if(!force&&Date.now()-acPingAt<110000)return;acPingAt=Date.now();
+ const {fs,db}=FB,d={email:fbUser.email,lastSeen:fs.serverTimestamp(),app:(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone?'installed':'browser'};
+ if(isNew)d.createdAt=fs.serverTimestamp();
+ try{await fs.setDoc(fs.doc(db,'users',fbUser.uid),d,{merge:true});}catch(e){}}
+setInterval(()=>acPing(false),30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')acPing(false);});
+window.addEventListener('online',()=>{if(FB){acPing(true);acSync();}else if(APP)fbInit().catch(()=>{});});
+// the gauge seen on the gauge Wi-Fi (no internet there) is kept here and sent to the account later
+function acGaugeLocal(){try{return JSON.parse(localStorage.getItem('myGauge')||'null');}catch(e){return null;}}
+function acGauge(c,serial){
+ if(!c.id)return;const g={id:c.id,serial:serial>0?serial:0,fw:c.fw||'',model:c.model||'',lic:c.lic||'',ecm:c.ecm||'',at:Date.now()};
+ try{localStorage.setItem('myGauge',JSON.stringify(g));localStorage.removeItem('myGaugeSent');}catch(e){}
+ if(fbUser)acShow();acSync();}
+async function acSync(){
+ const g=acGaugeLocal();if(!g||!fbUser||!FB||!navigator.onLine)return;
+ const key=g.id+'|'+g.fw+'|'+g.serial;if(localStorage.getItem('myGaugeSent')===fbUser.uid+'|'+key)return;
+ const {fs,db}=FB;
+ try{await fs.setDoc(fs.doc(db,'users',fbUser.uid,'gauges',g.id),{serial:g.serial,fw:g.fw,model:g.model,lic:g.lic,ecm:g.ecm,seenAt:new Date(g.at),lastSeen:fs.serverTimestamp()},{merge:true});
+  localStorage.setItem('myGaugeSent',fbUser.uid+'|'+key);}catch(e){}}
+if(APP)setTimeout(()=>{if(navigator.onLine)fbInit().catch(()=>{});},1200);
 /* ================= settings ================= */async function loadCfg(){
  try{const c=await getJ('/cfg');cfg={...cfg,...c};
   $('#wS').value=c.ssid||'';$('#wP').value=c.pass||'';$('#sShift').value=c.shift;$('#sScale').value=c.scale;$('#sBri').value=c.bright;$('#sEct').value=c.ectHot;$('#sBat').value=c.battLow;
