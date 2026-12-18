@@ -598,7 +598,11 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <div class="bar" id="lgBar"><i></i></div><div class="msg" id="lgMsg"></div>
 <div class="dim">ขนาดจอ 320 × 240 · ตอนเปิดเครื่องจะมีแถบโหลดสีแดงบาง ๆ ที่ขอบล่างของรูป</div></div>
 <div class="card"><h2>ข้อมูลเกจ</h2><div class="dim" id="info">-</div></div>
-<div class="card"><h2>แอป FR TUNE</h2>
+<div class="card apponly" id="fwCard"><h2>อัปเดตเกจ (สาย USB)</h2>
+<div class="dim" id="fwInfo">ใช้คอมพิวเตอร์ เปิดแอปนี้ด้วย Chrome หรือ Edge แล้วเสียบสาย USB เข้าเกจ</div>
+<div class="row" style="margin-top:8px"><button class="b r" id="fwGo">🔌 เสียบสายแล้ว — อัปเดตเกจ</button></div>
+<div class="bar" id="fwBar"><i></i></div><div class="msg" id="fwMsg"></div>
+<div class="dim" style="font-size:12px;margin-top:6px">ระหว่างอัปเดตห้ามถอดสาย · ถ้าสายหลุด เกจจะขึ้น UPDATE MODE รอไว้ — เสียบใหม่แล้วกดอัปเดตอีกครั้ง</div></div><div class="card"><h2>แอป FR TUNE</h2>
 <div class="dim" style="line-height:1.6">แอปเดียวใช้ได้ทั้งตอนไม่มีเกจ (จูนไฟล์ในมือถือ) และตอนต่อเกจ (ค่าสด · ไฟล์ใน SD · รหัสเสีย · ตั้งค่า) · ครั้งแรกต้องติดตั้งใบรับรองของเกจในมือถือ 1 ครั้ง</div>
 <div class="row" style="margin-top:8px"><button class="b r s apponly" id="lkOpen">📋 คู่มือตั้งค่า / เชื่อมต่อเกจ</button><a class="b s" id="caGet" href="/ca.crt">ติดตั้งใบรับรองเกจ</a><a class="b s" id="appGet" href="https://brightonmaxview-cyber.github.io/fr-tune/" target="_blank" rel="noopener">เปิดแอป (ต้องมีเน็ต ครั้งแรก)</a></div>
 <div class="setst apponly" id="lkInfo"></div></div>
@@ -1891,12 +1895,88 @@ const tz=$('#tune');
 ['dragenter','dragover'].forEach(t=>tz.addEventListener(t,e=>e.preventDefault()));
 tz.addEventListener('drop',e=>{e.preventDefault();for(const f of e.dataTransfer.files){const x=extOf(f.name);if(x==='xdf'||x==='xml')openXdfFile(f);else openBinFile(f);}});
 
-/* ================= settings ================= */
-async function loadCfg(){
+/* ================= เกจแท้ (license) + อัปเดตเกจทางสาย USB (Web Serial: Chrome / Edge บนคอม) ================= */
+const FR_PUB='042f34cbdb1a5d6b5a43068b7cd05433879c44dff50c49c688d4545e38dc4465064513bb1b2d2e7297a241437fc6fd0cbaae16d4078ca572836b470f474f636361';
+const hexB=h=>new Uint8Array((h.match(/../g)||[]).map(x=>parseInt(x,16)));
+const zz=ms=>new Promise(r=>setTimeout(r,ms));
+// license of the gauge: 88 bytes, signed by FEEL RACING, bound to the chip ID. >0 = gauge number, 0 = not genuine, -1 = cannot check
+async function licCheck(c){
+ try{if(!c.lic||!(window.crypto&&crypto.subtle))return c.lic===''?0:-1;
+  const b=hexB(c.lic);if(b.length!==88||String.fromCharCode(...b.slice(0,4))!=='FRL1')return 0;
+  const mac=[...b.slice(8,14)].map(x=>x.toString(16).padStart(2,'0')).join('');if(c.id&&mac!==c.id)return 0;
+  const k=await crypto.subtle.importKey('raw',hexB(FR_PUB),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+  const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,b.slice(24,88),b.slice(0,24));
+  return ok?new DataView(b.buffer).getUint32(16,true):0;}catch(e){return -1;}}
+function licShow(c){
+ if(c.lic===undefined)return;
+ licCheck(c).then(n=>{const e=$('#info');if(!e||n<0)return;
+  e.insertAdjacentHTML('beforeend',n>0?`<br><b style="color:#34dc76">✓ เกจแท้ FEEL RACING</b> · เครื่องหมายเลข ${n}`:'<br><b style="color:#ff686e">⚠ เกจนี้ตรวจสอบไม่ผ่าน — ไม่ใช่เกจแท้</b>');});
+}
+let fwMeta=null;
+async function fwLoad(){
+ try{const r=await fetch('fw.json',{cache:'no-store'});if(!r.ok)throw 0;fwMeta=await r.json();if(!fwMeta||!fwMeta.ver){fwMeta=null;return;}
+  $('#fwInfo').textContent='เวอร์ชันล่าสุด FW '+fwMeta.ver+' ('+fwMeta.date+')'+(cfg.fw?' · ในเกจตอนนี้ FW '+cfg.fw:'')+(('serial' in navigator)?'':' — เครื่องนี้เสียบสายไม่ได้ ใช้คอมพิวเตอร์ + Chrome/Edge');
+ }catch(e){}}
+const FWCRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function fwCrc(b,c=0xFFFFFFFF){for(let i=0;i<b.length;i++)c=FWCRC[(c^b[i])&255]^(c>>>8);return c>>>0;}
+// A5 5A type len16 payload crc32(type+len+payload)  - the gauge's update mode (recovery/src/main.cpp)
+function fwFrame(type,d){const f=new Uint8Array(9+d.length);f[0]=0xA5;f[1]=0x5A;f[2]=type;f[3]=d.length&255;f[4]=d.length>>8;f.set(d,5);
+ new DataView(f.buffer).setUint32(5+d.length,(~fwCrc(f.subarray(2,5+d.length)))>>>0,true);return f;}
+class SerLink{
+ constructor(p){this.p=p;this.lines=[];this.on=false;}
+ async open(baud){await this.p.open({baudRate:baud,bufferSize:16384});this.on=true;
+  try{await this.p.setSignals({dataTerminalReady:false,requestToSend:false});}catch(e){}
+  this.w=this.p.writable.getWriter();this.r=this.p.readable.getReader();this.lines=[];this.dead=false;this.pumping=this.pump();}
+ async pump(){const dec=new TextDecoder();let buf='';
+  try{for(;;){const {value,done}=await this.r.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+   while((i=buf.indexOf('\n'))>=0){this.lines.push(buf.slice(0,i).trim());buf=buf.slice(i+1);if(this.lines.length>300)this.lines.shift();}}}catch(e){}
+  this.dead=true;}
+ async wait(pre,ms){const t=Date.now()+ms;for(;;){const i=this.lines.findIndex(l=>pre.some(p=>l.startsWith(p)));
+  if(i>=0){const l=this.lines[i];this.lines.splice(0,i+1);return l;}if(Date.now()>t||this.dead)return null;await zz(8);}}
+ async send(d){await this.w.write(typeof d==='string'?new TextEncoder().encode(d):d);}
+ async close(){if(!this.on)return;this.on=false;
+  try{await this.r.cancel();}catch(e){}try{await this.pumping;}catch(e){}try{this.r.releaseLock();}catch(e){}
+  try{await this.w.close();}catch(e){}try{this.w.releaseLock();}catch(e){}try{await this.p.close();}catch(e){}}
+}
+async function fwUpdate(){
+ if(!('serial' in navigator)){say('#fwMsg','เครื่องนี้เสียบสายกับเกจไม่ได้ — ใช้คอมพิวเตอร์ เปิดแอปด้วย Chrome หรือ Edge','err');return;}
+ let file;
+ try{say('#fwMsg','กำลังโหลดไฟล์อัปเดต...');if(!fwMeta)await fwLoad();
+  const r=await fetch((fwMeta&&fwMeta.file)||'fw.frup',{cache:'no-store'});if(!r.ok)throw 0;file=new Uint8Array(await r.arrayBuffer());
+ }catch(e){say('#fwMsg','โหลดไฟล์อัปเดตไม่ได้ — ต้องต่ออินเทอร์เน็ต','err');return;}
+ if(file.length<1024||String.fromCharCode(...file.slice(0,4))!=='FRUP'){say('#fwMsg','ไฟล์อัปเดตเสีย — ลองใหม่อีกครั้ง','err');return;}
+ let port;try{port=await navigator.serial.requestPort();}catch(e){say('#fwMsg','ยังไม่ได้เลือกพอร์ต — เลือก USB-SERIAL CH340','err');return;}
+ const btn=$('#fwGo');btn.disabled=true;const L=new SerLink(port);
+ try{
+  await L.open(115200);say('#fwMsg','กำลังติดต่อเกจ...');
+  let id=null;for(let i=0;i<4&&!id;i++){await L.send('\nfrid\n');id=await L.wait(['FRID'],1500);}
+  if(id){say('#fwMsg','เกจ FW '+id.split(' ')[2]+' — กำลังเข้าโหมดอัปเดต...');await L.send('\nfwup\n');const a=await L.wait(['FWUP'],3000);
+   if(!a||!a.includes('OK'))throw new Error(a&&a.includes('NOREC')?'เกจนี้ยังไม่มีโหมดอัปเดต — ต้องลงที่ร้าน':'เกจไม่ตอบ');}
+  await L.close();await zz(400);
+  await L.open(921600);
+  if(!await L.wait(['FRREC'],10000))throw new Error('เกจไม่เข้าโหมดอัปเดต — ถอดสายเสียบใหม่ แล้วกดอีกครั้ง');
+  L.lines.length=0;
+  await L.send(fwFrame(1,file.subarray(0,224)));
+  let a=await L.wait(['ACK','NAK'],15000);if(!a||a[0]==='N')throw new Error('เกจไม่รับไฟล์ ('+(a||'ไม่ตอบ')+')');
+  const n=file.length-224;bar('#fwBar',0);
+  for(let p=224;p<file.length;){const k=Math.min(4096,file.length-p);await L.send(fwFrame(2,file.subarray(p,p+k)));
+   a=await L.wait(['ACK','NAK'],8000);if(!a||a[0]==='N')throw new Error('ส่งไม่สำเร็จ ('+(a||'สายหลุด')+')');
+   p+=k;const pc=Math.floor((p-224)*100/n);bar('#fwBar',pc);say('#fwMsg','กำลังอัปเดต '+pc+'% — ห้ามถอดสาย');}
+  say('#fwMsg','กำลังตรวจลายเซ็น...');await L.send(fwFrame(3,new Uint8Array(0)));
+  a=await L.wait(['DONE','NAK'],20000);if(!a||a[0]==='N')throw new Error('เกจไม่รับไฟล์ ('+(a||'ไม่ตอบ')+')');
+  bar('#fwBar',100);say('#fwMsg','อัปเดตเสร็จ ✓ เกจกำลังเริ่มใหม่ — FW '+a.split(' ')[1],'ok');
+ }catch(e){bar('#fwBar',null);say('#fwMsg',(e&&e.message||'ผิดพลาด')+' · ถ้าจอเกจขึ้น UPDATE MODE ให้กดอัปเดตอีกครั้ง','err');}
+ finally{await L.close();btn.disabled=false;}
+}
+$('#fwGo').onclick=fwUpdate;
+if(APP)fwLoad();
+
+/* ================= settings ================= */async function loadCfg(){
  try{const c=await getJ('/cfg');cfg={...cfg,...c};
   $('#wS').value=c.ssid||'';$('#wP').value=c.pass||'';$('#sShift').value=c.shift;$('#sScale').value=c.scale;$('#sBri').value=c.bright;$('#sEct').value=c.ectHot;$('#sBat').value=c.battLow;
   $('#sFl').checked=!!c.flash;$('#sFlip').checked=!!c.flip;$('#sStyle').value=c.style;
   $('#info').innerHTML=`เฟิร์มแวร์ ${esc(c.fw||'-')} · ${esc(c.model||'')}<br>SD การ์ด: ${c.sd?'พร้อม · ว่าง '+kb(c.free*1024):'ไม่พบ'}<br>ECM ID: ${esc(c.ecm||'-')}`;
+  licShow(c);
  }catch(e){$('#info').textContent=APP&&!LINK?'ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจก่อน แล้วค่าจะขึ้นเอง':'ติดต่อเกจไม่ได้';}
 }
 $('#wSave').onclick=async()=>{
