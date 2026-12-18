@@ -380,6 +380,36 @@ body.app .bk,body.app .gaugeonly{display:none!important}
 .wzx.ok{background:#0f2a18;border:1px solid #1d5a33;color:#7ff0a8}.wzx.warn{background:#17120a;border:1px solid #3a2a12;color:#ffcf7a}.wzx.info{background:#0e1820;border:1px solid #1d3a50;color:#9fdcff}
 .wzc{display:inline-block;font:800 16px var(--num);color:#fff;background:#18181d;border:1px solid var(--line2);border-radius:7px;padding:1px 8px}
 .wzk{text-align:center;margin-top:12px;font-size:13px}.wzk a{color:var(--dim)}
+/* ---- tune: start screen (2 big tiles) + file picker (one row per file, ⋯ for the rest) */
+.ts{display:grid;gap:10px;width:min(460px,100%);padding:6px}
+.tsh{text-align:center;margin-bottom:6px}.tsh b{display:block;font-size:22px;font-weight:900}.tsh span{color:var(--dim);font-size:14px}
+.tsf{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:1px solid var(--line2);border-radius:14px;background:#101014;color:#fff;text-align:left;font:inherit;cursor:pointer}
+.tsf:active{filter:brightness(1.3)}
+.tsf>i{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:#1d1d24;font:800 13px var(--num);font-style:normal;color:var(--dim)}
+.tsf>span{flex:1;min-width:0}.tsf b{display:block;font-size:16px}.tsf small{display:block;color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsf>em{font-style:normal;font-size:26px;color:var(--dim)}
+.tsf.ok{border-color:#1d5a33;background:#0c1a11}.tsf.ok>i{background:#17532f;color:#bff5d2}.tsf.ok small{color:#7ff0a8}
+.tsgo{padding:14px;font-size:16px;margin-top:4px}
+.fseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 12px}
+.fseg button{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;border:1px solid var(--line2);border-radius:11px;background:#0f0f13;color:var(--dim);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.fseg button b{font:800 12px var(--num);padding:2px 6px;border-radius:6px;background:#1d1d24}
+.fseg button.on{border-color:var(--red2);background:#1a0a0d;color:#fff}.fseg button.on b{background:var(--red);color:#fff}
+.fnow{padding:9px 12px;margin:0 0 10px;border-radius:10px;background:#0b0b0e;border:1px solid var(--line);color:var(--dim);font-size:13px}
+.fadd{display:flex;align-items:center;justify-content:center;padding:14px;margin:0 0 6px;border:1.5px dashed #3a3a46;border-radius:12px;background:#0d0d11;color:#fff;font-weight:800;cursor:pointer;position:relative}
+.fadd:active{filter:brightness(1.3)}.fadd input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.fdh{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font-size:13px;font-weight:800;color:var(--dim)}.fdh .dim{font-weight:400;font-size:12px;margin-right:auto}
+.fdh .b{padding:5px 10px;font-size:12px}
+.fi{display:grid;grid-template-columns:1fr auto;border:1px solid var(--line);border-radius:12px;background:#0b0b0e;overflow:hidden}
+.fi.on{border-color:var(--red2);background:#1a0a0d}
+.fm{display:flex;align-items:center;gap:12px;min-width:0;padding:11px 12px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fm:active{background:#18181e}
+.fm i{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#18181f;font-style:normal}
+.fi.on .fm i{background:var(--red);color:#fff;font-weight:800}
+.fm span{min-width:0}.fm b{display:block;word-break:break-all}.fm small{display:block;color:var(--dim);font-size:12px}
+.fx{width:48px;border:0;border-left:1px solid var(--line);background:none;color:var(--dim);font-size:20px;cursor:pointer}
+.fi.x .fx{color:#fff;background:#18181e}
+.fa{grid-column:1/-1;display:none;flex-wrap:wrap;gap:6px;padding:4px 12px 12px}.fi.x .fa{display:flex}
+.fe{padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--dim);font-size:13px;text-align:center}
 .wzb{margin:0 0 12px}.wzl a{color:var(--cy)}
 .setst{margin-top:10px;display:grid;gap:4px;font-size:14px}.setst .ok{color:var(--ok)}.setst .no{color:var(--warn)}
 /* ---- opening screen (~2 s): the gauge needle sweeps like a car's self-test */
@@ -476,10 +506,11 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
   <div class="tl" id="tl"></div>
  </aside>
  <div class="tview">
-  <div class="empty" id="tEmpty"><div class="steps">
-   <div class="stp" id="st1"><b>1</b><div>เปิดไฟล์ BIN<small id="st1t">จาก SD ในเกจ หรือจากมือถือ</small></div><button class="b s" id="st1b">เลือก</button></div>
-   <div class="stp" id="st2"><b>2</b><div>เปิดไฟล์ XDF<small id="st2t">ไฟล์คำอธิบายตาราง (TunerPro) · เก็บไว้ใน SD ของเกจ</small></div><label class="b s">เลือก<input type="file" id="xdfIn2"></label></div>
-   <div class="stp" id="st3"><b>3</b><div>เลือกตาราง<small>จากรายการตาราง ☰</small></div><button class="b s" id="st3b">รายการ</button></div>
+  <div class="empty" id="tEmpty"><div class="ts">
+   <div class="tsh"><b>เริ่มจูน</b><span id="tsSub">เลือก 2 ไฟล์ แล้วเข้าห้องจูนได้เลย</span></div>
+   <button class="tsf" id="st1"><i>BIN</i><span><b>ไฟล์จูน (BIN)</b><small id="st1t">แตะเพื่อเลือก</small></span><em>›</em></button>
+   <button class="tsf" id="st2"><i>XDF</i><span><b>ไฟล์ตาราง (XDF)</b><small id="st2t">แตะเพื่อเลือก</small></span><em>›</em></button>
+   <button class="b r tsgo hide" id="st3">☰ เลือกตารางที่จะจูน</button>
   </div></div>
   <div class="gw hide" id="gw"></div>
   <div class="g3w hide" id="g3w"><canvas id="g3c"></canvas>
@@ -619,22 +650,29 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 
 <!-- ================= dialogs ================= -->
 <div class="mod" id="mFile"><div class="mb">
- <div class="mh2">ไฟล์<button class="b s" data-close>✕</button></div>
- <div class="dh"><span id="binHd">ไฟล์ BIN</span> <span class="r dim" id="sdInfo"></span></div>
- <div class="dim" id="binInfo" style="margin:4px 0 8px">ยังไม่ได้เปิดไฟล์</div>
- <div class="row"><label class="b s"><span id="binInT">📂 เปิดจากมือถือ / คอม</span><input type="file" id="binIn"></label><label class="b s" id="upBinL">⬆ อัปโหลดลง SD<input type="file" id="upBin"></label><button class="b s" id="refFiles" title="โหลดรายการใหม่">↻</button></div>
- <div class="bar" id="upBar"><i></i></div><div class="msg" id="upMsg" style="margin:0;min-height:0"></div>
- <div class="list" id="binList" style="margin-top:8px"></div>
- <div class="apponly">
-  <div class="dh" style="margin-top:16px">SD ในเกจ <span class="r dim" id="sdInfo2"></span></div>
-  <div class="bar" id="sdBar"><i></i></div><div class="msg" id="sdMsg2" style="margin:0;min-height:0"></div>
-  <div class="list" id="sdList" style="margin-top:6px"></div>
+ <div class="mh2">เลือกไฟล์<button class="b s" data-close>✕</button></div>
+ <div class="fseg" id="fSeg"><button data-f="bin" class="on"><b>BIN</b>ไฟล์จูน</button><button data-f="xdf"><b>XDF</b>ไฟล์ตาราง</button></div>
+ <div class="bar" id="sdBar"><i></i></div><div class="msg" id="sdMsg2" style="margin:0 0 6px;min-height:0"></div>
+ <div id="fBin">
+  <div class="fnow" id="binInfo">ยังไม่ได้เปิดไฟล์</div>
+  <label class="fadd"><span id="binInT">＋ เพิ่มไฟล์ BIN จากมือถือ / คอม</span><input type="file" id="binIn"></label>
+  <div class="bar" id="upBar"><i></i></div><div class="msg" id="upMsg" style="margin:0;min-height:0"></div>
+  <div class="fdh"><span id="binHd">ใน SD ของเกจ</span><span class="dim" id="sdInfo"></span><label class="b s" id="upBinL" title="อัปโหลดไฟล์จากเครื่องลง SD">⬆ ลง SD<input type="file" id="upBin"></label><button class="b s" id="refFiles" title="โหลดรายการใหม่">↻</button></div>
+  <div class="list" id="binList"></div>
+  <div class="apponly">
+   <div class="fdh"><span>ใน SD ของเกจ</span><span class="dim" id="sdInfo2"></span></div>
+   <div class="list" id="sdList"></div>
+  </div>
  </div>
- <div class="dh" style="margin-top:16px">XDF</div>
- <div class="row" style="margin-top:6px"><span id="xdfName" class="dim grow">ยังไม่มี XDF</span><label class="b s">📄 เลือก XDF<input type="file" id="xdfIn"></label><button class="b s o hide" id="xdfForget">ลืม</button></div>
- <div class="dim" style="margin-top:4px" id="xdfNote">XDF ที่เลือกจะถูกเก็บไว้ใน SD ของเกจ (โฟลเดอร์ XDF) และเปิดให้เองครั้งต่อไป</div>
- <div class="msg" id="xdfMsg" style="margin:0;min-height:0"></div>
- <div class="list" id="xdfList" style="margin-top:6px"></div>
+ <div id="fXdf" class="hide">
+  <div class="fnow" id="xdfName">ยังไม่มี XDF</div>
+  <label class="fadd">＋ เพิ่มไฟล์ XDF<input type="file" id="xdfIn"></label>
+  <div class="msg" id="xdfMsg" style="margin:0;min-height:0"></div>
+  <div class="fdh"><span>XDF ที่เก็บไว้</span><button class="b s o hide" id="xdfForget">ไม่ใช้ XDF นี้</button></div>
+  <div class="list" id="xdfList"></div>
+  <div class="apponly"><div class="fdh"><span>ใน SD ของเกจ</span></div><div class="list" id="sdXList"></div></div>
+  <div class="dim" style="margin-top:8px;font-size:12px" id="xdfNote">XDF ที่เลือกจะถูกเก็บไว้ใน SD ของเกจ (โฟลเดอร์ XDF) และเปิดให้เองครั้งต่อไป</div>
+ </div>
 </div></div>
 
 <div class="mod" id="mPaste"><div class="mb">
@@ -973,7 +1011,7 @@ function useBin(buf,name,fromSd){
  $('#saveDot').classList.add('hide');
  const sh=isSh(BIN);$('#binInfo').innerHTML=`<b style="color:#fff">${esc(name)}</b> · ${kb(BIN.length)} · `+(sh?'<span class="ok">Shindengen</span>':'<span class="warn">ไม่ใช่ Shindengen (เกจอัดไม่ได้)</span>');
  tMsg('เปิด '+name+' แล้ว'+(X?'':' — เลือก XDF ต่อ'),'ok');
- if(X)mod('#mFile',false);binList();
+ if(X)mod('#mFile',false);else fSeg('xdf');binList();
  ready();
 }
 async function loadBinSd(n){
@@ -988,8 +1026,13 @@ function ready(){
 
 /* ---- file window: BIN files on the SD (open / download / delete / upload) + XDF ---- */
 let sdBins=[];
-function fileWin(){say('#upMsg','');say('#xdfMsg','');say('#sdMsg2','');loadBins();loadXdfs();loadSd();mod('#mFile',true);}
-$('#fileBtn').onclick=fileWin;$('#st1b').onclick=fileWin;
+function fileWin(w){say('#upMsg','');say('#xdfMsg','');say('#sdMsg2','');loadBins();loadXdfs();loadSd();fSeg(typeof w==='string'?w:BIN&&!X?'xdf':'bin');mod('#mFile',true);}
+function fSeg(w){$$('#fSeg button').forEach(b=>b.classList.toggle('on',b.dataset.f===w));$('#fBin').classList.toggle('hide',w!=='bin');$('#fXdf').classList.toggle('hide',w!=='xdf');}
+$('#fSeg').onclick=e=>{const b=e.target.closest('button');if(b)fSeg(b.dataset.f);};
+// one file = one row: tap the row to open it, ⋯ shows the rest (send / save / delete)
+function fRow(n,z,on,key,acts){const e=esc(n);return `<div class="fi${on?' on':''}"><button class="fm" data-${key}="${e}"><i>${on?'✓':'📄'}</i><span><b>${e}</b><small>${z}${on?' · เปิดอยู่':''}</small></span></button>${acts?`<button class="fx" data-more title="ตัวเลือก">⋯</button><div class="fa">${acts}</div>`:''}</div>`;}
+$('#mFile').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(!m)return;const r=m.parentElement,o=r.classList.contains('x');$$('#mFile .fi.x').forEach(x=>x.classList.remove('x'));r.classList.toggle('x',!o);});
+$('#fileBtn').onclick=()=>fileWin();$('#st1').onclick=()=>fileWin('bin');$('#st2').onclick=()=>fileWin('xdf');
 async function loadBins(){
  try{const a=await fsLs('/MAPS');
   if(!a.sd){sdBins=[];$('#sdInfo').textContent='ไม่พบ SD การ์ด';}else{sdBins=a.files||[];$('#sdInfo').textContent=a.app?'เก็บในมือถือ '+sdBins.length+' ไฟล์':'SD ว่าง '+kb(a.free*1024);}
@@ -997,8 +1040,8 @@ async function loadBins(){
  binList();
 }
 function binList(){
- $('#binList').innerHTML=sdBins.length?sdBins.map(f=>`<div class="item${f.n===binName?' on':''}"><span class="n">${esc(f.n)}</span><span class="z">${kb(f.s)}</span>
-  <button class="b s r" data-open="${esc(f.n)}">เปิด</button>${APP?`<button class="b s" data-dl="${esc(f.n)}" title="บันทึกลงมือถือ (Files)">⬇</button><button class="b s" data-send="${esc(f.n)}" title="ส่งเข้าเกจ">📤</button>`:`<a class="b s" href="/api/get?p=/MAPS/${encodeURIComponent(f.n)}" download="${esc(f.n)}">⬇</a>`}<button class="b s o" data-del="/MAPS/${esc(f.n)}">ลบ</button></div>`).join(''):'<div class="dim">ยังไม่มีไฟล์ BIN ใน'+SDN+'</div>';
+ $('#binList').innerHTML=sdBins.length?sdBins.map(f=>{const e=esc(f.n);return fRow(f.n,kb(f.s),f.n===binName,'open',
+  (APP?`<button class="b s" data-send="${e}">📤 ส่งเข้าเกจ</button><button class="b s" data-dl="${e}">⬇ บันทึกลงเครื่อง</button>`:`<a class="b s" href="/api/get?p=/MAPS/${encodeURIComponent(f.n)}" download="${e}">⬇ บันทึกลงเครื่อง</a>`)+`<button class="b s o" data-del="/MAPS/${e}">🗑 ลบ</button>`);}).join(''):'<div class="fe">ยังไม่มีไฟล์ — กด ＋ เพิ่มไฟล์ด้านบน</div>';
 }
 $('#refFiles').onclick=loadBins;
 $('#binList').addEventListener('click',async e=>{
@@ -1020,18 +1063,19 @@ async function loadSd(){
 }
 function sdShow(){
  if(!APP)return;
- if(!LINK){$('#sdList').innerHTML='<div class="dim">ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจแล้วไฟล์ใน SD จะขึ้นที่นี่ <button class="b s" data-link>วิธีเชื่อมต่อ</button></div>';return;}
- const row=(f,dir)=>`<div class="item"><span class="n">${esc(f.n)}</span><span class="z">${dir==='/XDF'?'XDF · ':''}${kb(f.s)}</span>
-  <button class="b s r" data-take="${dir}/${esc(f.n)}" title="คัดลอกเข้าแอปแล้วเปิด">เปิด</button><button class="b s o" data-sdel="${dir}/${esc(f.n)}">ลบ</button></div>`;
- $('#sdList').innerHTML=(sdOn.length?sdOn.map(f=>row(f,'/MAPS')).join(''):'<div class="dim">ยังไม่มีไฟล์ BIN ใน SD</div>')+sdX.map(f=>row(f,'/XDF')).join('');
+ if(!LINK){$('#sdList').innerHTML='<div class="fe">ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจแล้วไฟล์ใน SD จะขึ้นที่นี่<br><button class="b s" data-link style="margin-top:8px">วิธีเชื่อมต่อ</button></div>';$('#sdXList').innerHTML='<div class="fe">ยังไม่ได้ต่อเกจ</div>';return;}
+ const row=(f,dir)=>fRow(f.n,kb(f.s)+' · แตะ = คัดลอกเข้าแอปแล้วเปิด',false,'take',`<button class="b s o" data-sdel="${dir}/${esc(f.n)}">🗑 ลบออกจาก SD</button>`).replace(`data-take="${esc(f.n)}"`,`data-take="${dir}/${esc(f.n)}"`);
+ $('#sdList').innerHTML=sdOn.length?sdOn.map(f=>row(f,'/MAPS')).join(''):'<div class="fe">ยังไม่มีไฟล์ BIN ใน SD</div>';
+ $('#sdXList').innerHTML=sdX.length?sdX.map(f=>row(f,'/XDF')).join(''):'<div class="fe">ยังไม่มีไฟล์ XDF ใน SD</div>';
 }
-$('#sdList').addEventListener('click',async e=>{
+async function sdAct(e){
  const b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-link')){linkWin();return;}
  const d=b.dataset.sdel,t=b.dataset.take;
  if(d){if(!confirm('ลบไฟล์ '+d+' ออกจาก SD ของเกจ?'))return;try{const j=await postJ('/api/del',{p:d});say('#sdMsg2',j.ok?'ลบออกจาก SD แล้ว':'ลบไม่สำเร็จ',j.ok?'ok':'err');}catch(err){say('#sdMsg2','การเชื่อมต่อหลุด','err');}loadSd();}
  if(t)sdTake(t);
-});
+}
+$('#sdList').addEventListener('click',sdAct);$('#sdXList').addEventListener('click',sdAct);
 // a file on the SD → into the phone, then open it
 async function sdTake(p){
  const dir=p.slice(0,p.lastIndexOf('/')),n=p.slice(p.lastIndexOf('/')+1);
@@ -1067,8 +1111,7 @@ async function loadXdfs(){
  xdfList();
 }
 function xdfList(){
- $('#xdfList').innerHTML=sdXdfs.length?sdXdfs.map(f=>`<div class="item${f.n===xdfSd?' on':''}"><span class="n">${esc(f.n)}</span><span class="z">${kb(f.s)}</span>
-  <button class="b s r" data-xopen="${esc(f.n)}">เปิด</button><button class="b s o" data-xdel="${esc(f.n)}">ลบ</button></div>`).join(''):'<div class="dim">ยังไม่มีไฟล์ XDF ใน'+SDN+'</div>';
+ $('#xdfList').innerHTML=sdXdfs.length?sdXdfs.map(f=>fRow(f.n,kb(f.s),f.n===xdfSd,'xopen',`<button class="b s o" data-xdel="${esc(f.n)}">🗑 ลบ</button>`)).join(''):'<div class="fe">ยังไม่มีไฟล์ XDF — กด ＋ เพิ่มไฟล์ด้านบน</div>';
 }
 $('#xdfList').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset.xdel,o=b.dataset.xopen;
@@ -1143,7 +1186,7 @@ function listShow(on){
 }
 $('#listBtn').onclick=()=>listShow(narrow()?!$('#tlist').classList.contains('on'):!listOn);
 $('#tlX').onclick=$('#scrim').onclick=()=>listShow(false);
-$('#st3b').onclick=()=>listShow(true);
+$('#st3').onclick=()=>listShow(true);
 $('#tName').onclick=()=>{if(X&&BIN)listShow(narrow()?true:!listOn);else fileWin();};
 $('#tlist').classList.toggle('off',!listOn);$('#listBtn').classList.toggle('on',listOn&&!narrow());
 function groups(q){
@@ -1181,9 +1224,11 @@ function sub(t){const d=t.kind==='t'?t.z.d:t.d,u=t.kind==='t'?t.z.units:t.units;
  return (t.kind==='t'?d.rows+'×'+d.cols+' · ':'')+'0x'+d.addr.toString(16).toUpperCase()+' · '+d.bits+' bit'+(u?' · '+u:'');}
 function tuneShow(){
  const ok=!!(X&&BIN),has=ok&&!!cur,isT=has&&cur.kind==='t';
- $('#st1').classList.toggle('ok',!!BIN);$('#st2').classList.toggle('ok',!!X);$('#st3').classList.toggle('ok',has);
- $('#st1t').textContent=BIN?binName+' · '+kb(BIN.length):APP?'ไฟล์ที่เก็บในแอป หรือเพิ่มจากมือถือ':'จาก SD ในเกจ หรือจากมือถือ';
- $('#st2t').textContent=X?($('#xdfName').textContent):'ไฟล์คำอธิบายตาราง (TunerPro) · เก็บไว้ใน'+(APP?'แอป':' SD ของเกจ');
+ $('#st1').classList.toggle('ok',!!BIN);$('#st2').classList.toggle('ok',!!X);$('#st3').classList.toggle('hide',!ok);
+ $('#st1t').textContent=BIN?'✓ '+binName+' · '+kb(BIN.length):'แตะเพื่อเลือก';
+ $('#st2t').textContent=X?'✓ '+$('#xdfName').textContent:'แตะเพื่อเลือก · เลือกครั้งเดียว แอปจำไว้';
+ $('#tsSub').textContent=ok?'พร้อมแล้ว — เลือกตารางที่จะจูน':BIN?'อีกไฟล์เดียว — เลือกไฟล์ตาราง XDF':'เลือก 2 ไฟล์ แล้วเข้าห้องจูนได้เลย';
+ $('#fileBtn').parentElement.classList.toggle('hide',!ok);
  $('#tEmpty').classList.toggle('hide',has);
  $('#gw').classList.toggle('hide',!isT||v3);$('#g3w').classList.toggle('hide',!isT||!v3);$('#cEdW').classList.toggle('hide',!has||isT);
  $('#g3Btn').disabled=!isT;$('#g3Btn').classList.toggle('on',isT&&v3);if(isT&&v3)g3Req();
@@ -1838,7 +1883,7 @@ async function importBin(f){
  try{const j=await fsPut('/MAPS',nm+'.BIN',f);if(!j.ok)throw 0;await loadBins();await loadBinSd(nm+'.BIN');}
  catch(e){tMsg('เก็บไฟล์ในมือถือไม่สำเร็จ (พื้นที่เต็ม?)','err');}
 }
-$('#xdfIn').onchange=$('#xdfIn2').onchange=e=>{const f=e.target.files[0];e.target.value='';openXdfFile(f);};
+$('#xdfIn').onchange=e=>{const f=e.target.files[0];e.target.value='';openXdfFile(f);};
 $('#binIn').onchange=e=>{const f=e.target.files[0];e.target.value='';openBinFile(f);};
 $('#xdfForget').onclick=()=>{try{localStorage.removeItem('xdf');localStorage.removeItem('xdfName');}catch(e){}store('xdfOff',true);xdfSd='';store('xdfSd','');xdfList();X=null;cur=null;$('#xdfName').textContent='ยังไม่มี XDF';$('#xdfForget').classList.add('hide');ready();};
 // computer: drop files anywhere on the tune room
@@ -1985,7 +2030,7 @@ $('#gSpan').onchange=gDraw;
 /* ================= app ⇄ gauge ================= */
 function appInit(){
  document.body.classList.add('app');
- $('#stt').textContent='ไม่ได้ต่อเกจ';$('#binInT').textContent='📂 เพิ่มไฟล์จากมือถือ';$('#binHd').textContent='ในมือถือ (แอป)';
+ $('#stt').textContent='ไม่ได้ต่อเกจ';$('#binInT').textContent='＋ เพิ่มไฟล์ BIN จากมือถือ';$('#binHd').textContent='ในมือถือ (แอป)';
  $('#caGet').href=GAUGE+'/ca.crt';$('#caGet').target='_blank';
  $('.st').onclick=linkWin;$('#noLinkB').onclick=linkWin;$('#lkOpen').onclick=linkWin;
  setInterval(linkTry,3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)linkTry();});
@@ -2056,8 +2101,8 @@ function wzDraw(){
   if(isInst())h+=box('ok','✓ ติดตั้งแอปแล้ว — ครั้งต่อไปเปิดจากไอคอน <b>FR TUNE</b> ได้เลย ไม่ต้องมีเน็ต');
   else{
    h+=box('info','ตอนนี้เปิดอยู่ในเบราว์เซอร์ · ติดตั้งครั้งเดียว ใช้ได้แม้ไม่มีเน็ต');
-   if(instEv)h+='<div class="wzb"><button class="b r" id="wzInst">📲 ติดตั้งแอป</button></div>';
-   h+=ios?li(['เปิดหน้านี้ด้วย <b>Safari</b> (ถ้าเปิดจาก LINE / Facebook ให้กด ⋯ › เปิดใน Safari)','กดปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรขึ้น) ที่แถบล่าง','เลื่อนหา <b>เพิ่มไปยังหน้าจอโฮม</b> › กด <b>เพิ่ม</b>','ปิดหน้านี้ แล้วเปิดแอป <b>FR TUNE</b> จากหน้าจอโฮม — แอปจะพาทำขั้นต่อไป'])
+   if(instEv)h+='<div class="wzb"><button class="b r" id="wzInst" style="width:100%;padding:14px;font-size:16px">📲 ติดตั้งลงหน้าจอโฮม (แตะครั้งเดียว)</button></div>';
+   h+=ios?li(['เปิดหน้านี้ด้วย <b>Safari</b> (ถ้าเปิดจาก LINE / Facebook ให้กด ⋯ › เปิดใน Safari)','กดปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรขึ้น) ที่แถบล่าง<br><span class="dim">ถ้าไม่เห็น กด <b>⋯</b> ก่อน แล้วเลือก แชร์</span>','เลื่อนหา <b>เพิ่มไปยังหน้าจอโฮม</b> › กด <b>เพิ่ม</b>','ปิดหน้านี้ แล้วเปิดแอป <b>FR TUNE</b> จากหน้าจอโฮม — แอปจะพาทำขั้นต่อไป'])
     :and?li(['กด <b>⋮</b> มุมขวาบนของ Chrome','เลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b>','เปิดแอป <b>FR TUNE</b> จากหน้าจอ — แอปจะพาทำขั้นต่อไป'])
     :li(['กดไอคอนติดตั้ง ⊕ ที่ช่องที่อยู่ของ Chrome / Edge','หรือใช้ในเบราว์เซอร์ต่อไปก็ได้ กด ถัดไป']);
   }
