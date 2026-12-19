@@ -355,17 +355,12 @@ body.full #fullBtn{border-color:var(--cy);color:var(--cy)}
 .dtc{display:flex;align-items:center;gap:12px;padding:12px 14px;background:#0b0b0e;border:1px solid var(--line);border-radius:12px}
 .dtc b{font:800 26px var(--num);color:var(--red2)}
 canvas.logo{width:100%;max-width:320px;aspect-ratio:4/3;background:#000;display:block;border:1px solid var(--line);border-radius:8px}
-body:not(.app) .apponly{display:none!important}
-body.app #upBinL,body.app #appGet,body.app:not(.linked) #liveBtn{display:none!important}
+body:not(.linked) #liveBtn{display:none!important}
 body.app .st{cursor:pointer}
 .nolink{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border:1px solid #3a2a12;background:#17120a;border-radius:12px;color:#ffcf7a;font-size:14px}
 .nolink.hide{display:none}
 .b.dis{opacity:.4;pointer-events:none}
 .sdl{margin:10px 0 12px;padding-left:22px;line-height:1.75;font-size:14px}
-.bk{font-size:11px;font-weight:700;color:#ffcf7a;border:1px solid #5a4316;background:#1c150a;border-radius:10px;padding:1px 8px}
-body.app .bk,body.app .gaugeonly{display:none!important}
-.bkn{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:9px 12px;border:1px solid #5a4316;background:#1c150a;border-radius:12px;color:#ffcf7a;font-size:13px;line-height:1.5}
-.bkn>b{flex:none;padding:2px 9px;border-radius:9px;background:#ffb020;color:#1c1204;font-size:12px}
 /* ---- app setup guide */
 .wzs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 14px}
 .wzs button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px;border:1px solid var(--line);border-radius:10px;background:#0d0d10;color:var(--dim);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
@@ -524,7 +519,7 @@ body.cmode #newsTop,body.cmode #noLink{display:none!important}
 <div class="sp-s" id="splS">FR TUNE</div>
 <div class="sp-l"><i></i></div>
 </div></div>
-<div id="gate" class="apponly"><div class="gt">
+<div id="gate"><div class="gt">
  <div class="gb"><div class="brand sp-b"><i></i><b>FEEL <em>RACING</em></b></div></div>
  <div class="gsteps" id="gSt"><span>① บัญชี</span><span>② เกจของฉัน</span><span>③ เริ่มใช้งาน</span></div>
  <div id="gBody"></div>
@@ -532,17 +527,16 @@ body.cmode #newsTop,body.cmode #noLink{display:none!important}
 <script>(function(){var s=document.getElementById('spl'),a=location.protocol==='https:'||/[?&]pwa(&|$)/.test(location.search),r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.getElementById('splS').textContent=a?'FR TUNE · แอปจูนเครื่อง':'ระบบสำรอง · หน้าเว็บในเกจ';
 setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},450);},r?900:2000);})();</script>
-<header><div class="brand"><i></i><b>FEEL <em>RACING</em></b><span>Race Telemetry</span><small class="bk">สำรอง</small></div>
-<div class="navrow"><div class="msw apponly" id="msw" role="tablist" aria-label="ใช้งาน หรือ ชุมชน"><button data-m="tool" class="on">🛠 ใช้งาน</button><button data-m="com">👥 ชุมชน<i class="hide" id="comBd"></i></button></div>
+<header><div class="brand"><i></i><b>FEEL <em>RACING</em></b><span>Race Telemetry</span></div>
+<div class="navrow"><div class="msw" id="msw" role="tablist" aria-label="ใช้งาน หรือ ชุมชน"><button data-m="tool" class="on">🛠 ใช้งาน</button><button data-m="com">👥 ชุมชน<i class="hide" id="comBd"></i></button></div>
 <nav id="nav">
 <button data-t="dash" class="on">เกจ</button><button data-t="tune">ห้องจูน</button><button data-t="afr">เก็บ AFR<span class="rd hide" id="capDot"></span></button><button data-t="graph">กราฟ</button><button data-t="dtc">รหัสเสีย<span class="bd hide" id="dtcBd"></span></button><button data-t="set">ตั้งค่า</button>
 <button data-t="news" class="cmb">ประกาศ<span class="rd hide" id="newsBd"></span></button><button data-t="group" class="cmb">แชทกลุ่ม<span class="bd hide" id="grpBd"></span></button><button data-t="shop" class="cmb">แชทกับร้าน<span class="bd hide" id="shopBd"></span></button><button data-t="contact" class="cmb">ติดต่อร้าน</button><button data-t="me" class="cmb">บัญชี</button>
 </nav></div>
 <div class="st"><span class="dot" id="dot"></span><span id="stt">กำลังเชื่อมต่อ</span></div><button class="hb" id="chatB" title="แชทกับร้าน" aria-label="แชทกับร้าน">💬<i class="hide" id="chatBd"></i></button></header>
 <main id="main">
-<div class="bkn gaugeonly"><b>ระบบสำรอง</b><span class="grow">หน้าเว็บในเกจ · ระบบหลักคือแอป <b>FR TUNE</b> — สแกน QR ที่จอเกจ เมนู "เชื่อมต่อมือถือ"</span></div>
 <div class="nolink hide" id="noLink"><span class="grow">ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง</span><button class="b s" id="noLinkB">วิธีเชื่อมต่อ</button></div>
-<div id="newsTop" class="apponly"></div>
+<div id="newsTop"></div>
 
 <!-- ================= GAUGE ================= -->
 <section id="dash" class="on">
@@ -689,42 +683,42 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <div class="bar" id="lgBar"><i></i></div><div class="msg" id="lgMsg"></div>
 <div class="dim">ขนาดจอ 320 × 240 · ตอนเปิดเครื่องจะมีแถบโหลดสีแดงบาง ๆ ที่ขอบล่างของรูป</div></div>
 <div class="card"><h2>ข้อมูลเกจ</h2><div class="dim" id="info">-</div></div>
-<div class="card apponly" id="fwCard"><h2>อัปเดตเกจ</h2>
+<div class="card" id="fwCard"><h2>อัปเดตเกจ</h2>
 <div class="dim" id="fwInfo">กำลังดูเวอร์ชันล่าสุด...</div>
 <div class="dim" id="fwFile" style="margin-top:4px"></div>
 <div class="row" style="margin-top:8px"><button class="b r" id="fwWifi">📶 อัปเดตผ่าน Wi-Fi</button><button class="b s" id="fwDl">⬇ โหลดไฟล์อัปเดต</button><button class="b s" id="fwGo">🔌 ผ่านสาย USB (คอม)</button></div>
 <div class="bar" id="fwBar"><i></i></div><div class="msg" id="fwMsg"></div>
 <div class="dim" style="font-size:12px;margin-top:6px;line-height:1.6">ผ่าน Wi-Fi: ① ตอนมีเน็ต แอปโหลดไฟล์เก็บไว้ในมือถือ ② ต่อ Wi-Fi เกจ แล้วกด “อัปเดตผ่าน Wi-Fi” (ต้องมีการ์ด SD ในเกจ) · ระหว่างอัปเดตห้ามปิดกุญแจรถ — ถ้าไฟดับกลางทาง เปิดกุญแจใหม่ เกจจะอัปเดตต่อเอง<br>ผ่านสาย USB: ใช้คอมพิวเตอร์ เปิดแอปด้วย Chrome หรือ Edge แล้วเสียบสายเข้าเกจ</div></div><div class="card"><h2>แอป FR TUNE</h2>
 <div class="dim" style="line-height:1.6">แอปเดียวใช้ได้ทั้งตอนไม่มีเกจ (จูนไฟล์ในมือถือ) และตอนต่อเกจ (ค่าสด · ไฟล์ใน SD · รหัสเสีย · ตั้งค่า) · ครั้งแรกต้องติดตั้งใบรับรองของเกจในมือถือ 1 ครั้ง</div>
-<div class="row" style="margin-top:8px"><button class="b r s apponly" id="lkOpen">📋 คู่มือตั้งค่า / เชื่อมต่อเกจ</button><a class="b s" id="caGet" href="/ca.crt">ติดตั้งใบรับรองเกจ</a><a class="b s" id="appGet" href="https://brightonmaxview-cyber.github.io/fr-tune/" target="_blank" rel="noopener">เปิดแอป (ต้องมีเน็ต ครั้งแรก)</a></div>
-<div class="setst apponly" id="lkInfo"></div></div>
+<div class="row" style="margin-top:8px"><button class="b r s" id="lkOpen">📋 คู่มือตั้งค่า / เชื่อมต่อเกจ</button><a class="b s" id="caGet" href="http://192.168.4.1/ca.crt" target="_blank">ติดตั้งใบรับรองเกจ</a></div>
+<div class="setst" id="lkInfo"></div></div>
 </div>
 </div>
 </section>
 
 <!-- ================= COMMUNITY (app): announcements · group chat · chat with the shop · contacts · my account ================= -->
-<section id="news" class="apponly"><div class="cwrap">
+<section id="news"><div class="cwrap">
 <div class="chd"><b>📢 ประกาศจากร้าน</b><span>ข่าว โปรโมชัน และอัปเดตจาก FEEL RACING</span></div>
 <div class="nl" id="nwList"><div class="cempty">ยังไม่มีประกาศจากร้าน</div></div>
 </div></section>
 
-<section id="group" class="apponly"><div class="cwrap">
+<section id="group"><div class="cwrap">
 <div class="chd"><b>👥 แชทกลุ่ม Smart Gauge</b><span>คุยกับเจ้าของเกจทุกคน · ร้านอยู่ในกลุ่มด้วย</span></div>
 <div id="gpBody"><div class="cempty">กำลังโหลด...</div></div>
 </div></section>
 
-<section id="shop" class="apponly"><div class="cwrap">
+<section id="shop"><div class="cwrap">
 <div class="chd"><b>💬 แชทกับร้าน</b><span>คุยส่วนตัวกับร้าน FEEL RACING — คนอื่นไม่เห็น</span></div>
 <div class="card chost" id="shopHost"></div>
 </div></section>
 
-<section id="contact" class="apponly"><div class="cwrap">
+<section id="contact"><div class="cwrap">
 <div class="chd"><b>📞 ติดต่อร้าน</b><span>ช่องทางติดต่อ FEEL RACING</span></div>
 <div class="ctl" id="ctList"><div class="dim">ยังไม่มีข้อมูล (ต้องต่ออินเทอร์เน็ตครั้งแรก)</div></div>
 <button class="b r" id="ctChat" style="margin-top:14px;width:100%">💬 แชทกับร้าน</button>
 </div></section>
 
-<section id="me" class="apponly"><div class="cwrap">
+<section id="me"><div class="cwrap">
 <div class="chd"><b>👤 บัญชีของฉัน</b><span>ข้อมูลที่ร้านเห็น · เกจของฉัน · โปรไฟล์ในแชทกลุ่ม</span></div>
 <div class="card" id="acCard"><h2>ข้อมูลของฉัน <span class="r dim" id="acState"></span></h2>
 <div id="acOut">
@@ -791,11 +785,11 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
  <div class="bar" id="sdBar"><i></i></div><div class="msg" id="sdMsg2" style="margin:0 0 6px;min-height:0"></div>
  <div id="fBin">
   <div class="fnow" id="binInfo">ยังไม่ได้เปิดไฟล์</div>
-  <label class="fadd"><span id="binInT">＋ เพิ่มไฟล์ BIN จากมือถือ / คอม</span><input type="file" id="binIn"></label>
+  <label class="fadd"><span id="binInT">＋ เพิ่มไฟล์ BIN จากมือถือ</span><input type="file" id="binIn"></label>
   <div class="bar" id="upBar"><i></i></div><div class="msg" id="upMsg" style="margin:0;min-height:0"></div>
-  <div class="fdh"><span id="binHd">ใน SD ของเกจ</span><span class="dim" id="sdInfo"></span><label class="b s" id="upBinL" title="อัปโหลดไฟล์จากเครื่องลง SD">⬆ ลง SD<input type="file" id="upBin"></label><button class="b s" id="refFiles" title="โหลดรายการใหม่">↻</button></div>
+  <div class="fdh"><span id="binHd">ในมือถือ (แอป)</span><span class="dim" id="sdInfo"></span><button class="b s" id="refFiles" title="โหลดรายการใหม่">↻</button></div>
   <div class="list" id="binList"></div>
-  <div class="apponly">
+  <div>
    <div class="fdh"><span>ใน SD ของเกจ</span><span class="dim" id="sdInfo2"></span></div>
    <div class="list" id="sdList"></div>
   </div>
@@ -806,8 +800,8 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
   <div class="msg" id="xdfMsg" style="margin:0;min-height:0"></div>
   <div class="fdh"><span>XDF ที่เก็บไว้</span><button class="b s o hide" id="xdfForget">ไม่ใช้ XDF นี้</button></div>
   <div class="list" id="xdfList"></div>
-  <div class="apponly"><div class="fdh"><span>ใน SD ของเกจ</span></div><div class="list" id="sdXList"></div></div>
-  <div class="dim" style="margin-top:8px;font-size:12px" id="xdfNote">XDF ที่เลือกจะถูกเก็บไว้ใน SD ของเกจ (โฟลเดอร์ XDF) และเปิดให้เองครั้งต่อไป</div>
+  <div><div class="fdh"><span>ใน SD ของเกจ</span></div><div class="list" id="sdXList"></div></div>
+  <div class="dim" style="margin-top:8px;font-size:12px" id="xdfNote">XDF ที่เลือกจะถูกเก็บไว้ในแอป และเปิดให้เองครั้งต่อไป</div>
  </div>
 </div></div>
 
@@ -841,23 +835,22 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
   <div class="tx"><b>บันทึกเป็นไฟล์ใหม่</b><small>ไฟล์เดิมยังอยู่ครบ · ตั้งชื่อใหม่ (A-Z 0-9 _ - ไม่เกิน 8 ตัว)</small>
    <div class="row" style="margin-top:6px;gap:6px"><input id="saveName" maxlength="8" placeholder="ชื่อใหม่" style="width:140px;text-transform:uppercase;font-weight:800"><span class="dim">.BIN</span></div></div>
   <button class="b" id="saveNew">บันทึกเป็นไฟล์ใหม่</button></div>
- <div class="row" style="margin-top:12px"><button class="b r apponly" id="saveSend">📤 ส่งเข้าเกจ</button><button class="b s" id="saveDl">⬇ ดาวน์โหลดลงมือถือ / คอม</button><span class="dim grow" id="svNote">ไฟล์ใน SD อัดลงกล่องได้ที่จอเกจ เมนู "อัดไฟล์ ECU"</span></div>
+ <div class="row" style="margin-top:12px"><button class="b r" id="saveSend">📤 ส่งเข้าเกจ</button><button class="b s" id="saveDl">⬇ ดาวน์โหลดลงมือถือ / คอม</button><span class="dim grow" id="svNote">ส่งเข้าเกจตอนเปิดกุญแจ แล้วอัดลงกล่องที่จอเกจ เมนู "อัดไฟล์ ECU"</span></div>
  <div class="bar" id="svBar"><i></i></div><div class="msg" id="svMsg"></div>
 </div></div>
 
-<!-- app: send a saved BIN to the gauge (the file rides in the link to the gauge page) -->
+<!-- send a saved BIN to the gauge while it is not connected yet: the button wakes up by itself when the gauge answers -->
 <div class="mod" id="mSend"><div class="mb">
  <div class="mh2">📤 ส่งไฟล์เข้าเกจ<button class="b s" data-close>✕</button></div>
- <div class="dim">ไฟล์ <b id="sdName" style="color:#fff">-</b></div>
+ <div class="dim">ไฟล์ <b id="sdName" style="color:#fff">-</b> · ยังไม่ได้ต่อเกจ</div>
  <ol class="sdl">
   <li>เปิดกุญแจรถ ให้เกจติด</li>
   <li>ต่อ Wi-Fi ของเกจที่มือถือ (การตั้งค่า → Wi-Fi)</li>
-  <li>กด <b>เปิดหน้าเกจ</b> → หน้าเว็บเกจขึ้นมาพร้อมไฟล์ → กด <b>บันทึกลง SD</b></li>
+  <li>กลับมาที่แอป รอให้ขึ้น <b>ต่อเกจแล้ว</b> → กด <b>ส่งเข้าเกจ</b></li>
   <li>อัดลงกล่องที่จอเกจ เมนู "อัดไฟล์ ECU"</li>
  </ol>
- <div class="row"><a class="b r dis" id="sdGo" target="_blank" rel="opener">เปิดหน้าเกจ</a><button class="b s" id="sdDl">⬇ บันทึกลงมือถือแทน</button></div>
- <div class="msg" id="sdMsg"></div>
- <div class="note">ถ้าหน้าเกจไม่ขึ้นไฟล์: กด "บันทึกลงมือถือแทน" แล้วเปิด <b>192.168.4.1</b> ใน Safari / Chrome → ห้องจูน → ไฟล์ → ⬆ อัปโหลดลง SD</div>
+ <div class="row"><button class="b r" id="sdGo" disabled>กำลังรอเกจ...</button><button class="b s" id="sdHow">วิธีเชื่อมต่อ</button><button class="b s" id="sdDl">⬇ บันทึกลงมือถือแทน</button></div>
+ <div class="bar" id="sdBar"><i></i></div><div class="msg" id="sdMsg"></div>
 </div></div>
 
 <!-- app: setup guide, 4 steps (install app → gauge Wi-Fi → certificate → test); remembers what is done -->
@@ -879,53 +872,43 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
  <div class="msg" id="chMsg"></div></div>
 </div></div>
 
-<!-- gauge: a BIN that came from the tune app -->
-<div class="mod" id="mRecv"><div class="mb">
- <div class="mh2">📥 รับไฟล์จากแอปจูน<button class="b s" data-close>✕</button></div>
- <div class="dim" id="rvInfo">-</div>
- <div class="row" style="margin-top:10px;gap:6px"><span class="dim">ชื่อใน SD</span><input id="rvName" maxlength="8" style="width:130px;text-transform:uppercase;font-weight:800"><span class="dim">.BIN</span></div>
- <div class="row" style="margin-top:10px"><button class="b r" id="rvGo" disabled>บันทึกลง SD</button><button class="b s" id="rvOpen" disabled>เปิดในห้องจูน</button></div>
- <div class="bar" id="rvBar"><i></i></div><div class="msg" id="rvMsg"></div>
- <div class="dim">บันทึกแล้วอัดลงกล่องได้ที่จอเกจ เมนู "อัดไฟล์ ECU"</div>
-</div></div>
-
 <script>
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function say(id,t,c){const e=$(id);e.textContent=t;e.className='msg '+(c||'');}
 function bar(id,p){const b=$(id);if(p==null){b.style.display='none';return}b.style.display='block';b.firstElementChild.style.width=p+'%';}
-/* ---- talking to the gauge ----
-   gauge page: same server (http, relative paths). app: https://192.168.4.1 — the gauge keeps ONE secure connection
+/* ---- talking to the gauge: https://192.168.4.1, answers this app only. The gauge keeps ONE secure connection
    (~46 KB of its RAM), so every request waits its turn here and the phone reuses that one connection */
-const APP=location.protocol==='https:'||/[?&]pwa(&|$)/.test(location.search);
-const API=APP?load('gaugeApi','https://192.168.4.1'):'';
-let LINK=!APP;                                    // app: the gauge answers right now
+const API=load('gaugeApi','https://192.168.4.1');
+let LINK=false;                                   // the gauge answers right now
 let gTail=Promise.resolve();
 function gq(fn){const r=gTail.then(fn,fn);gTail=r.catch(()=>{});return r;}
 function gFetch(u,opt,ms,probe){
- if(APP&&!LINK&&!probe)return Promise.reject(new Error('ยังไม่ได้ต่อเกจ'));
+ if(!LINK&&!probe)return Promise.reject(new Error('ยังไม่ได้ต่อเกจ'));
  return gq(async()=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||10000);
-  try{return await fetch(API+u,Object.assign({cache:'no-store',signal:c.signal},opt||{}));}finally{clearTimeout(t);}});
+  // the gauge holds one connection; when the browser opens a spare one the gauge drops the other, and a request sent on
+  // that dead one fails at once: send it again (every command of the gauge may be repeated). The whole answer is read here,
+  // inside the queue: a next request while a body is still coming is what makes the browser open the spare one
+  try{for(let k=0;;k++){try{const r=await fetch(API+u,Object.assign({cache:'no-store',signal:c.signal},opt||{}));return new Response(await r.arrayBuffer(),{status:r.status,headers:r.headers});}
+   catch(e){if(probe||k>=4||c.signal.aborted)throw e;await new Promise(r=>setTimeout(r,250+k*350));}}}finally{clearTimeout(t);}});
 }
 async function getJ(u){const r=await gFetch(u);if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
 async function postJ(u,d){let r;try{r=await gFetch(u,{method:'POST',body:new URLSearchParams(d||{})});}catch(e){return{ok:false,msg:e.message||'net'};}let j={};try{j=await r.json()}catch(e){}if(!r.ok&&j.ok===undefined)j.ok=false;return j;}
 function kb(n){return n>=1048576?(n/1048576).toFixed(2)+' MB':n>=1024?(n/1024).toFixed(1)+' KB':n+' B';}
-// file to the gauge: a form on the gauge page; the raw bytes from the app (no form = no extra copy in the gauge)
-function upload(url,blob,name,onp){
- if(APP&&!LINK)return Promise.reject(new Error('ยังไม่ได้ต่อเกจ'));
- return gq(()=>new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('POST',API+url);x.timeout=180000;
+// file to the gauge: the raw bytes (no form = no extra copy in the gauge)
+function upload(url,blob,onp){
+ if(!LINK)return Promise.reject(new Error('ยังไม่ได้ต่อเกจ'));
+ const one=()=>new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('POST',API+url);x.timeout=240000;
   x.upload.onprogress=e=>{if(e.lengthComputable&&onp)onp(Math.round(e.loaded*100/e.total))};x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}j.status=x.status;if(j.ok===undefined)j.ok=x.status===200;res(j)};
-  x.onerror=x.ontimeout=()=>rej(new Error('net'));
-  if(APP){x.setRequestHeader('Content-Type','text/plain');x.send(blob);}else{const fd=new FormData();fd.append('f',blob,name);x.send(fd);}}));
+  x.onerror=()=>rej(new Error('การเชื่อมต่อหลุด — ลองใหม่'));x.ontimeout=()=>rej(Object.assign(new Error('เกจตอบช้าเกินไป — ลองใหม่'),{late:1}));x.setRequestHeader('Content-Type','text/plain');x.send(blob);});
+ return gq(async()=>{for(let k=0;;k++){try{return await one();}catch(e){if(k>=3||e.late)throw e;await new Promise(r=>setTimeout(r,400+k*600));}}});
 }
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function load(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
 
-/* ---------------- app mode: the same page installed on the phone (https), no gauge needed ----------------
-   BIN / XDF live in the phone (IndexedDB) instead of the gauge SD; a finished BIN goes to the gauge by a link */
-const GAUGE=load('gaugeUrl','http://192.168.4.1');
-const SDN=APP?'แอป':'SD';
+/* ---------------- files: BIN / XDF live in the phone (IndexedDB); a finished BIN is sent to the gauge's SD over the link */
+const GAUGE='http://192.168.4.1';                 // http: the gauge gives its certificate there, nothing else
 const LIB={db:null,
  open(){return this.db||(this.db=new Promise((res,rej)=>{const r=indexedDB.open('sgLib',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}));},
  async run(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('f',mode);const q=fn(t.objectStore('f'));t.oncomplete=()=>res(q&&q.result);t.onerror=t.onabort=()=>rej(t.error||new Error('เก็บไฟล์ในมือถือไม่ได้'));});},
@@ -936,45 +919,22 @@ const LIB={db:null,
   c.onsuccess=()=>{const k=c.result;if(!k)return;if(String(k.key).startsWith(dir+'/'))out.push({n:k.key.slice(dir.length+1),s:k.value.s,t:k.value.t});k.continue();};
   t.oncomplete=()=>res(out.sort((a,b)=>a.n<b.n?-1:1));t.onerror=()=>rej(t.error);});}
 };
-// file store: the gauge SD (gauge page) or the phone (app)
-async function fsLs(dir){if(APP)return{sd:1,app:1,files:await LIB.ls(dir)};return getJ('/api/ls?d='+dir);}
-async function fsGet(dir,n){
- if(APP){const d=await LIB.get(dir+'/'+n);if(!d)throw new Error('ไม่พบไฟล์ '+n+' ในแอป');return d;}
- return sdGet(dir,n);}
-// a file on the gauge's SD (also from the app while linked)
+// file store of the app (the phone)
+async function fsLs(dir){return{sd:1,app:1,files:await LIB.ls(dir)};}
+async function fsGet(dir,n){const d=await LIB.get(dir+'/'+n);if(!d)throw new Error('ไม่พบไฟล์ '+n+' ในแอป');return d;}
+// a file on the gauge's SD (while linked)
 async function sdGet(dir,n){const r=await gFetch('/api/get?p='+dir+'/'+encodeURIComponent(n),null,90000);if(!r.ok)throw new Error(r.status===404?'ไม่พบไฟล์ '+n+' ใน SD':'HTTP '+r.status);return r.arrayBuffer();}
-async function fsPut(dir,n,blob,onp){
- if(APP){await LIB.put(dir+'/'+n,await new Response(blob).arrayBuffer());if(onp)onp(100);return{ok:true};}
- return upload('/api/put?p='+dir+'/'+n,blob,n,onp||(()=>{}));}
-async function fsDel(p){if(APP){await LIB.del(p);return{ok:true};}return postJ('/api/del',{p});}
+async function fsPut(dir,n,blob,onp){await LIB.put(dir+'/'+n,await new Response(blob).arrayBuffer());if(onp)onp(100);return{ok:true};}
+async function fsDel(p){await LIB.del(p);return{ok:true};}
 function dlBlob(data,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
-// BIN → gauge: the whole file rides in the link (#recv=…, never sent over the air as a URL query), checked by length + CRC32
-const CRCT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
-function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0;}
-function b64u(u){let s='';for(let i=0;i<u.length;i+=0x6000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x6000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
-function unb64u(s){const b=atob(s.replace(/-/g,'+').replace(/_/g,'/'));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
-async function zipU(u,dir){const S=dir?CompressionStream:DecompressionStream;return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new S('gzip'))).arrayBuffer());}
-async function packBin(name,buf){
- const u=new Uint8Array(buf);let z='r',body=u;
- if(window.CompressionStream){try{body=await zipU(u,true);z='z';}catch(e){body=u;z='r';}}
- return '1.'+encodeURIComponent(name).replace(/\./g,'%2E')+'.'+u.length+'.'+crc32(u).toString(16)+'.'+z+'.'+b64u(body);
-}
-async function unpackBin(s){
- const p=s.split('.');if(p.length!==6||p[0]!=='1')throw new Error('ลิงก์ไม่ถูกต้อง');
- let name='MAP.BIN',u;const len=+p[2],crc=parseInt(p[3],16);try{name=decodeURIComponent(p[1]);}catch(e){}
- if(p[4]==='z'&&!window.DecompressionStream)throw new Error('เบราว์เซอร์นี้เก่าเกินไป (อัปเดต iOS / Chrome)');
- try{u=unb64u(p[5]);if(p[4]==='z')u=await zipU(u,false);}catch(e){throw new Error('ข้อมูลมาไม่ครบ');}
- if(u.length!==len||crc32(u)!==crc)throw new Error('ข้อมูลมาไม่ครบ');
- return{name,data:u};
-}
 
 
 /* ---------------- tabs + layout ---------------- */
 let tab='dash';
 function fit(){const r=document.documentElement.style;r.setProperty('--hh',$('header').offsetHeight+'px');r.setProperty('--vh',innerHeight+'px');}
 function showTab(t){
- const cm=APP&&COM_TABS.includes(t);
- if(APP){document.body.classList.toggle('cmode',cm);$$('#msw button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='com')===cm));if(cm)lastCom=t;else lastTool=t;}
+ const cm=COM_TABS.includes(t);
+ document.body.classList.toggle('cmode',cm);$$('#msw button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='com')===cm));if(cm)lastCom=t;else lastTool=t;
  tab=t;$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('section').forEach(s=>s.classList.toggle('on',s.id===t));
  $('#main').classList.toggle('wide',t==='tune'||t==='afr');document.documentElement.classList.toggle('lock',t==='tune'||t==='afr');scrollTo(0,0);fit();popOff();$('#kp').classList.remove('on');
  linkShow();if(t==='set')loadCfg();if(t==='tune'){tuneShow();requestAnimationFrame(()=>TZ.after());}if(t==='afr')aDraw();if(t==='graph')gDraw();if(t==='dash')showLive();if(t==='dtc'||t==='dash')status();
@@ -1006,16 +966,16 @@ function parseD(t){const a=t.trim().split(',');return{link:a[0],rpm:num(a[1]),sp
 function fmt(v,d){return v==null?'--':v.toFixed(d)}
 let pollBusy=false,pollFail=0;
 async function poll(){
- if(pollBusy||(APP&&!LINK))return;pollBusy=true;
+ if(pollBusy||!LINK)return;pollBusy=true;
  try{const r=await gFetch('/d',null,5000);if(!r.ok)throw new Error('HTTP '+r.status);L=parseD(await r.text());pollFail=0;rxN++;const n=performance.now();if(n-rxAt>=2000){rxRate=rxN*1000/(n-rxAt);rxN=0;rxAt=n;}
-  gPush(L);showLive();if(cap)capSample(L);if(tab==='tune')markLive();if(tab==='afr')aLive();}catch(e){L={link:'x'};showLive();if(APP&&++pollFail>=3)unlink();}
+  gPush(L);showLive();if(cap)capSample(L);if(tab==='tune')markLive();if(tab==='afr')aLive();}catch(e){L={link:'x'};showLive();if(++pollFail>=3)unlink();}
  pollBusy=false;
 }
 let slowAt=0;
 setInterval(()=>{const now=Date.now();if(tab==='dash'||tab==='graph'||tab==='tune'||tab==='afr'||cap||now-slowAt>2000){slowAt=now;poll();}},200);
 let stBusy=false;
 async function status(){
- if(stBusy||(APP&&!LINK))return;stBusy=true;
+ if(stBusy||!LINK)return;stBusy=true;
  try{const s=await getJ('/api/st');setTxt('#vId',s.ecm||'-');setTxt('#dtcEcm',s.ecm?'ECM '+s.ecm:'');dtcShow(s.dtc,s.codes);}catch(e){}
  stBusy=false;
 }
@@ -1028,8 +988,8 @@ function dtcShow(st,codes){
  if($('#dtcList').innerHTML!==h)$('#dtcList').innerHTML=h;
  const bd=$('#dtcBd');bd.textContent=list.length;bd.classList.toggle('hide',!list.length);
 }
-$('#dtcRead').onclick=async()=>{const j=await postJ('/dtc',{a:'read'});if(!j.ok&&APP&&!LINK)say('#dtcMsg','ยังไม่ได้ต่อเกจ','err');status();};
-$('#dtcClear').onclick=async()=>{if(!confirm('ลบรหัสเสียทั้งหมดใน ECU?'))return;const j=await postJ('/dtc',{a:'clear'});if(!j.ok&&APP&&!LINK)say('#dtcMsg','ยังไม่ได้ต่อเกจ','err');status();};
+$('#dtcRead').onclick=async()=>{const j=await postJ('/dtc',{a:'read'});if(!j.ok&&!LINK)say('#dtcMsg','ยังไม่ได้ต่อเกจ','err');status();};
+$('#dtcClear').onclick=async()=>{if(!confirm('ลบรหัสเสียทั้งหมดใน ECU?'))return;const j=await postJ('/dtc',{a:'clear'});if(!j.ok&&!LINK)say('#dtcMsg','ยังไม่ได้ต่อเกจ','err');status();};
 
 /* ================= XDF ================= */
 let X=null,BIN=null,ORIG=null,binName='',SAVED=null,binSd=null,dirty=false;   // SAVED = bytes at the last open / save, binSd = its name on the SD
@@ -1164,8 +1124,8 @@ function useBin(buf,name,fromSd){
  ready();
 }
 async function loadBinSd(n){
- if(!n)return;tMsg('กำลังโหลด '+n+(APP?'...':' จากเกจ...'));
- try{useBin(await fsGet('/MAPS',n),n,true);if(APP)store('appBin',n);binList();}catch(e){tMsg('โหลดไฟล์จาก'+SDN+'ไม่ได้','err');}
+ if(!n)return;tMsg('กำลังโหลด '+n+'...');
+ try{useBin(await fsGet('/MAPS',n),n,true);store('appBin',n);binList();}catch(e){tMsg('โหลดไฟล์จากแอปไม่ได้','err');}
 }
 function ready(){
  listTables();updChg();
@@ -1184,26 +1144,25 @@ $('#mFile').addEventListener('click',e=>{const m=e.target.closest('[data-more]')
 $('#fileBtn').onclick=()=>fileWin();$('#st1').onclick=()=>fileWin('bin');$('#st2').onclick=()=>fileWin('xdf');
 async function loadBins(){
  try{const a=await fsLs('/MAPS');
-  if(!a.sd){sdBins=[];$('#sdInfo').textContent='ไม่พบ SD การ์ด';}else{sdBins=a.files||[];$('#sdInfo').textContent=a.app?'เก็บในมือถือ '+sdBins.length+' ไฟล์':'SD ว่าง '+kb(a.free*1024);}
- }catch(e){$('#sdInfo').textContent=APP?'เปิดที่เก็บไฟล์ในมือถือไม่ได้':'ติดต่อเกจไม่ได้';}
+  sdBins=a.files||[];$('#sdInfo').textContent='เก็บในมือถือ '+sdBins.length+' ไฟล์';
+ }catch(e){$('#sdInfo').textContent='เปิดที่เก็บไฟล์ในมือถือไม่ได้';}
  binList();
 }
 function binList(){
  $('#binList').innerHTML=sdBins.length?sdBins.map(f=>{const e=esc(f.n);return fRow(f.n,kb(f.s),f.n===binName,'open',
-  (APP?`<button class="b s" data-send="${e}">📤 ส่งเข้าเกจ</button><button class="b s" data-dl="${e}">⬇ บันทึกลงเครื่อง</button>`:`<a class="b s" href="/api/get?p=/MAPS/${encodeURIComponent(f.n)}" download="${e}">⬇ บันทึกลงเครื่อง</a>`)+`<button class="b s o" data-del="/MAPS/${e}">🗑 ลบ</button>`);}).join(''):'<div class="fe">ยังไม่มีไฟล์ — กด ＋ เพิ่มไฟล์ด้านบน</div>';
+  `<button class="b s" data-send="${e}">📤 ส่งเข้าเกจ</button><button class="b s" data-dl="${e}">⬇ บันทึกลงเครื่อง</button>`+`<button class="b s o" data-del="/MAPS/${e}">🗑 ลบ</button>`);}).join(''):'<div class="fe">ยังไม่มีไฟล์ — กด ＋ เพิ่มไฟล์ด้านบน</div>';
 }
 $('#refFiles').onclick=loadBins;
 $('#binList').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset.del,o=b.dataset.open;
- if(d){if(!confirm('ลบไฟล์ '+d+' ?'))return;const j=await fsDel(d);say('#upMsg',j.ok?'ลบแล้ว':'ลบไม่สำเร็จ',j.ok?'ok':'err');if(j.ok&&APP&&d==='/MAPS/'+binSd){binSd=null;store('appBin','');}loadBins();}
+ if(d){if(!confirm('ลบไฟล์ '+d+' ?'))return;const j=await fsDel(d);say('#upMsg',j.ok?'ลบแล้ว':'ลบไม่สำเร็จ',j.ok?'ok':'err');if(j.ok&&d==='/MAPS/'+binSd){binSd=null;store('appBin','');}loadBins();}
  if(o)loadBinSd(o);
  if(b.dataset.dl){try{dlBlob(await fsGet('/MAPS',b.dataset.dl),b.dataset.dl);}catch(err){say('#upMsg',err.message,'err');}}
  if(b.dataset.send)sendTo(b.dataset.send);
 });
-/* ---- app: the gauge's SD next to the phone's files (only while linked) ---- */
+/* ---- the gauge's SD next to the phone's files (only while linked) ---- */
 let sdOn=[],sdX=[];
 async function loadSd(){
- if(!APP)return;
  if(!LINK){sdOn=[];sdX=[];$('#sdInfo2').textContent='';sdShow();return;}
  try{const a=await getJ('/api/ls?d=/MAPS');sdOn=a.sd?(a.files||[]):[];$('#sdInfo2').textContent=a.sd?'ว่าง '+kb(a.free*1024):'ไม่พบ SD การ์ด';
   try{const x=await getJ('/api/ls?d=/XDF');sdX=x.sd?(x.files||[]):[];}catch(e){sdX=[];}
@@ -1211,7 +1170,6 @@ async function loadSd(){
  sdShow();
 }
 function sdShow(){
- if(!APP)return;
  if(!LINK){$('#sdList').innerHTML='<div class="fe">ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจแล้วไฟล์ใน SD จะขึ้นที่นี่<br><button class="b s" data-link style="margin-top:8px">วิธีเชื่อมต่อ</button></div>';$('#sdXList').innerHTML='<div class="fe">ยังไม่ได้ต่อเกจ</div>';return;}
  const row=(f,dir)=>fRow(f.n,kb(f.s)+' · แตะ = คัดลอกเข้าแอปแล้วเปิด',false,'take',`<button class="b s o" data-sdel="${dir}/${esc(f.n)}">🗑 ลบออกจาก SD</button>`).replace(`data-take="${esc(f.n)}"`,`data-take="${dir}/${esc(f.n)}"`);
  $('#sdList').innerHTML=sdOn.length?sdOn.map(f=>row(f,'/MAPS')).join(''):'<div class="fe">ยังไม่มีไฟล์ BIN ใน SD</div>';
@@ -1236,7 +1194,7 @@ async function sdTake(p){
  }catch(err){say('#sdMsg2',err.message||'คัดลอกไม่สำเร็จ','err');}
 }
 function sameBytes(a,b){const x=new Uint8Array(a),y=new Uint8Array(b);if(x.length!==y.length)return false;for(let i=0;i<x.length;i++)if(x[i]!==y[i])return false;return true;}
-// a file in the phone → the gauge: straight over https while linked, else by the link to the gauge page
+// a file in the phone → the gauge's SD, over the link; not connected = the send window waits for the gauge
 async function sendTo(n,msgId,barId){
  if(!LINK){sendWin(n);return false;}
  msgId=msgId||'#upMsg';barId=barId||'#upBar';
@@ -1244,7 +1202,7 @@ async function sendTo(n,msgId,barId){
   if(!sdOn.length)await loadSd();
   if(sdOn.some(x=>x.n===n)&&!confirm(n+' มีอยู่แล้วใน SD ของเกจ เขียนทับ?'))return false;
   bar(barId,0);say(msgId,'กำลังส่ง '+n+' เข้าเกจ...');
-  const j=await upload('/api/put?p=/MAPS/'+n,new Blob([d]),n,p=>{bar(barId,p);say(msgId,'กำลังส่ง '+n+' เข้าเกจ '+p+'%');});
+  const j=await upload('/api/put?p=/MAPS/'+n,new Blob([d]),p=>{bar(barId,p);say(msgId,'กำลังส่ง '+n+' เข้าเกจ '+p+'%');});
   bar(barId,null);
   if(j.ok){say(msgId,'ส่ง '+n+' เข้า SD ของเกจแล้ว ✓ อัดลงกล่องที่จอเกจ เมนู "อัดไฟล์ ECU"','ok');loadSd();return true;}
   say(msgId,'เกจบันทึกไม่สำเร็จ '+(j.msg||'')+' (มี SD การ์ดไหม?)','err');
@@ -1253,7 +1211,7 @@ async function sendTo(n,msgId,barId){
 }
 function shortName(n){let b=n.replace(/\.[^.]*$/,'').toUpperCase().replace(/[^A-Z0-9_-]/g,'');return (b||'MAP').slice(0,8);}
 
-/* ---- XDF files kept on the gauge's SD (/XDF): picked once, opened again by itself ---- */
+/* ---- XDF files kept in the app: picked once, opened again by itself ---- */
 let sdXdfs=[],xdfSd=load('xdfSd','');
 async function loadXdfs(){
  try{const a=await fsLs('/XDF');sdXdfs=a.sd?(a.files||[]):[];}catch(e){sdXdfs=[];}
@@ -1264,42 +1222,32 @@ function xdfList(){
 }
 $('#xdfList').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset.xdel,o=b.dataset.xopen;
- if(d){if(!confirm('ลบไฟล์ '+d+' ออกจาก'+SDN+' ?'))return;const j=await fsDel('/XDF/'+d);say('#xdfMsg',j.ok?'ลบแล้ว':'ลบไม่สำเร็จ',j.ok?'ok':'err');
+ if(d){if(!confirm('ลบไฟล์ '+d+' ออกจากแอป ?'))return;const j=await fsDel('/XDF/'+d);say('#xdfMsg',j.ok?'ลบแล้ว':'ลบไม่สำเร็จ',j.ok?'ok':'err');
   if(j.ok&&d===xdfSd){xdfSd='';store('xdfSd','');}loadXdfs();}
  if(o)loadXdfSd(o,false);
 });
 async function loadXdfSd(n,quiet){
- if(!n)return false;if(!quiet)tMsg('กำลังโหลด '+n+(APP?'...':' จากเกจ...'));
+ if(!n)return false;if(!quiet)tMsg('กำลังโหลด '+n+'...');
  try{useXdf(decodeXdf(await fsGet('/XDF',n)),n);xdfSd=n;store('xdfSd',n);store('xdfOff',false);xdfList();
-  tMsg('เปิด XDF '+n+' จาก'+SDN+'แล้ว ✓'+(BIN?'':' — เปิดไฟล์ BIN ต่อ'),'ok');return true;
- }catch(err){if(!quiet)tMsg(err&&err.message?err.message:'โหลด XDF จาก'+SDN+'ไม่ได้','err');return false;}
+  tMsg('เปิด XDF '+n+' จากแอปแล้ว ✓'+(BIN?'':' — เปิดไฟล์ BIN ต่อ'),'ok');return true;
+ }catch(err){if(!quiet)tMsg(err&&err.message?err.message:'โหลด XDF จากแอปไม่ได้','err');return false;}
 }
-// a newly picked XDF: keep a copy on the SD (same 8.3 name = replaced)
+// a newly picked XDF: keep a copy (same 8.3 name = replaced)
 async function saveXdfSd(f){
  const nm=shortName(f.name).replace(/^MAP$/,'XDF')+'.XDF';
- try{say('#xdfMsg','กำลังเก็บ '+nm+' ลง'+SDN+'...');
-  const j=await fsPut('/XDF',nm,f,p=>say('#xdfMsg','กำลังเก็บ '+nm+' ลง'+SDN+' '+p+'%'));
-  if(j.ok){xdfSd=nm;store('xdfSd',nm);say('#xdfMsg','เก็บ '+nm+' ลง'+SDN+'แล้ว ✓ ครั้งหน้าเปิดให้เอง','ok');}
-  else say('#xdfMsg','เก็บ XDF ลง SD ไม่สำเร็จ (มี SD การ์ดไหม?)','err');
- }catch(e){say('#xdfMsg',APP?'เก็บ XDF ในมือถือไม่สำเร็จ (พื้นที่เต็ม?)':'เก็บ XDF ลง SD ไม่สำเร็จ (การเชื่อมต่อหลุด)','err');}
+ try{say('#xdfMsg','กำลังเก็บ '+nm+' ลงแอป...');
+  const j=await fsPut('/XDF',nm,f,p=>say('#xdfMsg','กำลังเก็บ '+nm+' ลงแอป '+p+'%'));
+  if(j.ok){xdfSd=nm;store('xdfSd',nm);say('#xdfMsg','เก็บ '+nm+' ลงแอปแล้ว ✓ ครั้งหน้าเปิดให้เอง','ok');}
+ }catch(e){say('#xdfMsg','เก็บ XDF ในมือถือไม่สำเร็จ (พื้นที่เต็ม?)','err');}
  loadXdfs();
 }
-// start: the XDF from this browser, else the one kept on the SD
+// start: the XDF used last, else the first one kept
 async function restoreXdf(){
  try{const t=localStorage.getItem('xdf');if(t){useXdf(t,load('xdfName','XDF')||'XDF');return;}}catch(e){}
  if(load('xdfOff',false))return;          // "ลืม" was pressed: don't open one by itself
  if(xdfSd&&await loadXdfSd(xdfSd,true))return;
  try{const a=await fsLs('/XDF');const fs=a.sd?(a.files||[]):[];if(fs.length)await loadXdfSd(fs[0].n,true);}catch(e){}
 }
-$('#upBin').onchange=async e=>{
- const f=e.target.files[0];e.target.value='';if(!f)return;
- if(f.size<65536||f.size>1048576||f.size%128){say('#upMsg','ไฟล์นี้ไม่ใช่ไฟล์ BIN ของกล่อง (ขนาด '+kb(f.size)+')','err');return;}
- let nm=prompt('ชื่อไฟล์บนเกจ (ไม่เกิน 8 ตัว A-Z 0-9 _ -)',shortName(f.name));if(nm==null)return;nm=shortName(nm);
- if(sdBins.some(x=>x.n===nm+'.BIN')&&!confirm(nm+'.BIN มีอยู่แล้ว เขียนทับ?'))return;
- try{bar('#upBar',0);say('#upMsg','กำลังส่ง...');const j=await upload('/api/put?p=/MAPS/'+nm+'.BIN',f,nm+'.BIN',p=>{bar('#upBar',p);say('#upMsg','กำลังส่ง '+p+'%')});
-  bar('#upBar',null);say('#upMsg',j.ok?'บันทึก '+nm+'.BIN ลง SD แล้ว ✓':'บันทึกไม่สำเร็จ '+(j.msg||''),j.ok?'ok':'err');loadBins();
- }catch(err){bar('#upBar',null);say('#upMsg','การเชื่อมต่อหลุด','err');}
-};
 
 /* ================= tune room ================= */
 let items=[],cur=null,sel=new Set(),anchor=null,selMode=false,follow=false,undoS=[],redoS=[],clip=null,tdEls=[],thR=[],thC=[],AX=null;
@@ -1973,7 +1921,7 @@ function svShow(){
  $('#svOwT').innerHTML=ow?'<em>'+esc(binSd)+'</em> ใน SD ของเกจ จะถูกแทนที่ด้วยค่าที่แก้ (ไฟล์เดิมหายไป)'
   :'ไฟล์ <em>'+esc(binName||'-')+'</em> เปิดจากมือถือ / คอม ไม่ได้อยู่ใน SD — ใช้ "บันทึกเป็นไฟล์ใหม่" หรือ ดาวน์โหลด';
  const s=$('#svState');s.textContent=dirty?'● ยังไม่ได้บันทึก':'✓ ไม่มีค่าที่ยังไม่บันทึก';s.classList.toggle('u',dirty);
- if(APP)$('#svOwT').innerHTML=ow?'<em>'+esc(binSd)+'</em> ในแอป จะถูกแทนที่ด้วยค่าที่แก้ (ไฟล์เดิมหายไป)':'ไฟล์นี้ยังไม่ได้เก็บในแอป — ใช้ "บันทึกเป็นไฟล์ใหม่"';
+ $('#svOwT').innerHTML=ow?'<em>'+esc(binSd)+'</em> ในแอป จะถูกแทนที่ด้วยค่าที่แก้ (ไฟล์เดิมหายไป)':'ไฟล์นี้ยังไม่ได้เก็บในแอป — ใช้ "บันทึกเป็นไฟล์ใหม่"';
 }
 function newName(){ // MAP → MAP_1, MAP_1 → MAP_2 ... (a name that is not on the SD yet)
  const b=shortName(binName||'MAP').replace(/_\d{1,2}$/,'');
@@ -1991,17 +1939,17 @@ async function saveTo(nm,ow){
  if(!BIN)return;
  if(!isSh(BIN)&&!confirm('ไฟล์นี้ไม่ใช่ Shindengen เกจจะอัดไม่ได้ ยังจะบันทึกหรือไม่?'))return;
  await loadBins();
- if(ow){if(!confirm('บันทึกทับ '+nm+'.BIN ?\nไฟล์เดิมใน'+SDN+' จะถูกแทนที่ด้วยค่าที่แก้'))return;}
- else if(sdBins.some(x=>x.n===nm+'.BIN')&&!confirm(nm+'.BIN มีอยู่แล้วใน'+SDN+'\nต้องการเขียนทับไฟล์นั้นหรือไม่? (ยกเลิก = ไปตั้งชื่ออื่น)'))return;
+ if(ow){if(!confirm('บันทึกทับ '+nm+'.BIN ?\nไฟล์เดิมในแอป จะถูกแทนที่ด้วยค่าที่แก้'))return;}
+ else if(sdBins.some(x=>x.n===nm+'.BIN')&&!confirm(nm+'.BIN มีอยู่แล้วในแอป\nต้องการเขียนทับไฟล์นั้นหรือไม่? (ยกเลิก = ไปตั้งชื่ออื่น)'))return;
  const{d,r}=prepared();
  try{bar('#svBar',0);say('#svMsg','กำลังบันทึก '+nm+'.BIN ...');
   const j=await fsPut('/MAPS',nm+'.BIN',new Blob([d]),p=>bar('#svBar',p));bar('#svBar',null);
   if(j.ok){
    BIN.set(d);SAVED=BIN.slice();binName=nm+'.BIN';binSd=binName;updChg();svShow();tuneShow();
    const m=(ow?'บันทึกทับ ':'บันทึกเป็นไฟล์ใหม่ ')+nm+'.BIN แล้ว ✓'+(r?' (checksum 0x'+r.nw.toString(16).toUpperCase()+')':'');
-   say('#svMsg',m+(ow?'':' · ต่อจากนี้ "บันทึกทับ" จะบันทึกลงไฟล์นี้')+(APP?' · กด 📤 ส่งเข้าเกจ ได้เลย':''),'ok');tMsg(m,'ok');if(APP)store('appBin',binName);loadBins();
-  }else say('#svMsg','บันทึกไม่สำเร็จ '+(j.msg||'')+' (มี SD การ์ดไหม?)','err');
- }catch(e){bar('#svBar',null);say('#svMsg',APP?'เก็บไฟล์ในมือถือไม่สำเร็จ (พื้นที่เต็ม?)':'การเชื่อมต่อหลุด','err');}
+   say('#svMsg',m+(ow?'':' · ต่อจากนี้ "บันทึกทับ" จะบันทึกลงไฟล์นี้')+' · กด 📤 ส่งเข้าเกจ ได้เลย','ok');tMsg(m,'ok');store('appBin',binName);loadBins();
+  }else say('#svMsg','บันทึกไม่สำเร็จ','err');
+ }catch(e){bar('#svBar',null);say('#svMsg','เก็บไฟล์ในมือถือไม่สำเร็จ (พื้นที่เต็ม?)','err');}
 }
 $('#saveOw').onclick=()=>{if(binSd)saveTo(binSd.replace(/\.[^.]*$/,''),true);};
 $('#saveNew').onclick=()=>{const nm=shortName($('#saveName').value);$('#saveName').value=nm;if(binSd===nm+'.BIN')saveTo(nm,true);else saveTo(nm,false);};
@@ -2022,8 +1970,7 @@ function openBinFile(f){
  if(!f)return;const e=extOf(f.name);
  if(e==='xdf'){openXdfFile(f);return;}
  if(f.size<1024||f.size>4*1048576){tMsg('ไฟล์นี้ไม่ใช่ BIN ของกล่อง (ขนาด '+kb(f.size)+')','err');return;}
- if(APP){importBin(f);return;}
- const r=new FileReader();r.onload=()=>useBin(r.result,f.name);r.readAsArrayBuffer(f);
+ importBin(f);
 }
 // app: a BIN picked from the phone is kept in the app (8-letter name like on the gauge) and opened from there
 async function importBin(f){
@@ -2054,7 +2001,7 @@ async function licCheck(c){
   return ok?new DataView(b.buffer).getUint32(16,true):0;}catch(e){return -1;}}
 function licShow(c){
  if(c.lic===undefined)return;
- licCheck(c).then(n=>{if(APP&&c.id&&n>0){acGauge(c,n);licInstall(c);}const e=$('#info');if(!e||n<0)return;
+ licCheck(c).then(n=>{if(c.id&&n>0){acGauge(c,n);licInstall(c);}const e=$('#info');if(!e||n<0)return;
   e.insertAdjacentHTML('beforeend',n>0?`<br><b style="color:#34dc76">✓ เกจแท้ FEEL RACING</b> · เครื่องหมายเลข ${n}`:'<br><b style="color:#ff686e">⚠ เกจนี้ตรวจสอบไม่ผ่าน — ไม่ใช่เกจแท้</b>');});
 }
 let fwMeta=null;
@@ -2072,7 +2019,7 @@ async function fwLoad(){
  if(!m){try{const r=await fetch('fw.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.ver)m={ver:j.ver,file:j.file,date:j.date||'',notes:''};}}catch(e){}}
  if(m)fwMeta=m;fwShow();}
 function fwShow(){
- if(!APP)return;const g=acGaugeLocal(),cur=cfg.fw||(g&&g.fw)||'';
+ const g=acGaugeLocal(),cur=cfg.fw||(g&&g.fw)||'';
  if(fwMeta)$('#fwInfo').innerHTML=(fwMeta.mine?'<b style="color:#ffb020">★ อัปเดตสำหรับเกจของคุณ</b><br>':'')+'เวอร์ชันล่าสุด FW '+esc(fwMeta.ver)+(fwMeta.date?' ('+esc(fwMeta.date)+')':'')+
   (cur?' · ในเกจตอนนี้ FW '+esc(cur)+(cur===fwMeta.ver?' ✓':''):'')+(fwMeta.notes?'<br>'+esc(fwMeta.notes):'');
  $('#fwGo').classList.toggle('hide',!('serial' in navigator));
@@ -2110,11 +2057,12 @@ $('#fwWifi').onclick=async()=>{
  fwBusy(true);
  try{
   bar('#fwBar',0);say('#fwMsg','กำลังส่งไฟล์เข้าเกจ...');
-  const j=await upload('/api/put?p=/FWUP/NEW.FRP',new Blob([f]),'NEW.FRP',p=>{bar('#fwBar',p);say('#fwMsg','กำลังส่งไฟล์เข้าเกจ '+p+'% — อย่าปิดแอป');});
+  const j=await upload('/api/put?p=/FWUP/NEW.FRP',new Blob([f]),p=>{bar('#fwBar',p);say('#fwMsg','กำลังส่งไฟล์เข้าเกจ '+p+'% — อย่าปิดแอป');});
   if(!j.ok)throw new Error(FWERR[j.msg]||'เกจไม่รับไฟล์ ('+(j.msg||j.status)+')');
   say('#fwMsg','ส่งครบแล้ว — สั่งเกจเริ่มอัปเดต...');
   const g=await postJ('/api/fwgo',{});
-  if(!g.ok)throw new Error(FWERR[g.msg]||'เกจเริ่มอัปเดตไม่ได้ ('+(g.msg||'')+')');
+  // "busy" here = the order was sent twice and the first one counts; no answer = it may have started already: fwWait finds out
+  if(!g.ok&&g.msg!=='busy'&&FWERR[g.msg])throw new Error(FWERR[g.msg]);
   bar('#fwBar',100);fwWait();
  }catch(e){bar('#fwBar',null);say('#fwMsg',(e&&e.message)||'ผิดพลาด','err');fwBusy(false);}};
 // the gauge restarts into its update mode (its screen shows %), then the new program: wait for its answer on the gauge Wi-Fi
@@ -2128,6 +2076,7 @@ function fwWait(){
   if(c&&gone&&c.fwr){
    if(/^OK/.test(c.fwr)){cfg={...cfg,...c};linkCfg(c);fwShow();end('อัปเดตเสร็จ ✓ เกจเป็น FW '+c.fw+' แล้ว','ok');return;}
    end('อัปเดตไม่สำเร็จ ('+c.fwr.replace(/^NAK ?/,'')+') — เกจยังใช้ FW เดิมได้ · ลองใหม่ หรือแชทบอกร้าน','err');return;}
+  if(c&&!gone&&!c.fwr&&s>30){end('เกจยังไม่ได้เริ่มอัปเดต — กดอัปเดตผ่าน Wi-Fi อีกครั้ง','err');return;}
   if(s>300){end('ยังไม่เห็นเกจกลับมา — ดูที่จอเกจ ถ้าขึ้น UPDATE MODE ให้รอจนเสร็จ แล้วต่อ Wi-Fi ของเกจใหม่','warn');return;}
   say('#fwMsg',(gone?'เกจกำลังอัปเดต (ดู % ที่จอเกจ)':'เกจกำลังเข้าโหมดอัปเดต')+' · '+s+' วินาที — ห้ามปิดกุญแจรถ · Wi-Fi เกจจะหลุดสักครู่ ถ้ามือถือไม่ต่อกลับเอง ให้ต่อ Wi-Fi เกจใหม่','warn');
   setTimeout(tick,3000);};
@@ -2225,11 +2174,10 @@ let acc={known:false,ok:false,data:null,err:''},accUnsub=null,claimSt='',profKno
 const gateOn=()=>$('#gate').classList.contains('on');
 const curUser=()=>fbUser||(!fbKnown?load('acUser',null):null);
 function unlocked(){const u=curUser();return !!u&&(u.uid===ADMIN_UID||load('acOk','')===u.uid);}
-function gateOpen(s){if(!APP)return;$('#gate').classList.add('on');gtDraw(s||'hi');}
+function gateOpen(s){$('#gate').classList.add('on');gtDraw(s||'hi');}
 function gateClose(){$('#gate').classList.remove('on');gate.step='';}
 // one place decides what the gate shows (called whenever something changed)
 function gateSync(){
- if(!APP)return;
  const u=curUser(),ok=unlocked();
  document.body.classList.toggle('locked',!ok);
  if(!u){if(!gateOn()||!['hi','in','new','forgot'].includes(gate.step))gateOpen('hi');return;}
@@ -2402,7 +2350,7 @@ async function acPing(force,isNew,prof){
  try{await fs.setDoc(fs.doc(db,'users',fbUser.uid),d,{merge:true});if(link)localStorage.setItem('linkSent',fbUser.uid);}catch(e){}}
 setInterval(()=>acPing(false),30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){acPing(false);if(FB&&fbUser&&navigator.onLine){newsLoad();acSync();}}});
-window.addEventListener('online',()=>{if(FB){acPing(true);acSync();acLic();newsLoad();ctLoad();}else if(APP){fbInit().catch(()=>{});fwLoad();}if(gateOn()&&['hi','verify'].includes(gate.step))gtDraw(gate.step);});
+window.addEventListener('online',()=>{if(FB){acPing(true);acSync();acLic();newsLoad();ctLoad();}else{fbInit().catch(()=>{});fwLoad();}if(gateOn()&&['hi','verify'].includes(gate.step))gtDraw(gate.step);});
 window.addEventListener('offline',()=>{if(gateOn()&&['hi','verify'].includes(gate.step))gtDraw(gate.step);});
 // what the account knows: profile + its gauges (a gauge in the account = set up before, also after a new install / phone)
 async function acRestore(){
@@ -2474,7 +2422,7 @@ function comTab(t){
  if(t==='me')acShow();
  comBadge();}
 function comBadge(){
- if(!APP)return;const c=chUnread(),g=grpUnread(),n=NEWS.some(x=>x.t>load('newsSeenAt',0));
+ const c=chUnread(),g=grpUnread(),n=NEWS.some(x=>x.t>load('newsSeenAt',0));
  $('#shopBd').classList.toggle('hide',!c);$('#shopBd').textContent=c?'1':'';
  $('#grpBd').classList.toggle('hide',!g);$('#grpBd').textContent=g?String(Math.min(g,99)):'';
  $('#newsBd').classList.toggle('hide',!n);
@@ -2494,7 +2442,7 @@ function newsHtml(n,x){
   (n.link?'<br><a href="'+esc(n.link)+'" target="_blank" rel="noopener noreferrer">เปิดลิงก์ ›</a>':'')+
   '<small>'+(n.t?new Date(n.t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'')+'</small></div>'+(x?'<button data-nx="'+esc(n.id)+'" aria-label="ปิด">✕</button>':'')+'</div>';}
 function newsShow(){
- if(!APP)return;const seen=load('newsSeen',[]);
+ const seen=load('newsSeen',[]);
  $('#newsTop').innerHTML=NEWS.filter(n=>!seen.includes(n.id+'|'+n.t)).slice(0,2).map(n=>newsHtml(n,true)).join('');
  $('#nwList').innerHTML=NEWS.length?NEWS.map(n=>newsHtml(n,false)).join(''):'<div class="cempty">ยังไม่มีประกาศจากร้าน</div>';
  if(tab==='news')store('newsSeenAt',Date.now());comBadge();}
@@ -2524,7 +2472,7 @@ function ctHtml(){
  return it.length?it.map(c=>{const t=CT_T[c.type]||CT_T.text,h=ctHref(c),inner='<em>'+t[0]+'</em><span><b>'+esc(c.label||t[1])+'</b>'+esc(c.value||'')+'</span>';
   return h?'<a href="'+esc(h)+'"'+(/^https:/.test(h)?' target="_blank" rel="noopener noreferrer"':'')+'>'+inner+'</a>':'<div>'+inner+'</div>';}).join('')
   :'<div class="dim" style="border:0;background:none;padding:0;color:var(--dim)">'+(CT?'ร้านยังไม่ได้ใส่ช่องทางติดต่อ — ใช้แชทได้เลย':'ยังไม่มีข้อมูล (ต้องต่ออินเทอร์เน็ตครั้งแรก)')+'</div>';}
-function ctShow(){if(!APP)return;const h=ctHtml();$('#ctList').innerHTML=h;const g=$('#gCt');if(g)g.innerHTML=h;}
+function ctShow(){const h=ctHtml();$('#ctList').innerHTML=h;const g=$('#gCt');if(g)g.innerHTML=h;}
 
 /* ---- chat with the shop: chats/{uid} (lastAt, lastFrom, userReadAt, adminReadAt) + chats/{uid}/messages.
    One chat box (#chBox): in community › แชทร้าน, or in a window (#mChat) above the gate while locked */
@@ -2649,18 +2597,17 @@ async function grpSend(){
  catch(e){say('#gpMsg',e&&e.code==='permission-denied'?'ส่งถี่เกินไป — รอ 3 วินาทีแล้วส่งใหม่':'ส่งไม่สำเร็จ — ลองใหม่','err');}
  btn.disabled=false;}
 
-/* ---- start (app only): the gate decides at once from what this phone remembers; Firebase loads right away */
-if(APP){
- acShow();newsShow();ctShow();gateSync();
- fbInit().catch(()=>{fbFail=true;gateSync();});
- setTimeout(fwLoad,1500);}
+/* ---- start: the gate decides at once from what this phone remembers; Firebase loads right away */
+acShow();newsShow();ctShow();gateSync();
+fbInit().catch(()=>{fbFail=true;gateSync();});
+setTimeout(fwLoad,1500);
 /* ================= settings ================= */async function loadCfg(){
  try{const c=await getJ('/cfg');cfg={...cfg,...c};
   $('#wS').value=c.ssid||'';$('#wP').value=c.pass||'';$('#sShift').value=c.shift;$('#sScale').value=c.scale;$('#sBri').value=c.bright;$('#sEct').value=c.ectHot;$('#sBat').value=c.battLow;
   $('#sFl').checked=!!c.flash;$('#sFlip').checked=!!c.flip;$('#sStyle').value=c.style;
   $('#info').innerHTML=`เฟิร์มแวร์ ${esc(c.fw||'-')} · ${esc(c.model||'')}<br>SD การ์ด: ${c.sd?'พร้อม · ว่าง '+kb(c.free*1024):'ไม่พบ'}<br>ECM ID: ${esc(c.ecm||'-')}`;
   licShow(c);
- }catch(e){$('#info').textContent=APP&&!LINK?'ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจก่อน แล้วค่าจะขึ้นเอง':'ติดต่อเกจไม่ได้';}
+ }catch(e){$('#info').textContent=!LINK?'ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจก่อน แล้วค่าจะขึ้นเอง':'ติดต่อเกจไม่ได้';}
 }
 $('#wSave').onclick=async()=>{
  const s=$('#wS').value.trim(),p=$('#wP').value;
@@ -2731,7 +2678,7 @@ function setTxt(id,t){const e=$(id);if(e&&e.textContent!==t)e.textContent=t;}
 function alarmTile(id,on){$(id).classList.toggle('alarm',!!on);}
 function fill(sel,v,lo,hi){$(sel+' .f').style.width=(v==null?0:pc(v,lo,hi))+'%';}
 function showLive(){
- const on=L.link==='o';$('#dot').className='dot '+(on?'on':L.link==='c'?'mid':'');setTxt('#stt',APP&&!LINK?'ไม่ได้ต่อเกจ':on?'ECU ออนไลน์':L.link==='c'?'กำลังต่อ ECU':'ไม่พบ ECU');
+ const on=L.link==='o';$('#dot').className='dot '+(on?'on':L.link==='c'?'mid':'');setTxt('#stt',!LINK?'ไม่ได้ต่อเกจ':on?'ECU ออนไลน์':L.link==='c'?'กำลังต่อ ECU':'ไม่พบ ECU');
  if(L.spd!=null&&L.spd>topSpd)topSpd=L.spd;
  if(tab!=='dash')return;
  mkDial();
@@ -2793,26 +2740,23 @@ $('#gSpan').onchange=gDraw;
 /* ================= app ⇄ gauge ================= */
 function appInit(){
  document.body.classList.add('app');
- $('#stt').textContent='ไม่ได้ต่อเกจ';$('#binInT').textContent='＋ เพิ่มไฟล์ BIN จากมือถือ';$('#binHd').textContent='ในมือถือ (แอป)';
- $('#caGet').href=GAUGE+'/ca.crt';$('#caGet').target='_blank';
+ $('#stt').textContent='ไม่ได้ต่อเกจ';
  $('.st').onclick=linkWin;$('#noLinkB').onclick=linkWin;$('#lkOpen').onclick=linkWin;
  setInterval(linkTry,3000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)linkTry();});
  linkShow();linkTry();wzInit();
- $('#xdfNote').textContent='XDF ที่เลือกจะถูกเก็บไว้ในแอป และเปิดให้เองครั้งต่อไป';
- $('#svNote').textContent='ส่งเข้าเกจตอนเปิดกุญแจ แล้วอัดลงกล่องที่จอเกจ เมนู "อัดไฟล์ ECU"';
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch(e){}
  if((location.protocol==='https:'||location.hostname==='localhost')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 // app ⇄ gauge over https: found by itself every 3 s; 3 missed live values in a row = gone
 let linkBusy=false;
 async function linkTry(){
- if(!APP||LINK||linkBusy||document.hidden)return;linkBusy=true;
+ if(LINK||linkBusy||document.hidden)return;linkBusy=true;
  try{const r=await gFetch('/cfg',null,4000,true);if(r.ok){const c=await r.json();cfg={...cfg,...c};linkUp(c);}}catch(e){}
  linkBusy=false;if(!LINK&&wzOn()){wzTry++;wzDraw();}
 }
 function linkUp(c){
  LINK=true;pollFail=0;document.body.classList.add('linked');store('gaugeCa',c.ca||'');store('linkedAt',Date.now());store('acHasGauge',1);acPing(true);if(wzOn())wzI=3;
- linkShow();showLive();tMsg('ต่อเกจแล้ว ✓','ok');
+ linkShow();sdShowGo();showLive();tMsg('ต่อเกจแล้ว ✓','ok');
  if(c.lic!==undefined)linkCfg(c);   // my gauge: genuine? (step ② of the gate) + a feature unlock waiting for it
  postJ('/api/time',{t:Math.floor(Date.now()/1000)}).catch(()=>{});   // keeps the gauge's certificate young
  if($('#mFile').classList.contains('on'))loadSd();
@@ -2820,10 +2764,9 @@ function linkUp(c){
 }
 function unlink(){
  if(!LINK)return;LINK=false;document.body.classList.remove('linked');L={link:'x'};
- sdOn=[];sdX=[];linkShow();showLive();sdShow();tMsg('หลุดจากเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง','warn');
+ sdOn=[];sdX=[];linkShow();sdShowGo();showLive();sdShow();tMsg('หลุดจากเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง','warn');
 }
 function linkShow(){
- if(!APP)return;
  $('#noLink').classList.toggle('hide',LINK||tab==='tune');
  const at=load('linkedAt',0),cert=load('certAt',0),d=at?new Date(at):null,
   row=(ok,a,b)=>'<div class="'+(ok?'ok':'no')+'">'+(ok?'✓ '+a:'• '+b)+'</div>';
@@ -2895,40 +2838,15 @@ function wzDraw(){
  $('#wzN').textContent=wzI<3?'ถัดไป ›':LINK?'เริ่มใช้งาน ✓':'ลองอีกครั้ง';
  $('#wzK').classList.toggle('hide',!!load('linkedAt',0));
 }
-// app side: the link to the gauge page carries the saved file
-async function sendWin(n){
- const a=$('#sdGo');a.classList.add('dis');a.removeAttribute('href');$('#sdName').textContent=n;$('#sdDl').onclick=null;
- say('#sdMsg','กำลังเตรียมไฟล์...');mod('#mSend',true);
- try{const d=await fsGet('/MAPS',n);$('#sdDl').onclick=()=>dlBlob(d,n);
-  a.href=GAUGE+'/#recv='+await packBin(n,d);a.classList.remove('dis');say('#sdMsg','พร้อมส่ง ✓','ok');}
- catch(e){say('#sdMsg',e.message||'เตรียมไฟล์ไม่ได้','err');}
+// send window: the file waits here until the gauge answers (sdShowGo is called whenever the link changes)
+let sdWait='';
+function sdShowGo(){const b=$('#sdGo');if(!b||!sdWait)return;b.disabled=!LINK;b.textContent=LINK?'📤 ส่งเข้าเกจ':'กำลังรอเกจ...';}
+function sendWin(n){
+ sdWait=n;$('#sdName').textContent=n;say('#sdMsg','');bar('#sdBar',null);mod('#mSend',true);sdShowGo();linkTry();
 }
-$('#sdGo').addEventListener('click',()=>say('#sdMsg','เปิดหน้าเกจแล้ว — ถ้าไม่ขึ้น ตรวจว่าต่อ Wi-Fi เกจอยู่'));
-addEventListener('message',e=>{const m=e.data;if(!m||m.sg!=='recv')return;say('#sdMsg',m.ok?'เกจบันทึก '+m.m+' ลง SD แล้ว ✓':'เกจรับไฟล์ไม่สำเร็จ '+(m.m||''),m.ok?'ok':'err');});
-// gauge side: check the file in the link, then keep it on the SD
-let RV=null;
-function recvTell(ok,m){try{if(window.opener)window.opener.postMessage({sg:'recv',ok,m},'*');}catch(e){}}
-async function recvInit(s){
- history.replaceState(null,'',location.pathname+location.search);
- RV=null;$('#rvGo').disabled=$('#rvOpen').disabled=true;$('#rvInfo').textContent='-';say('#rvMsg','กำลังตรวจไฟล์...');mod('#mRecv',true);
- try{RV=await unpackBin(s);}catch(e){say('#rvMsg',(e.message||'ไฟล์เสีย')+' — ส่งใหม่อีกครั้ง หรือบันทึกลงมือถือแล้วอัปโหลดที่ ไฟล์ → ⬆ อัปโหลดลง SD','err');recvTell(false,e.message);return;}
- $('#rvName').value=shortName(RV.name);
- $('#rvInfo').innerHTML='<b style="color:#fff">'+esc(RV.name)+'</b> · '+kb(RV.data.length)+' · '+(isSh(RV.data)?'<span class="ok">Shindengen · ข้อมูลครบ ✓</span>':'<span class="warn">ไม่ใช่ Shindengen (เกจอัดไม่ได้)</span>');
- $('#rvGo').disabled=$('#rvOpen').disabled=false;say('#rvMsg','');await loadBins();rvChk();
-}
-function rvChk(){const nm=shortName($('#rvName').value||'MAP');say('#rvMsg',sdBins.some(x=>x.n===nm+'.BIN')?nm+'.BIN มีอยู่แล้วใน SD — จะถูกแทนที่':'',sdBins.some(x=>x.n===nm+'.BIN')?'warn':'');}
-$('#rvName').oninput=rvChk;
-$('#rvGo').onclick=async()=>{
- if(!RV)return;const nm=shortName($('#rvName').value);$('#rvName').value=nm;
- if(sdBins.some(x=>x.n===nm+'.BIN')&&!confirm(nm+'.BIN มีอยู่แล้วใน SD เขียนทับ?'))return;
- $('#rvGo').disabled=true;
- try{bar('#rvBar',0);say('#rvMsg','กำลังบันทึก '+nm+'.BIN ...');
-  const j=await upload('/api/put?p=/MAPS/'+nm+'.BIN',new Blob([RV.data]),nm+'.BIN',p=>bar('#rvBar',p));bar('#rvBar',null);
-  if(j.ok){say('#rvMsg','บันทึก '+nm+'.BIN ลง SD แล้ว ✓ ไปอัดลงกล่องที่จอเกจได้เลย','ok');recvTell(true,nm+'.BIN');loadBins();}
-  else{say('#rvMsg','บันทึกไม่สำเร็จ '+(j.msg||'')+' (มี SD การ์ดไหม?)','err');$('#rvGo').disabled=false;recvTell(false,'SD');}
- }catch(e){bar('#rvBar',null);say('#rvMsg','การเชื่อมต่อหลุด ลองใหม่','err');$('#rvGo').disabled=false;}
-};
-$('#rvOpen').onclick=()=>{if(!RV)return;mod('#mRecv',false);showTab('tune');useBin(RV.data.slice().buffer,shortName(RV.name)+'.BIN',false);};
+$('#sdGo').onclick=async()=>{const n=sdWait;if(!n||!LINK)return;$('#sdGo').disabled=true;await sendTo(n,'#sdMsg','#sdBar');sdShowGo();};
+$('#sdHow').onclick=()=>{mod('#mSend',false);linkWin();};
+$('#sdDl').onclick=async()=>{try{dlBlob(await fsGet('/MAPS',sdWait),sdWait);}catch(e){say('#sdMsg',e.message||'ไม่พบไฟล์','err');}};
 
 /* ================= start ================= */
 setInterval(()=>{if(tab==='graph')gDraw();},250);
@@ -2936,12 +2854,10 @@ addEventListener('beforeunload',aSave);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)aSave();});
 ['afrS','afrRound','afrTgt','tView'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
 aCount();modeShow();
-if(APP)appInit();
+appInit();
 restoreXdf();
-if(!APP)getJ('/cfg').then(c=>{cfg={...cfg,...c};showLive();}).catch(()=>{showLive();});
-// a BIN sent from the tune app (#recv=…), else open the tab named in the link (#tune ...) without the browser jumping to the section
-if(!APP&&/^#recv=/.test(location.hash))recvInit(location.hash.slice(6));
-else if(/^#\w+$/.test(location.hash)){const t=location.hash.slice(1);if($('#nav button[data-t='+t+']'))showTab(t);addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),50));}
+// open the tab named in the link (#tune ...) without the browser jumping to the section
+if(/^#\w+$/.test(location.hash)){const t=location.hash.slice(1);if($('#nav button[data-t='+t+']'))showTab(t);addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),50));}
 fit();lDraw();tuneShow();capShow();listTables();
-if(APP){showTab('tune');const b=load('appBin','');if(b)loadBinSd(b);}else{poll();status();}
+{showTab('tune');const b=load('appBin','');if(b)loadBinSd(b);}
 </script></body></html>
