@@ -519,6 +519,110 @@ body.cmode #newsTop,body.cmode #noLink{display:none!important}
 .lbrow small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
 .lbrow.lbv{cursor:default}
 .lbrow.lbv .b{flex:none}
+/* ---- flash window: phone → gauge → ECU, one full screen window (#mFlash) + a small pill while it is minimised */
+.fi{grid-template-columns:1fr auto auto}
+.fz{width:50px;border:0;border-left:1px solid var(--line);background:none;color:var(--red2);font-size:18px;cursor:pointer}
+.fz:active{background:#2a0c10}
+.dfl{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin-bottom:12px;border:1px solid #4a1a20;border-radius:14px;background:linear-gradient(100deg,#2a0c10,#111115 60%);color:#fff;font:inherit;text-align:left;cursor:pointer}
+.dfl i{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--red);font-style:normal;font-size:19px}
+.dfl b{display:block;font-size:15px}.dfl small{display:block;color:var(--dim);font-size:12.5px}.dfl em{margin-left:auto;font-style:normal;color:var(--dim);font-size:20px}
+#mFlash{padding:0;z-index:60;background:#08080a}
+#mFlash .flb{width:100%;height:100%;max-height:none;border:0;border-radius:0;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;background:radial-gradient(700px 420px at 50% 34%,rgba(232,32,44,.13),transparent 70%) #08080a;transition:background .6s}
+#mFlash.win .flt{color:var(--ok)}#mFlash.win .flb{background:radial-gradient(700px 420px at 50% 34%,rgba(47,211,107,.16),transparent 70%) #08080a}
+.flh{display:flex;align-items:center;gap:10px;max-width:860px;width:100%;margin:0 auto 6px}
+.flh b{font-size:17px;font-weight:900}.flh span{margin-left:auto;font:700 13px var(--num);color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flh button{width:40px;height:40px;border:1px solid var(--line2);border-radius:12px;background:#121216;color:#fff;font-size:20px;cursor:pointer;flex:none}
+/* the way of the file */
+.flp{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:6px;max-width:460px;width:100%;margin:8px auto 4px}
+.fln{display:flex;flex-direction:column;align-items:center;gap:5px;width:72px;color:#62626c;font-size:12px;font-weight:700;transition:color .4s}
+.fln span{display:grid;place-items:center;width:54px;height:54px;border-radius:16px;border:1px solid var(--line2);background:#101014;transition:border-color .4s,background .4s,box-shadow .4s}
+.fln.on{color:#fff}.fln.on span{border-color:var(--red2);background:#1e0b0e;box-shadow:0 0 26px rgba(255,70,80,.28)}
+.fln.dn{color:#a9f0c3}.fln.dn span{border-color:#1d5a33;background:#0c1d13;color:var(--ok)}
+.fll{height:4px;margin-bottom:22px;border-radius:2px;background:#1d1d23;overflow:hidden;position:relative}
+.fll i{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(90deg,var(--red2) 0 9px,transparent 9px 18px);transition:opacity .3s}
+.fll.on i{opacity:1;animation:flF .55s linear infinite}.fll.dn{background:#1f7a44}
+@keyframes flF{to{background-position:18px 0}}
+.flm{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:860px;width:100%;margin:0 auto;min-height:0}
+.flm>*{animation:flI .32s cubic-bezier(.2,.8,.3,1) both}
+@keyframes flI{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.flt{font-size:21px;font-weight:900;text-align:center;line-height:1.35}.fls{color:#b9b9c4;text-align:center;font-size:14.5px;line-height:1.6;margin-top:4px}
+.flw1{max-width:460px;width:100%;margin:0 auto}
+/* ring */
+.flr{position:relative;width:min(270px,66vw,42vh);aspect-ratio:1;margin:4px auto 8px;--fc:var(--red2)}
+.flr.g{--fc:var(--ok)}.flr.y{--fc:var(--warn)}
+.flr svg{width:100%;height:100%;display:block;overflow:visible}
+.flr .tk{fill:none;stroke:#22222a;stroke-width:8;stroke-dasharray:2 8.47}
+.flr .bg{fill:none;stroke:#17171c;stroke-width:12}
+.flr .ar{fill:none;stroke:var(--fc);stroke-width:12;stroke-linecap:round;stroke-dasharray:578;stroke-dashoffset:578;filter:drop-shadow(0 0 9px var(--fc));transition:stroke .5s}
+.flr .sw{fill:none;stroke:var(--fc);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:70 655;opacity:.75;transform-origin:120px 120px;animation:flS 1.6s linear infinite}
+.flr.still .sw{display:none}
+@keyframes flS{to{transform:rotate(360deg)}}
+.flr .ct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.flr .pc{font:800 clamp(44px,9vh,66px)/1 var(--num);font-variant-numeric:tabular-nums;letter-spacing:-1px}.flr .pc small{font-size:.42em;color:var(--dim);margin-left:2px}
+.flr .sb{font-size:12.5px;color:var(--dim);font-weight:700;margin-top:5px;max-width:70%}
+.flr .ck{fill:none;stroke:var(--fc);stroke-width:13;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:130;stroke-dashoffset:130;animation:flC .5s .25s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes flC{to{stroke-dashoffset:0}}
+.flr .sp{position:absolute;left:50%;top:50%;width:5px;height:15px;margin:-7px -2px;border-radius:3px;background:var(--c,#2fd36b);opacity:0;transform:rotate(var(--a)) translateY(0);animation:flX .95s .3s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes flX{0%{opacity:0;transform:rotate(var(--a)) translateY(-70px) scaleY(.4)}25%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--d)*-1)) scaleY(1)}}
+/* steps + the flash memory of the ECU: 96 cells */
+.flg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.flg div{padding:7px 2px;border-radius:10px;border:1px solid var(--line);background:#0d0d10;text-align:center;font-size:12px;font-weight:700;color:#70707a;transition:all .4s}
+.flg div b{display:block;font:800 12px var(--num);letter-spacing:.6px}
+.flg .on{border-color:var(--red2);color:#fff;background:#1e0b0e}.flg .dn{border-color:#1d5a33;color:#8ff0b3;background:#0c1d13}
+.flc{display:grid;grid-template-columns:repeat(32,1fr);gap:2px;margin:8px 0}
+.flc i{height:9px;border-radius:2px;background:#4a4a56;transition:background .35s}
+.flc i.e{background:#17171c}.flc i.w{background:var(--red2)}.flc i.h{background:#fff;box-shadow:0 0 8px #fff}.flc i.v{background:var(--ok)}
+.flv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0;text-align:center}
+.flv b{display:block;font:800 19px/1.2 var(--num);font-variant-numeric:tabular-nums}.flv span{font-size:12px;color:var(--dim)}
+.flk{padding:11px 13px;border-radius:12px;font-size:14px;line-height:1.55;margin-top:8px;background:#0e1820;border:1px solid #1d3a50;color:#b9e5ff}
+.flk.y{background:#1a140a;border-color:#4a3714;color:#ffd48a}.flk.r{background:#22090c;border-color:#6a1d25;color:#ffb9be}.flk.g{background:#0c1d13;border-color:#1d5a33;color:#a9f0c3}
+/* checks before the job */
+.flq{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#0c0c0f;overflow:hidden;margin:10px 0}
+.flq div{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:10px;padding:11px 13px;border-top:1px solid #17171c;font-size:14.5px}
+.flq div:first-child{border-top:0}
+.flq i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--num);font-style:normal;background:#17171c;color:var(--dim)}
+.flq .k i{background:#123a22;color:var(--ok)}.flq .y i{background:#3a2c0c;color:var(--warn)}.flq .r i{background:#3d0f14;color:var(--red2)}
+.flq small{color:var(--dim);font-size:13px;text-align:right}.flq .y small{color:#ffcf7a}.flq .r small{color:#ff8a92}
+.flrk{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid #4a3714;border-radius:12px;background:#1a140a;color:#ffd48a;font-size:14px;line-height:1.5;margin-bottom:10px;cursor:pointer}
+.flrk input{flex:none;margin-top:1px}
+.flH{position:relative;overflow:hidden;width:100%;padding:18px;border:0;border-radius:16px;background:#3a0d12;color:#fff;font:inherit;font-size:17px;font-weight:900;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.flH i{position:absolute;inset:0;background:linear-gradient(90deg,var(--red),var(--red2));transform:scaleX(var(--h,0));transform-origin:left}
+.flH span{position:relative}.flH:disabled{opacity:.45}
+.flH:not(:disabled){box-shadow:0 0 0 1px var(--red),0 8px 30px rgba(232,32,44,.25)}
+.fla{display:flex;gap:8px;margin-top:12px}.fla .b{flex:1;padding:13px}
+.fls1{max-height:46vh;overflow:auto;margin-top:10px}
+/* pill: the window is closed, the job goes on */
+#flPl{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;display:none;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--red2);border-radius:26px;background:#1a0a0d;color:#fff;font:inherit;font-size:14px;font-weight:800;box-shadow:0 8px 30px rgba(0,0,0,.6);cursor:pointer;white-space:nowrap}
+#flPl.on{display:flex}#flPl i{width:10px;height:10px;border-radius:50%;background:var(--red2);animation:bl 1s infinite}
+#flPl b{font:800 16px var(--num);font-variant-numeric:tabular-nums}
+@media(orientation:landscape) and (max-height:520px){
+ .flp{max-width:none;margin:0;grid-template-columns:auto;grid-template-rows:auto auto auto;width:76px;position:absolute;left:max(12px,env(safe-area-inset-left));top:58px;gap:8px}
+ .fll{display:none}.fln span{width:44px;height:44px;border-radius:13px}
+ .flm{padding-left:88px;max-width:none;overflow:auto;justify-content:safe center}
+ .flrun{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+ .flr{width:min(52vh,30vw);margin:0}.flr .pc{font-size:38px}.flr .sb{font-size:11px}
+ .flrun .flw1,.flm>.flw1{max-width:none}
+ .flq{display:grid;grid-template-columns:1fr 1fr}.flq div{padding:8px 11px}
+ .flt{font-size:18px}.flv{margin:4px 0}.flg{margin:4px 0}.flk{padding:7px 11px;font-size:13px}
+}
+/* ---- คลังไฟล์: model cards */
+.lbh{display:flex;align-items:center;gap:8px;margin:14px 2px 4px;font-size:13px;font-weight:800;color:var(--dim)}.lbh .b{margin-left:auto}
+.lbc{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:12px;width:100%;padding:10px 12px 10px 10px;margin-top:8px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(100deg,#141419,#0b0b0e 70%);color:#fff;font:inherit;text-align:left;cursor:pointer;animation:flI .34s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0)*28ms)}
+.lbc:active{border-color:#4a4a56}
+.lbc.mine{border-color:#1f7a44;background:linear-gradient(100deg,#0e2416,#0b0b0e 70%)}
+.lbt{position:relative;overflow:hidden;width:58px;height:58px;border-radius:13px;display:grid;place-items:center;background:#1b1b21;font:800 italic 18px var(--num);letter-spacing:-.5px}
+.lbt::before{content:"";position:absolute;left:-6px;right:-6px;bottom:0;height:9px;background:repeating-linear-gradient(115deg,var(--red) 0 7px,transparent 7px 12px)}
+.lbc.mine .lbt::before{background:repeating-linear-gradient(115deg,var(--ok) 0 7px,transparent 7px 12px)}
+.lbc b{display:block;font-size:15.5px;line-height:1.3}.lbc small{display:block;color:var(--dim);font-size:12.5px;margin-top:1px}
+.lbg{display:inline-block;margin:4px 5px 0 0;padding:1px 8px;border-radius:8px;font-size:11.5px;font-weight:800;background:#1d1d23;color:#b9b9c4}
+.lbg.g{background:#123a22;color:#8ff0b3}.lbg.r{background:var(--red);color:#fff}.lbg.c{background:#0d2a38;color:#9fe3ff}.lbg.y{background:#3a2c0c;color:#ffcf7a}
+.lbv2{padding:13px;margin-top:10px;border:1px solid var(--line2);border-radius:14px;background:#0c0c0f;animation:flI .34s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0)*40ms)}
+.lbv2>b{font-size:16px}.lbv2 p{color:#c9c9d2;font-size:14px;line-height:1.55;margin:4px 0;white-space:pre-wrap;word-break:break-word}
+.lbv2 small{display:block;color:var(--dim);font-size:12.5px;margin-top:2px}
+.lbv2 .bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.lbv2 .bt .b{flex:1 1 auto}
+.lbp{height:8px;border-radius:4px;background:#1a1a1f;overflow:hidden;margin-top:10px}.lbp i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--red),#ff7a40);transition:width .35s ease-out}
+.nws button.nwl{position:static;margin-top:6px;padding:6px 12px;border:1px solid var(--line2);border-radius:9px;background:#18181d;color:#fff;font:inherit;font-size:13px;font-weight:800;width:auto;height:auto;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.fll.on i,.flr .sw,.flm>*,.lbc,.lbv2,#flPl i{animation:none}.flr .sp{display:none}.flr .ck{animation-duration:.01s;animation-delay:0s}}
 </style></head><body>
 <div id="spl" aria-hidden="true"><div class="sp-in">
 <svg class="sp-g" viewBox="0 0 120 120"><defs><linearGradient id="spG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e8202c"/><stop offset="1" stop-color="#ff7a40"/></linearGradient></defs>
@@ -569,6 +673,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
    <div class="sc" id="scBat"><div class="tr"><i class="f"></i></div><div class="lb"></div></div></div>
  </div>
 </div>
+<button class="dfl" id="dFl"><i>⚡</i><span><b>อัดไฟล์ลงกล่อง ECU</b><small>เลือกไฟล์ในมือถือ แล้วเกจอัดให้เอง ไม่ต้องกดที่จอเกจ</small></span><em>›</em></button>
 <div class="strip">
  <div class="sm" style="--c:#a070ff"><div class="k">IGN · จุดระเบิด</div><div class="v"><span id="vIgn">--</span><span class="u">°</span></div></div>
  <div class="sm" style="--c:#5aa0ff"><div class="k">INJ · หัวฉีด</div><div class="v"><span id="vInj">--</span><span class="u">ms</span></div></div>
@@ -717,8 +822,8 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 </div></section>
 
 <section id="lib"><div class="cwrap">
-<div class="chd"><b>📚 คลังไฟล์</b><span>ไฟล์ BIN / XDF ของรุ่นรถ ที่ร้านแชร์ให้คุณ · ดาวน์โหลดเข้าแอปแล้วเปิดในห้องจูนได้เลย</span></div>
-<div class="gf"><input id="libQ" maxlength="40" placeholder="ค้นหารุ่นรถ เช่น Click, ECU" autocomplete="off"></div>
+<div class="chd"><b>📚 คลังไฟล์</b><span>ไฟล์ของรุ่นรถที่ร้านแชร์ให้คุณ เก็บเข้าแอปแล้วจูนหรืออัดลงกล่องได้เลย</span></div>
+<div class="gf"><input id="libQ" maxlength="40" placeholder="ค้นหารุ่นรถ เช่น Click 160, K2SF" autocomplete="off"></div>
 <div id="libBody"></div>
 <div class="msg" id="libMsg"></div>
 </div></section>
@@ -797,7 +902,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <div class="mod" id="mFile"><div class="mb">
  <div class="mh2">เลือกไฟล์<button class="b s" data-close>✕</button></div>
  <div class="fseg" id="fSeg"><button data-f="bin" class="on"><b>BIN</b>ไฟล์จูน</button><button data-f="xdf"><b>XDF</b>ไฟล์ตาราง</button></div>
- <div class="bar" id="sdBar"><i></i></div><div class="msg" id="sdMsg2" style="margin:0 0 6px;min-height:0"></div>
+ <div class="msg" id="sdMsg2" style="margin:0 0 6px;min-height:0"></div>
  <div id="fBin">
   <div class="fnow" id="binInfo">ยังไม่ได้เปิดไฟล์</div>
   <label class="fadd"><span id="binInT">＋ เพิ่มไฟล์ BIN จากมือถือ</span><input type="file" id="binIn"></label>
@@ -850,7 +955,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
   <div class="tx"><b>บันทึกเป็นไฟล์ใหม่</b><small>ไฟล์เดิมยังอยู่ครบ · ตั้งชื่อใหม่ (A-Z 0-9 _ - ไม่เกิน 8 ตัว)</small>
    <div class="row" style="margin-top:6px;gap:6px"><input id="saveName" maxlength="8" placeholder="ชื่อใหม่" style="width:140px;text-transform:uppercase;font-weight:800"><span class="dim">.BIN</span></div></div>
   <button class="b" id="saveNew">บันทึกเป็นไฟล์ใหม่</button></div>
- <div class="row" style="margin-top:12px"><button class="b r" id="saveSend">📤 ส่งเข้าเกจ</button><button class="b s" id="saveDl">⬇ ดาวน์โหลดลงมือถือ / คอม</button><span class="dim grow" id="svNote">ส่งเข้าเกจตอนเปิดกุญแจ แล้วอัดลงกล่องที่จอเกจ เมนู "อัดไฟล์ ECU"</span></div>
+ <div class="row" style="margin-top:12px"><button class="b r" id="saveFl">⚡ อัดลงกล่อง</button><button class="b s" id="saveSend">📤 ส่งเข้าเกจอย่างเดียว</button><button class="b s" id="saveDl">⬇ ดาวน์โหลดลงมือถือ / คอม</button><span class="dim grow" id="svNote">อัดลงกล่อง = แอปส่งไฟล์เข้าเกจ แล้วเกจอัดให้เอง</span></div>
  <div class="bar" id="svBar"><i></i></div><div class="msg" id="svMsg"></div>
 </div></div>
 
@@ -862,7 +967,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
   <li>เปิดกุญแจรถ ให้เกจติด</li>
   <li>ต่อ Wi-Fi ของเกจที่มือถือ (การตั้งค่า → Wi-Fi)</li>
   <li>กลับมาที่แอป รอให้ขึ้น <b>ต่อเกจแล้ว</b> → กด <b>ส่งเข้าเกจ</b></li>
-  <li>อัดลงกล่องที่จอเกจ เมนู "อัดไฟล์ ECU"</li>
+  <li>ส่งแล้ว กด <b>⚡ อัดลงกล่อง</b> ในรายการไฟล์ได้เลย</li>
  </ol>
  <div class="row"><button class="b r" id="sdGo" disabled>กำลังรอเกจ...</button><button class="b s" id="sdHow">วิธีเชื่อมต่อ</button><button class="b s" id="sdDl">⬇ บันทึกลงมือถือแทน</button></div>
  <div class="bar" id="sdBar"><i></i></div><div class="msg" id="sdMsg"></div>
@@ -876,6 +981,20 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
  <div class="row wzn"><button class="b s" id="wzP">‹ ย้อนกลับ</button><span class="grow"></span><button class="b r" id="wzN">ถัดไป ›</button></div>
  <div class="wzk" id="wzK"><a href="#" id="wzSkip">ข้ามไปก่อน — ใช้จูนไฟล์ในมือถืออย่างเดียว</a></div>
 </div></div>
+
+<!-- flash the ECU from the app: pick → send into the gauge → checks → hold → live status (the gauge works alone) -->
+<div class="mod" id="mFlash" role="dialog" aria-label="อัดไฟล์ลงกล่อง"><div class="mb flb">
+ <div class="flh"><button id="flX" aria-label="ปิดหน้านี้">✕</button><b>⚡ อัดไฟล์ลงกล่อง</b><span id="flF"></span></div>
+ <div class="flp" id="flP">
+  <div class="fln" id="flN1"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>มือถือ</div>
+  <div class="fll" id="flL1"><i></i></div>
+  <div class="fln" id="flN2"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.2 17.5a9 9 0 1 1 15.6 0"/><path d="M12 13l4-5"/><circle cx="12" cy="13" r="1.4" fill="currentColor"/><path d="M5.6 13h1.2M17.2 13h1.2M12 6.6v1.2"/></svg></span>เกจ</div>
+  <div class="fll" id="flL2"><i></i></div>
+  <div class="fln" id="flN3"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 9.5h5v5h-5zM9 2.8V6M15 2.8V6M9 18v3.2M15 18v3.2M2.8 9H6M2.8 15H6M18 9h3.2M18 15h3.2"/></svg></span>กล่อง ECU</div>
+ </div>
+ <div class="flm" id="flM"></div>
+</div></div>
+<button id="flPl"><i></i><span id="flPt">กำลังอัดไฟล์</span><b id="flPp"></b></button>
 
 <!-- app: chat with the shop (Firebase chats/{uid}) -->
 <div class="mod" id="mChat"><div class="mb">
@@ -982,7 +1101,7 @@ function parseD(t){const a=t.trim().split(',');return{link:a[0],rpm:num(a[1]),sp
 function fmt(v,d){return v==null?'--':v.toFixed(d)}
 let pollBusy=false,pollFail=0;
 async function poll(){
- if(pollBusy||!LINK)return;pollBusy=true;
+ if(pollBusy||!LINK||FL.job)return;pollBusy=true;
  try{const r=await gFetch('/d',null,5000);if(!r.ok)throw new Error('HTTP '+r.status);L=parseD(await r.text());pollFail=0;rxN++;const n=performance.now();if(n-rxAt>=2000){rxRate=rxN*1000/(n-rxAt);rxN=0;rxAt=n;}
   gPush(L);showLive();if(cap)capSample(L);if(tab==='tune')markLive();if(tab==='afr')aLive();}catch(e){L={link:'x'};showLive();if(++pollFail>=3)unlink();}
  pollBusy=false;
@@ -991,8 +1110,8 @@ let slowAt=0;
 setInterval(()=>{const now=Date.now();if(tab==='dash'||tab==='graph'||tab==='tune'||tab==='afr'||cap||now-slowAt>2000){slowAt=now;poll();}},200);
 let stBusy=false;
 async function status(){
- if(stBusy||!LINK)return;stBusy=true;
- try{const s=await getJ('/api/st');setTxt('#vId',s.ecm||'-');setTxt('#dtcEcm',s.ecm?'ECM '+s.ecm:'');dtcShow(s.dtc,s.codes);}catch(e){}
+ if(stBusy||!LINK||FL.job)return;stBusy=true;
+ try{const s=await getJ('/api/st');ecmSeen(s.ecm);setTxt('#vId',s.ecm||'-');setTxt('#dtcEcm',s.ecm?'ECM '+s.ecm:'');dtcShow(s.dtc,s.codes);}catch(e){}
  stBusy=false;
 }
 setInterval(()=>{if(tab==='dash'||tab==='dtc')status();},1500);
@@ -1155,8 +1274,8 @@ function fileWin(w){say('#upMsg','');say('#xdfMsg','');say('#sdMsg2','');loadBin
 function fSeg(w){$$('#fSeg button').forEach(b=>b.classList.toggle('on',b.dataset.f===w));$('#fBin').classList.toggle('hide',w!=='bin');$('#fXdf').classList.toggle('hide',w!=='xdf');}
 $('#fSeg').onclick=e=>{const b=e.target.closest('button');if(b)fSeg(b.dataset.f);};
 // one file = one row: tap the row to open it, ⋯ shows the rest (send / save / delete)
-function fRow(n,z,on,key,acts){const e=esc(n);return `<div class="fi${on?' on':''}"><button class="fm" data-${key}="${e}"><i>${on?'✓':'📄'}</i><span><b>${e}</b><small>${z}${on?' · เปิดอยู่':''}</small></span></button>${acts?`<button class="fx" data-more title="ตัวเลือก">⋯</button><div class="fa">${acts}</div>`:''}</div>`;}
-$('#mFile').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(!m)return;const r=m.parentElement,o=r.classList.contains('x');$$('#mFile .fi.x').forEach(x=>x.classList.remove('x'));r.classList.toggle('x',!o);});
+function fRow(n,z,on,key,acts,fl){const e=esc(n);return `<div class="fi${on?' on':''}"><button class="fm" data-${key}="${e}"><i>${on?'✓':'📄'}</i><span><b>${e}</b><small>${z}${on?' · เปิดอยู่':''}</small></span></button>${fl?`<button class="fz" data-flash="${e}" data-src="${fl}" title="อัดลงกล่อง ECU" aria-label="อัด ${e} ลงกล่อง ECU">⚡</button>`:'<span></span>'}${acts?`<button class="fx" data-more title="ตัวเลือก">⋯</button><div class="fa">${acts}</div>`:''}</div>`;}
+$('#mFile').addEventListener('click',e=>{const z=e.target.closest('[data-flash]');if(z){flOpen(z.dataset.flash,z.dataset.src);return;}const m=e.target.closest('[data-more]');if(!m)return;const r=m.parentElement,o=r.classList.contains('x');$$('#mFile .fi.x').forEach(x=>x.classList.remove('x'));r.classList.toggle('x',!o);});
 $('#fileBtn').onclick=()=>fileWin();$('#st1').onclick=()=>fileWin('bin');$('#st2').onclick=()=>fileWin('xdf');
 async function loadBins(){
  try{const a=await fsLs('/MAPS');
@@ -1166,7 +1285,7 @@ async function loadBins(){
 }
 function binList(){
  $('#binList').innerHTML=sdBins.length?sdBins.map(f=>{const e=esc(f.n);return fRow(f.n,kb(f.s),f.n===binName,'open',
-  `<button class="b s" data-send="${e}">📤 ส่งเข้าเกจ</button><button class="b s" data-dl="${e}">⬇ บันทึกลงเครื่อง</button>`+`<button class="b s o" data-del="/MAPS/${e}">🗑 ลบ</button>`);}).join(''):'<div class="fe">ยังไม่มีไฟล์ — กด ＋ เพิ่มไฟล์ด้านบน</div>';
+  `<button class="b s" data-send="${e}">📤 ส่งเข้าเกจ</button><button class="b s" data-dl="${e}">⬇ บันทึกลงเครื่อง</button>`+`<button class="b s o" data-del="/MAPS/${e}">🗑 ลบ</button>`,'app');}).join(''):'<div class="fe">ยังไม่มีไฟล์ — กด ＋ เพิ่มไฟล์ด้านบน</div>';
 }
 $('#refFiles').onclick=loadBins;
 $('#binList').addEventListener('click',async e=>{
@@ -1179,6 +1298,7 @@ $('#binList').addEventListener('click',async e=>{
 /* ---- the gauge's SD next to the phone's files (only while linked) ---- */
 let sdOn=[],sdX=[];
 async function loadSd(){
+ if(LINK&&FL.job){$('#sdInfo2').textContent='กำลังอัดไฟล์อยู่';return;}
  if(!LINK){sdOn=[];sdX=[];$('#sdInfo2').textContent='';sdShow();return;}
  try{const a=await getJ('/api/ls?d=/MAPS');sdOn=a.sd?(a.files||[]):[];$('#sdInfo2').textContent=a.sd?'ว่าง '+kb(a.free*1024):'ไม่พบ SD การ์ด';
   try{const x=await getJ('/api/ls?d=/XDF');sdX=x.sd?(x.files||[]):[];}catch(e){sdX=[];}
@@ -1187,7 +1307,7 @@ async function loadSd(){
 }
 function sdShow(){
  if(!LINK){$('#sdList').innerHTML='<div class="fe">ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจแล้วไฟล์ใน SD จะขึ้นที่นี่<br><button class="b s" data-link style="margin-top:8px">วิธีเชื่อมต่อ</button></div>';$('#sdXList').innerHTML='<div class="fe">ยังไม่ได้ต่อเกจ</div>';return;}
- const row=(f,dir)=>fRow(f.n,kb(f.s)+' · แตะ = คัดลอกเข้าแอปแล้วเปิด',false,'take',`<button class="b s o" data-sdel="${dir}/${esc(f.n)}">🗑 ลบออกจาก SD</button>`).replace(`data-take="${esc(f.n)}"`,`data-take="${dir}/${esc(f.n)}"`);
+ const row=(f,dir)=>fRow(f.n,kb(f.s)+' · แตะ = คัดลอกเข้าแอปแล้วเปิด',false,'take',`<button class="b s o" data-sdel="${dir}/${esc(f.n)}">🗑 ลบออกจาก SD</button>`,dir==='/MAPS'?'sd':'').replace(`data-take="${esc(f.n)}"`,`data-take="${dir}/${esc(f.n)}"`);
  $('#sdList').innerHTML=sdOn.length?sdOn.map(f=>row(f,'/MAPS')).join(''):'<div class="fe">ยังไม่มีไฟล์ BIN ใน SD</div>';
  $('#sdXList').innerHTML=sdX.length?sdX.map(f=>row(f,'/XDF')).join(''):'<div class="fe">ยังไม่มีไฟล์ XDF ใน SD</div>';
 }
@@ -1220,7 +1340,7 @@ async function sendTo(n,msgId,barId){
   bar(barId,0);say(msgId,'กำลังส่ง '+n+' เข้าเกจ...');
   const j=await upload('/api/put?p=/MAPS/'+n,new Blob([d]),p=>{bar(barId,p);say(msgId,'กำลังส่ง '+n+' เข้าเกจ '+p+'%');});
   bar(barId,null);
-  if(j.ok){say(msgId,'ส่ง '+n+' เข้า SD ของเกจแล้ว ✓ อัดลงกล่องที่จอเกจ เมนู "อัดไฟล์ ECU"','ok');loadSd();return true;}
+  if(j.ok){say(msgId,'ส่ง '+n+' เข้า SD ของเกจแล้ว ✓ กด ⚡ อัดลงกล่อง ได้เลย','ok');loadSd();return true;}
   say(msgId,'เกจบันทึกไม่สำเร็จ '+(j.msg||'')+' (มี SD การ์ดไหม?)','err');
  }catch(err){bar(barId,null);say(msgId,'การเชื่อมต่อหลุด — ลองใหม่','err');}
  return false;
@@ -1950,6 +2070,7 @@ $('#saveBtn').onclick=()=>{
  loadBins().then(()=>{if($('#saveName').value===s0)$('#saveName').value=newName();});
 };
 $('#saveDl').onclick=()=>{if(!BIN)return;const{d}=prepared();dlBlob(d,/\.bin$/i.test(binName)?binName:(binName||'MAP')+'.bin');};
+$('#saveFl').onclick=()=>{if(!BIN)return;if(dirty||!binSd){say('#svMsg','บันทึกก่อน แล้วค่อยอัดลงกล่อง','err');return;}flOpen(binSd);};
 $('#saveSend').onclick=()=>{if(!BIN)return;if(dirty||!binSd){say('#svMsg','บันทึกก่อน แล้วค่อยส่งเข้าเกจ','err');return;}if(LINK)sendTo(binSd,'#svMsg','#svBar');else{mod('#mSave',false);sendWin(binSd);}};
 async function saveTo(nm,ow){
  if(!BIN)return;
@@ -1963,7 +2084,7 @@ async function saveTo(nm,ow){
   if(j.ok){
    BIN.set(d);SAVED=BIN.slice();binName=nm+'.BIN';binSd=binName;updChg();svShow();tuneShow();
    const m=(ow?'บันทึกทับ ':'บันทึกเป็นไฟล์ใหม่ ')+nm+'.BIN แล้ว ✓'+(r?' (checksum 0x'+r.nw.toString(16).toUpperCase()+')':'');
-   say('#svMsg',m+(ow?'':' · ต่อจากนี้ "บันทึกทับ" จะบันทึกลงไฟล์นี้')+' · กด 📤 ส่งเข้าเกจ ได้เลย','ok');tMsg(m,'ok');store('appBin',binName);loadBins();
+   say('#svMsg',m+(ow?'':' · ต่อจากนี้ "บันทึกทับ" จะบันทึกลงไฟล์นี้')+' · กด ⚡ อัดลงกล่อง ได้เลย','ok');tMsg(m,'ok');store('appBin',binName);loadBins();
   }else say('#svMsg','บันทึกไม่สำเร็จ','err');
  }catch(e){bar('#svBar',null);say('#svMsg','เก็บไฟล์ในมือถือไม่สำเร็จ (พื้นที่เต็ม?)','err');}
 }
@@ -2384,7 +2505,7 @@ async function acRestore(){
 function acGaugeLocal(){try{return JSON.parse(localStorage.getItem('myGauge')||'null');}catch(e){return null;}}
 function acGauge(c,serial){
  if(!c.id)return;const g={id:c.id,serial:serial>0?serial:0,fw:c.fw||'',model:c.model||'',lic:c.lic||'',ecm:c.ecm||'',at:Date.now()};
- const o=acGaugeLocal();if(!o||o.id!==g.id)claimSt='';
+ const o=acGaugeLocal();if(!g.ecm&&o&&o.id===g.id)g.ecm=o.ecm||'';if(!o||o.id!==g.id)claimSt='';
  try{localStorage.setItem('myGauge',JSON.stringify(g));}catch(e){}
  store('acHasGauge',1);acShow();acSync();gateSync();}
 // my gauge -> the account, together with the claim (chips/{chip}): one gauge = one account
@@ -2451,18 +2572,19 @@ let NEWS=load('news',[]);
 async function newsLoad(){
  if(FB&&navigator.onLine){const {fs,db}=FB;
   try{const q=await fs.getDocs(fs.query(fs.collection(db,'news'),fs.where('active','==',true)));
-   NEWS=q.docs.map(d=>{const x=d.data();return{id:d.id,title:String(x.title||''),body:String(x.body||''),kind:+x.kind||0,pinned:!!x.pinned,link:safeUrl(x.link),t:tms(x.updatedAt)||tms(x.createdAt)};})
+   NEWS=q.docs.map(d=>{const x=d.data();return{id:d.id,title:String(x.title||''),body:String(x.body||''),kind:+x.kind||0,pinned:!!x.pinned,link:safeUrl(x.link),lib:String(x.lib||'').slice(0,12),t:tms(x.updatedAt)||tms(x.createdAt)};})
     .sort((a,b)=>(b.pinned-a.pinned)||(b.t-a.t));store('news',NEWS);}catch(e){}}
  newsShow();}
 function newsHtml(n,x){
  return '<div class="nws k'+(n.kind===1?1:n.kind===2?2:0)+'"><div class="grow"><b>'+(n.pinned?'📌 ':'')+esc(n.title)+'</b>'+esc(n.body)+
   (n.link?'<br><a href="'+esc(n.link)+'" target="_blank" rel="noopener noreferrer">เปิดลิงก์ ›</a>':'')+
-  '<small>'+(n.t?new Date(n.t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'')+'</small></div>'+(x?'<button data-nx="'+esc(n.id)+'" aria-label="ปิด">✕</button>':'')+'</div>';}
+  (n.lib?'<br><button class="nwl" data-nwl="'+esc(n.lib)+'">📚 เปิดคลังไฟล์ ›</button>':'')+'<small>'+(n.t?new Date(n.t).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'')+'</small></div>'+(x?'<button data-nx="'+esc(n.id)+'" aria-label="ปิด">✕</button>':'')+'</div>';}
 function newsShow(){
  const seen=load('newsSeen',[]);
  $('#newsTop').innerHTML=NEWS.filter(n=>!seen.includes(n.id+'|'+n.t)).slice(0,2).map(n=>newsHtml(n,true)).join('');
  $('#nwList').innerHTML=NEWS.length?NEWS.map(n=>newsHtml(n,false)).join(''):'<div class="cempty">ยังไม่มีประกาศจากร้าน</div>';
  if(tab==='news')store('newsSeenAt',Date.now());comBadge();}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-nwl]');if(!b)return;const m=b.dataset.nwl;showTab('lib');if(m!=='all'){for(let i=0;i<40&&!(libList||[]).some(x=>x.id===m);i++)await zz(250);if(tab==='lib'&&(libList||[]).some(x=>x.id===m))libOpen(m);}});
 $('#newsTop').onclick=e=>{const b=e.target.closest('[data-nx]');if(!b)return;const n=NEWS.find(x=>x.id===b.dataset.nx);if(!n)return;
  const s=load('newsSeen',[]);s.push(n.id+'|'+n.t);store('newsSeen',s.slice(-100));newsShow();};
 
@@ -2666,75 +2788,316 @@ $('#chFile').onchange=e=>attPickFile(e.target,'c');
 $('#chPick').onclick=e=>{if(e.target.closest('[data-attx]')){cAtt=null;attPick('#chPick',null);}};
 
 /* ---- คลังไฟล์: library/{รุ่น} → versions/{เวอร์ชัน} (label, audience, bin, xdf) → parts/{k}{nnnn} (gzip, base64).
-   The shop shares a version with everyone approved (audience 'all') or with chosen customers (uids) */
-let libList=null,libSel=null,libVerMap=new Map();
-async function libShow(){
+   The shop shares a version with everyone approved (audience 'all') or with chosen customers (uids).
+   The list and the versions seen are kept on the phone: they open at once, also with no internet. settings/libIndex.at
+   changes whenever the shop changes the library, so an unchanged library costs one read instead of one per model */
+let libList=null,libSel=null,libVerMap=new Map(),libBusy='';
+const libNet=p=>Promise.race([p,zz(9000).then(()=>{throw new Error('net');})]);
+// the car's ECU (first 3 bytes of its ECM ID) against the IDs found in the shop's files
+const myEcm=()=>{const g=acGaugeLocal(),e=String(load('lastEcm','')||(g&&g.ecm)||'').toUpperCase();return /^[0-9A-F]{6,}$/.test(e)&&e.slice(6)!=='0000'?e.slice(0,6):'';};
+function ecmSeen(e){e=String(e||'').toUpperCase();if(/^[0-9A-F]{6,}$/.test(e)&&e.slice(6)!=='0000'&&load('lastEcm','')!==e)store('lastEcm',e);}
+const libFit=ids=>{const e=myEcm(),a=(ids||[]).filter(Boolean);return !e||!a.length?0:a.includes(e)?1:-1;};   // 1 = this car, -1 = another one, 0 = not known
+function libStore(){const u=curUser(),c=load('libC',null);return c&&u&&c.uid===u.uid?c:{uid:u?u.uid:'',ver:0,list:null,v:{}};}
+// what is in the app: libGot[NAME.BIN] = {vid, t}; t = the time it was stored, another time = the customer changed it
+async function libHave(v){
+ const f=v.bin||v.xdf;if(!f)return '';const g=load('libGot',{})[f.name],e=(await LIB.ls(v.bin?'/MAPS':'/XDF')).find(x=>x.n===f.name);
+ return !e||!g||g.vid!==v.id?'':g.t===e.t?'got':'mod';}
+async function libShow(force){
  libSel=null;
  if(!unlocked()){$('#libBody').innerHTML='<div class="cempty">คลังไฟล์ใช้ได้เมื่อยืนยันเกจแล้ว</div>';return;}
- if(!fbUser||!navigator.onLine){$('#libBody').innerHTML='<div class="cempty">ต้องต่ออินเทอร์เน็ตจึงจะเปิดคลังไฟล์ได้</div>';return;}
- $('#libBody').innerHTML='<div class="cempty">กำลังโหลด...</div>';
- try{const {fs,db}=await fbInit(),s=await fs.getDocs(fs.collection(db,'library'));
-  libList=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,c)=>String(a.model||a.id).localeCompare(String(c.model||c.id),'th'));
-  libRender();
- }catch(e){libList=null;$('#libBody').innerHTML='<div class="cempty">เปิดคลังไฟล์ไม่ได้'+(e&&e.code?' ('+esc(e.code)+')':'')+'<br><span style="font-size:13px">ร้านยังไม่ได้เปิดคลังให้ หรือบัญชียังไม่ได้รับอนุมัติ</span></div>';}}
-function libRender(){
+ const c=libStore();libList=c.list;if(libList)libRender();else $('#libBody').innerHTML='<div class="cempty">กำลังโหลด...</div>';
+ const off=t=>{if(libList){say('#libMsg','');if(!libSel)libRender('ออฟไลน์ — แสดงรายการที่เก็บไว้ในมือถือ');}else $('#libBody').innerHTML='<div class="cempty">'+t+'</div>';};
+ if(!fbUser||!navigator.onLine)return off('ต้องต่ออินเทอร์เน็ตครั้งแรกเพื่อโหลดรายการ<br><span style="font-size:13px">หลังจากนั้นเปิดดูได้แม้ไม่มีเน็ต</span>');
+ try{const {fs,db}=await libNet(fbInit());
+  let ver=0;try{const i=await libNet(fs.getDoc(fs.doc(db,'settings','libIndex')));ver=i.exists()?tms(i.data().at):0;}catch(e){if(e.message==='net')throw e;}
+  if(!force&&libList&&ver&&c.ver===ver)return;
+  const s=await libNet(fs.getDocs(fs.collection(db,'library')));
+  const list=s.docs.map(d=>{const x=d.data();return{id:d.id,model:String(x.model||d.id),year:String(x.year||''),ecu:String(x.ecu||''),note:String(x.note||''),ids:Array.isArray(x.ids)?x.ids:[],at:tms(x.at)};});
+  // versions whose model did not change stay
+  const v={};for(const m of list){const o=c.v&&c.v[m.id];if(o&&o.at===m.at)v[m.id]=o;}
+  store('libC',{uid:fbUser.uid,ver,list,v});libList=list;if(!libSel)libRender();
+ }catch(e){off(e&&e.code==='permission-denied'?'ร้านยังไม่ได้เปิดคลังให้ หรือบัญชียังไม่ได้รับอนุมัติ':'เปิดคลังไฟล์ไม่ได้ — ตรวจอินเทอร์เน็ตแล้วลองใหม่');}}
+const libTile=m=>{const s=String(m.model||m.id),n=(s.match(/\d{2,4}(?!\d)/g)||[]).find(x=>!/^20\d\d$/.test(x));return esc(n||s.replace(/^honda\s+/i,'').slice(0,3).toUpperCase());};
+function libCard(m,i,mine){
+ const seen=load('libSeen',{}),nw=m.at&&Date.now()-m.at<14*86400000&&(seen[m.id]||0)<m.at;
+ return '<button class="lbc'+(mine?' mine':'')+'" style="--i:'+Math.min(i,14)+'" data-lm="'+esc(m.id)+'"><span class="lbt">'+libTile(m)+'</span><span><b>'+esc(m.model)+'</b><small>'+esc([m.year,m.ecu].filter(Boolean).join(' · ')||'-')+'</small>'+
+  (mine?'<span class="lbg g">✓ ตรงกับรถของคุณ</span>':'')+(nw?'<span class="lbg r">ใหม่</span>':'')+'</span><span class="dim">›</span></button>';}
+function libRender(note){
  if(!libList)return;
- const q=($('#libQ').value||'').trim().toLowerCase();
- const rows=libList.filter(m=>!q||[m.model,m.ecu,m.year,m.id].join(' ').toLowerCase().includes(q));
- $('#libBody').innerHTML=rows.length?rows.map(m=>'<button class="lbrow" data-lm="'+esc(m.id)+'"><span class="grow"><b>'+esc(m.model||m.id)+'</b><small>'+esc([m.year,m.ecu].filter(Boolean).join(' · '))+'</small></span><span>›</span></button>').join('')
-  :'<div class="cempty">'+(libList.length?'ไม่พบรุ่นที่ค้นหา':'ยังไม่มีไฟล์ในคลัง')+'</div>';}
+ const q=($('#libQ').value||'').trim().toLowerCase(),e=myEcm();
+ const rows=libList.filter(m=>!q||[m.model,m.ecu,m.year,m.id].join(' ').toLowerCase().includes(q)).sort((a,c)=>a.model.localeCompare(c.model,'th',{numeric:true}));
+ const mine=rows.filter(m=>libFit(m.ids)===1),rest=rows.filter(m=>libFit(m.ids)!==1);let h='';
+ if(note)h+='<div class="wzx info" style="margin-top:10px">'+note+'</div>';
+ if(mine.length)h+='<div class="lbh">รถของคุณ</div>'+mine.map((m,i)=>libCard(m,i,true)).join('');
+ else if(!e&&rows.length)h+='<div class="dim" style="margin:10px 2px 0">ต่อเกจตอนเปิดกุญแจรถสักครั้ง แอปจะจำรหัสกล่อง แล้วเลือกไฟล์ที่ตรงกับรถให้เอง</div>';
+ h+=rest.length?'<div class="lbh">'+(mine.length?'รุ่นอื่น':'ทุกรุ่น')+' · '+rest.length+'<button class="b s" id="libRe" type="button">↻ โหลดใหม่</button></div>'+rest.map((m,i)=>libCard(m,i+mine.length,false)).join(''):'';
+ $('#libBody').innerHTML=rows.length?h:'<div class="cempty">'+(libList.length?'ไม่พบรุ่นที่ค้นหา':'ยังไม่มีไฟล์ในคลัง')+'</div>';}
 $('#libQ').oninput=()=>{libSel=null;libRender();};
 async function libOpen(mid){
- libSel=mid;libVerMap=new Map();
- const m=(libList||[]).find(x=>x.id===mid)||{id:mid},info=[m.year,m.ecu,m.note].filter(Boolean).join(' · ');
- $('#libBody').innerHTML='<button class="b s" id="libBack" type="button">‹ รายการรุ่น</button><div class="gh" style="font-size:18px;margin-top:10px">'+esc(m.model||mid)+'</div>'+
-  (info?'<div class="gp">'+esc(info)+'</div>':'')+'<div id="libVer"><div class="cempty">กำลังโหลด...</div></div>';
- $('#libBack').onclick=()=>{libSel=null;libRender();};
- try{const {fs,db}=await fbInit(),col=fs.collection(db,'library',mid,'versions');
-  const qs=[fs.getDocs(fs.query(col,fs.where('audience','==','all')))];
-  if(fbUser)qs.push(fs.getDocs(fs.query(col,fs.where('uids','array-contains',fbUser.uid))));
-  const seen=new Map();(await Promise.all(qs)).forEach(s=>s.docs.forEach(d=>seen.set(d.id,{id:d.id,...d.data()})));
-  const vers=[...seen.values()].sort((a,c)=>tms(c.at)-tms(a.at));
-  vers.forEach(v=>libVerMap.set(v.id,v));
-  if(libSel!==mid)return;
-  $('#libVer').innerHTML=vers.length?vers.map(v=>'<div class="lbrow lbv"><span class="grow"><b>'+esc(v.label||'เวอร์ชัน')+'</b>'+
-    (v.bin?'<small>BIN '+esc(v.bin.name)+' · '+attSz(v.bin.size)+'</small>':'')+(v.xdf?'<small>XDF '+esc(v.xdf.name)+' · '+attSz(v.xdf.size)+'</small>':'')+
-    (v.note?'<small>'+esc(v.note)+'</small>':'')+'</span><button class="b s r" type="button" data-lvget="'+esc(v.id)+'">⬇ เก็บเข้าแอป</button></div>').join('')
-   :'<div class="cempty">ร้านยังไม่ได้แชร์ไฟล์รุ่นนี้ให้คุณ</div>';
- }catch(e){if(libSel===mid)$('#libVer').innerHTML='<div class="cempty">โหลดไม่ได้'+(e&&e.code?' ('+esc(e.code)+')':'')+'</div>';}}
-// one version → BIN / XDF into the app (same 8.3 names as the shop's), then the button opens it in the tune room
+ libSel=mid;libVerMap=new Map();say('#libMsg','');
+ const m=(libList||[]).find(x=>x.id===mid)||{id:mid,model:mid,ids:[]},seen=load('libSeen',{});seen[mid]=Date.now();store('libSeen',seen);
+ $('#libBody').innerHTML='<button class="b s" id="libBack" type="button" style="margin-top:10px">‹ รายการรุ่น</button><div class="lbc" style="cursor:default;margin-top:10px;grid-template-columns:58px 1fr"><span class="lbt">'+libTile(m)+'</span><span><b>'+esc(m.model)+'</b><small>'+esc([m.year,m.ecu].filter(Boolean).join(' · '))+'</small>'+(m.note?'<small>'+esc(m.note)+'</small>':'')+'</span></div><div id="libVer"><div class="cempty">กำลังโหลด...</div></div>';
+ scrollTo(0,0);
+ const c=libStore(),o=c.v&&c.v[mid];
+ if(o){await libVers(mid,o.list);if(o.at===m.at&&m.at&&c.ver)return;}   // nothing changed since
+ if(!fbUser||!navigator.onLine){if(!o)$('#libVer').innerHTML='<div class="cempty">ต้องต่ออินเทอร์เน็ตเพื่อดูไฟล์ของรุ่นนี้ครั้งแรก</div>';return;}
+ try{const {fs,db}=await libNet(fbInit()),col=fs.collection(db,'library',mid,'versions');
+  const qs=[fs.getDocs(fs.query(col,fs.where('audience','==','all'))),fs.getDocs(fs.query(col,fs.where('uids','array-contains',fbUser.uid)))];
+  const all=new Map();(await libNet(Promise.all(qs))).forEach(s=>s.docs.forEach(d=>{const x=d.data();all.set(d.id,{id:d.id,label:String(x.label||'เวอร์ชัน'),note:String(x.note||''),at:tms(x.at),bin:x.bin||null,xdf:x.xdf||null});}));
+  const list=[...all.values()].sort((a,b)=>b.at-a.at),n=libStore();n.v=n.v||{};n.v[mid]={at:m.at,list};if(n.uid)store('libC',n);
+  if(libSel===mid&&!libBusy)await libVers(mid,list);
+ }catch(e){if(libSel===mid&&!o)$('#libVer').innerHTML='<div class="cempty">โหลดไม่ได้ — ตรวจอินเทอร์เน็ตแล้วลองใหม่</div>';}}
+const libAct=(v,st)=>(st?'<button class="b r" type="button" data-lvfl="'+esc(v.id)+'"'+(v.bin?'':' disabled')+'>⚡ อัดลงกล่อง</button><button class="b" type="button" data-lvtune="'+esc(v.id)+'">เปิดในห้องจูน</button>':'')+
+ (st==='got'?'':'<button class="b '+(st?'':'r')+'" type="button" data-lvget="'+esc(v.id)+'">⬇ '+(st?'โหลดต้นฉบับใหม่':'เก็บเข้าแอป')+'</button>');
+async function libVers(mid,list){
+ const st=await Promise.all(list.map(v=>libHave(v).catch(()=>'')));if(libSel!==mid)return;
+ libVerMap=new Map(list.map(v=>[v.id,v]));
+ $('#libVer').innerHTML=list.length?list.map((v,i)=>{const f=libFit(v.bin&&v.bin.id?[v.bin.id]:[]);return '<div class="lbv2" style="--i:'+i+'"><b>'+esc(v.label)+'</b><div>'+
+   (f===1?'<span class="lbg g">✓ ตรงกับรถของคุณ</span>':f===-1?'<span class="lbg y">รหัสไม่ตรงกับรถของคุณ</span>':'')+(i===0&&list.length>1?'<span class="lbg r">ล่าสุด</span>':'')+(st[i]?'<span class="lbg c">'+(st[i]==='got'?'อยู่ในแอปแล้ว':'อยู่ในแอป · คุณแก้ไขแล้ว')+'</span>':'')+'</div>'+
+   (v.note?'<p>'+esc(v.note)+'</p>':'')+'<small>'+[v.at?new Date(v.at).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'',v.bin?'BIN '+attSz(v.bin.size):'',v.xdf?'XDF '+attSz(v.xdf.size):''].filter(Boolean).join(' · ')+'</small>'+
+   '<div class="bt">'+libAct(v,st[i])+'</div></div>';}).join('')
+  :'<div class="cempty">ร้านยังไม่ได้แชร์ไฟล์รุ่นนี้ให้คุณ</div>';}
+// one version → BIN / XDF into the app (same 8.3 names as the shop's); every file is checked before it replaces anything
 async function libGet(btn){
- const mid=libSel,vid=btn.dataset.lvget,v=libVerMap.get(vid);if(!v||!mid)return;
+ const mid=libSel,vid=btn.dataset.lvget,v=libVerMap.get(vid);if(!v||!mid||libBusy)return;
  if(!FF.haveGzip())return say('#libMsg','เบราว์เซอร์นี้เปิดไฟล์คลังไม่ได้ — ใช้ Chrome, Edge หรือ Safari รุ่นใหม่','err');
+ if(!fbUser||!navigator.onLine)return say('#libMsg','ต้องต่ออินเทอร์เน็ตเพื่อโหลดไฟล์นี้','err');
  const jobs=[['bin','/MAPS/',v.bin],['xdf','/XDF/',v.xdf]].filter(j=>j[2]);
  if(!jobs.length)return say('#libMsg','เวอร์ชันนี้ไม่มีไฟล์','err');
  if(jobs.some(j=>!/^[A-Z0-9]{1,8}\.(BIN|XDF)$/.test(j[2].name)))return say('#libMsg','ชื่อไฟล์ในคลังไม่ถูกต้อง','err');
- btn.disabled=true;
- try{const {fs,db}=await fbInit();
-  const ps=(await fs.getDocs(fs.collection(db,'library',mid,'versions',vid,'parts'))).docs.map(d=>d.data());
+ libBusy=vid;say('#libMsg','');const bt=btn.parentElement,keep=bt.innerHTML;
+ bt.innerHTML='<div style="flex:1"><div class="lbp"><i></i></div><div class="dim" style="margin-top:5px;display:flex"><span class="grow"></span><b></b></div></div>';
+ const bar=bt.querySelector('.lbp i'),tx=bt.querySelector('span'),pc=bt.querySelector('b');
+ const total=jobs.reduce((n,j)=>n+(j[2].parts||1),0);let done=0,shown=0,lab='กำลังโหลด';
+ // between two parts the bar creeps on (the network gives no finer progress) but never passes the next part
+ const tick=setInterval(()=>{const lim=(done+.9)/total*100;shown+=(lim-shown)*.06;bar.style.width=shown+'%';pc.textContent=Math.round(shown)+'%';tx.textContent=lab;},90);
+ try{const {fs,db}=await libNet(fbInit()),out=[];
   for(const [k,dir,f] of jobs){
-   say('#libMsg','กำลังโหลด '+f.name+'...','ok');
-   const parts=ps.filter(p=>p.k===k).sort((a,c)=>a.i-c.i);
-   if(!parts.length)throw new Error('ไฟล์ '+f.name+' ไม่ครบ');
-   const bytes=parts.map(p=>FF.unb64(p.d)),gz=new Uint8Array(bytes.reduce((n,u)=>n+u.length,0));
-   let o=0;for(const u of bytes){gz.set(u,o);o+=u.length;}
+   lab='กำลังโหลด '+f.name;const bytes=[];
+   for(let i=0;i<(f.parts||1);i++){
+    const d=await Promise.race([fs.getDoc(fs.doc(db,'library',mid,'versions',vid,'parts',k+String(i).padStart(4,'0'))),zz(60000).then(()=>{throw new Error('เน็ตช้าเกินไป — ลองใหม่');})]);
+    if(!d.exists())throw new Error('ไฟล์ '+f.name+' ไม่ครบ — แจ้งร้าน');
+    bytes.push(FF.unb64(d.data().d));done++;shown=Math.max(shown,done/total*100);}
+   const gz=new Uint8Array(bytes.reduce((n,u)=>n+u.length,0));let o=0;for(const u of bytes){gz.set(u,o);o+=u.length;}
    const raw=await FF.gunzip(gz);
-   if(f.size&&raw.length!==f.size)throw new Error(f.name+' ข้อมูลไม่ครบ — ลองใหม่');
-   const old=await LIB.get(dir+f.name);
-   if(old&&!sameBytes(old,raw.buffer)&&!confirm(f.name+' มีอยู่ในแอปแล้ว (คนละไฟล์กัน)\nแทนที่ด้วยไฟล์ของร้าน?'))throw new Error('ยกเลิก — ยังไม่ได้แทนที่ '+f.name);
-   await LIB.put(dir+f.name,raw.buffer);
-  }
-  btn.textContent='เปิดในห้องจูน';btn.dataset.lvtune=vid;delete btn.dataset.lvget;btn.disabled=false;
-  say('#libMsg','เก็บ '+jobs.map(j=>j[2].name).join(' + ')+' ในแอปแล้ว ✓ กด "เปิดในห้องจูน" ได้เลย','ok');
- }catch(x){btn.disabled=false;say('#libMsg',x.message||'โหลดไม่สำเร็จ — ลองใหม่','err');}}
+   if((f.size&&raw.length!==f.size)||(f.crc&&flHex(raw)!==f.crc))throw new Error(f.name+' ข้อมูลไม่ครบ — ลองใหม่');
+   out.push([dir,f.name,raw]);}
+  for(const [dir,n,raw] of out){const old=await LIB.get(dir+n);
+   if(old&&!sameBytes(old,raw.buffer)&&!confirm(n+' มีอยู่ในแอปแล้ว (คนละไฟล์กัน)\nแทนที่ด้วยไฟล์ของร้าน?'))throw new Error('ยกเลิก — ไฟล์เดิมยังอยู่');}
+  for(const [dir,n,raw] of out)await LIB.put(dir+n,raw.buffer);
+  const got=load('libGot',{});for(const [dir,n] of out){const e=(await LIB.ls(dir.slice(0,-1))).find(x=>x.n===n);got[n]={vid,t:e?e.t:0};}store('libGot',got);
+  clearInterval(tick);bar.style.width='100%';pc.textContent='100%';tx.textContent='เก็บเข้าแอปแล้ว ✓';await zz(450);
+  // how often this version was taken (the shop sees it); must never stop the download
+  fs.setDoc(fs.doc(db,'library',mid,'versions',vid,'dl',fbUser.uid),{uid:fbUser.uid,n:fs.increment(1),at:fs.serverTimestamp()},{merge:true}).catch(()=>{});
+  libBusy='';const c=libStore().v[mid];if(libSel===mid)await libVers(mid,c?c.list:[...libVerMap.values()]);loadBins();loadXdfs();
+ }catch(x){clearInterval(tick);libBusy='';if(document.contains(bt))bt.innerHTML=keep;say('#libMsg',x.message==='net'?'อินเทอร์เน็ตไม่ตอบ — ลองใหม่':x.code?'โหลดไม่สำเร็จ ('+x.code+')':x.message||'โหลดไม่สำเร็จ — ลองใหม่','err');}}
 async function libTune(v){
  if(!v)return;
  if(v.xdf)await loadXdfSd(v.xdf.name,false);     // XDF first: the BIN opens with it
  if(v.bin)await loadBinSd(v.bin.name);
  showTab('tune');}
 $('#libBody').onclick=e=>{
- const m=e.target.closest('[data-lm]'),g=e.target.closest('[data-lvget]'),t=e.target.closest('[data-lvtune]');
- if(m)libOpen(m.dataset.lm);else if(g)libGet(g);else if(t)libTune(libVerMap.get(t.dataset.lvtune));};
+ const q=s=>e.target.closest(s),m=q('[data-lm]'),g=q('[data-lvget]'),t=q('[data-lvtune]'),f=q('[data-lvfl]');
+ if(q('#libRe')){libShow(true);return;}
+ if(libBusy)return;
+ if(q('#libBack')){libSel=null;libRender();}
+ else if(m)libOpen(m.dataset.lm);else if(g)libGet(g);else if(t)libTune(libVerMap.get(t.dataset.lvtune));
+ else if(f){const v=libVerMap.get(f.dataset.lvfl);if(v&&v.bin)flOpen(v.bin.name);}};
+
+/* ================= flash the ECU from the app (gauge FW 6.1+) =================
+   pick a file → it goes onto the gauge's SD → the gauge opens its own flash page and checks the file → hold 2 s →
+   the gauge flashes ALONE from its SD; this window only shows how far it is, so the phone may be closed at any time.
+   Gauge: POST /api/flash a=open|go|cancel|close, GET = status. The file is named by its CRC in every step. */
+const FL={on:false,step:'',n:'',src:'app',data:null,crc:'',st:null,job:false,miss:0,pb:false,tk:0,risk:false,err:null,show:0,tgt:0,w0:null,raf:0,wl:null};
+const flHex=b=>((fwCrc(b)^0xFFFFFFFF)>>>0).toString(16).toUpperCase().padStart(8,'0');
+const flCalm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const FL_RES={2:'ไม่พบกล่อง ECU หรือกล่องไม่ตอบ',3:'ขอสิทธิ์จากกล่องไม่สำเร็จ',4:'กล่องไม่ยอมรับไฟล์นี้ (ไฟล์อาจไม่ตรงรุ่น)',5:'ลบข้อมูลเดิมในกล่องไม่สำเร็จ',6:'กล่องหยุดตอบระหว่างเขียน',7:'กล่องปฏิเสธข้อมูล',8:'เขียนครบแล้ว แต่กล่องไม่ส่งผลตรวจสอบ',9:'ผลตรวจสอบไม่ผ่าน',10:'อ่านไฟล์จาก SD ไม่ได้',11:'ไฟล์ใน SD ถูกเปลี่ยนระหว่างทำงาน',12:'ยกเลิกแล้ว กล่องไม่ถูกแตะต้อง'};
+const FL_BLK={engine:['ดับเครื่องก่อน','เปิดกุญแจค้างไว้ แต่ห้ามสตาร์ท'],batt:['แบตเตอรี่ต่ำเกินไป','ชาร์จหรือต่อเครื่องชาร์จก่อน'],nokey:['ไฟล์นี้ไม่มีรหัสสำหรับอัด','ใช้ไฟล์เต็มจากกล่องจริง'],nocks:['หา checksum ในไฟล์ไม่เจอ','ไฟล์อาจไม่สมบูรณ์'],bad:['ชนิดไฟล์ไม่รองรับ','เกจอัดได้เฉพาะกล่อง Shindengen'],read:['เกจอ่านไฟล์ไม่ได้','ลองส่งไฟล์ใหม่']};
+
+function flWin(on){FL.on=on;mod('#mFlash',on);flPill();if(on)flRun();}
+function flPill(){const j=FL.job||(!LINK&&flJobNow());$('#flPl').classList.toggle('on',!!j&&!FL.on);
+ if(j){$('#flPt').textContent=LINK?'กำลังอัดไฟล์ลงกล่อง':'อัดไฟล์อยู่ — ต่อ Wi-Fi เกจเพื่อดูสถานะ';$('#flPp').textContent=LINK&&FL.st?Math.round(FL.st.pm/10||0)+'%':'';}}
+function flJobNow(){const j=load('flJob',null);return j&&Date.now()-j.at<30*60000?j:null;}
+// start: no name = choose a file first
+async function flOpen(n,src){
+ if(FL.job){flWin(true);return;}
+ ['#mFile','#mSave','#mSend'].forEach(m=>mod(m,false));FL.tk++;FL.st=null;FL.risk=false;FL.err=null;FL.data=null;FL.crc='';
+ if(!n){FL.n='';flStep('pick');flWin(true);flList();return;}
+ if(src!=='sd'&&dirty&&binSd===n&&!confirm('มีค่าที่แก้แล้วยังไม่ได้บันทึก\nจะอัดไฟล์ '+n+' ฉบับที่บันทึกไว้ล่าสุด ต่อไหม?'))return;
+ FL.n=n;FL.src=src==='sd'?'sd':'app';flWin(true);
+ if(FL.src==='app'){
+  try{FL.data=new Uint8Array(await fsGet('/MAPS',n));}catch(e){return flStop('ไม่พบไฟล์นี้ในแอป','ลองเลือกไฟล์ใหม่อีกครั้ง');}
+  if(!isSh(FL.data))return flStop('ไฟล์นี้อัดผ่านเกจไม่ได้','เกจอัดได้เฉพาะไฟล์ของกล่อง Shindengen');
+  FL.crc=flHex(FL.data);}
+ flStep('link');if(LINK)flGo();else linkTry();}
+function flStop(t,s,retry,upd){FL.err={t,s,retry,upd};flStep('stop');}
+
+// file into the gauge, then the gauge jumps to its flash page by itself
+async function flGo(){
+ const my=++FL.tk,gone=()=>my!==FL.tk||!FL.on;
+ if(!cfg.fl)return flStop('เกจต้องอัปเดตก่อน','การอัดผ่านแอปใช้ได้ตั้งแต่เฟิร์มแวร์ 6.1 (เกจตัวนี้ '+(cfg.fw||'รุ่นเก่า')+') อัปเดตผ่าน Wi-Fi ได้ที่หน้า ตั้งค่า',false,true);
+ if(cfg.sd===0)return flStop('ไม่พบการ์ด SD ในเกจ','ใส่การ์ด SD แล้วลองใหม่ เพราะเกจอ่านไฟล์จากการ์ดตอนอัด',true);
+ flStep('send');const ask=()=>postJ('/api/flash',{a:'open',p:FL.n}),bad=j=>{
+  if(j.msg==='busy')return flStop('เกจกำลังทำงานอื่นอยู่','รอสักครู่ หรือกลับไปหน้าเกจก่อน แล้วลองใหม่',true);
+  if(j.msg==='nofile')return flStop('เกจหาไฟล์ใน SD ไม่เจอ','ลองใหม่อีกครั้ง',true);
+  return flStop('เกจไม่ตอบ','ขยับมือถือเข้าใกล้เกจ แล้วลองใหม่',true);};
+ try{let j=null;
+  if(FL.src==='app'){
+   const sent=load('flSent',{}),ls=await getJ('/api/ls?d=/MAPS');if(gone())return;
+   if(!ls.sd)return flStop('ไม่พบการ์ด SD ในเกจ','ใส่การ์ด SD แล้วลองใหม่',true);
+   const old=(ls.files||[]).find(f=>f.n===FL.n);let same=false,known=false;
+   if(old&&old.s===FL.data.length){j=await ask();if(gone())return;if(j.ok){same=j.crc===FL.crc;known=sent[FL.n]===j.crc;}}
+   else if(old)known=!!sent[FL.n];
+   if(!same){
+    if(old&&!known&&!confirm('ใน SD ของเกจมี '+FL.n+' อยู่แล้ว (คนละไฟล์กัน)\nแทนที่ด้วยไฟล์จากมือถือ?')){postJ('/api/flash',{a:'close'});return flStop('ยังไม่ได้ส่งไฟล์','ไฟล์ใน SD ยังอยู่เหมือนเดิม บันทึกไฟล์ในแอปเป็นชื่ออื่น แล้วอัดใหม่ได้');}
+    const u=await upload('/api/put?p=/MAPS/'+FL.n,new Blob([FL.data]),p=>{FL.tgt=p;});if(gone())return;
+    if(!u.ok)return flStop('เกจบันทึกไฟล์ลง SD ไม่ได้',u.msg==='busy'?'เกจกำลังทำงานอื่นอยู่':'การ์ดอาจเต็มหรือเสีย',true);
+    sent[FL.n]=FL.crc;store('flSent',sent);FL.tgt=100;j=await ask();}
+  }else{FL.tgt=100;j=await ask();}
+  if(gone())return;
+  if(!j||!j.ok)return bad(j||{});
+  if(FL.src==='app'&&j.crc!==FL.crc)return flStop('ไฟล์ที่เกจได้รับไม่ครบ','ยังไม่มีอะไรถูกอัด กดลองใหม่เพื่อส่งไฟล์อีกครั้ง',true);
+  FL.crc=j.crc;FL.st=j;if(j.st==='run'||j.st==='done')return flResume(j);flStep('check');
+ }catch(e){if(!gone()){if(LINK)flStop('ส่งไฟล์ไม่สำเร็จ',e.message||'การเชื่อมต่อหลุด',true);else flStep('link');}}}
+// held for 2 s: the gauge starts; from here on it does not need the phone
+async function flFire(){
+ const j=await postJ('/api/flash',{a:'go',c:FL.crc});
+ if(j.ok){store('flJob',{n:FL.n,crc:FL.crc,at:Date.now()});flResume(j);return;}
+ const c=['closed','file','block'].includes(j.msg);
+ if(!c){try{const s=await getJ('/api/flash');if(s.st==='run'||s.st==='done'){store('flJob',{n:FL.n,crc:FL.crc,at:Date.now()});flResume(s);return;}}catch(e){}if(!LINK){store('flJob',{n:FL.n,crc:FL.crc,at:Date.now()});flStep('link');return;}}
+ flStop(j.msg==='closed'?'หน้าอัดไฟล์ที่เกจถูกปิด':j.msg==='file'?'ไฟล์ใน SD ไม่ใช่ไฟล์เดิม':j.msg==='block'?'ยังอัดไม่ได้ตอนนี้':'เกจไม่ตอบ',j.msg==='block'?'ดับเครื่อง เช็กแบตเตอรี่ แล้วลองใหม่':c?'ยังไม่มีอะไรถูกอัด ลองใหม่ได้เลย':'ดูที่จอเกจก่อน ถ้าไม่ได้อัดอยู่ ลองใหม่ได้เลย',true);}
+// a job is running (or just ended) on the gauge: show it, also after the app was closed
+function flResume(j){
+ if(j&&j.f){FL.n=j.f;FL.st=j;}
+ if(FL.step!=='run'){FL.w0=null;FL.show=j&&j.pm?j.pm/10:0;flStep('run');flWin(true);}
+ if(j)flTake(j);else flPoll();}
+async function flPoll(){
+ if(FL.pb||!LINK||!(FL.step==='run'||(FL.step==='check'&&FL.on)))return;FL.pb=true;
+ try{const r=await gFetch('/api/flash',null,6000),j=await r.json();FL.miss=0;if(j.ok)flTake(j);}
+ catch(e){if(++FL.miss>=3&&!document.hidden){FL.miss=0;unlink();}}
+ FL.pb=false;}
+function flTake(j){
+ if(FL.step==='check'){
+  if(j.st==='idle')return flStop('หน้าอัดไฟล์ที่เกจถูกปิด','ยังไม่มีอะไรถูกอัด',true);
+  FL.st=j;if(j.st==='run'||j.st==='done')return flResume(j);flUpd();return;}
+ if(FL.step!=='run')return;
+ if(j.st==='idle'||j.st==='check'){localStorage.removeItem('flJob');FL.job=false;flStep('gone');flWin(true);return;}
+ FL.st=j;FL.tgt=j.pm/10;if(j.f&&j.f!==FL.n){FL.n=j.f;$('#flF').textContent=j.f;}
+ if(j.st==='done'){localStorage.removeItem('flJob');FL.tgt=j.res===1?100:FL.tgt;
+  if(navigator.vibrate)try{navigator.vibrate(j.res===1?[60,60,120]:[300]);}catch(e){}
+  flStep(j.res===1?'ok':'bad');flWin(true);return;}
+ flUpd();flPill();}
+// called by linkUp / unlink
+function flLink(c){
+ if(LINK){
+  if(c&&c.flr){if(FL.step!=='ok'&&FL.step!=='bad')flResume(null);return;}
+  if(FL.step==='run'){flPoll();return;}
+  if(flJobNow()){localStorage.removeItem('flJob');flStep('gone');flWin(true);return;}
+  if(FL.on&&FL.step==='link')flGo();
+ }else if(FL.step==='send'||FL.step==='check'){FL.tk++;flStep('link');}
+ else if(FL.step==='run')flUpd();
+ flPill();}
+async function flClose(){ // the result was read: the gauge goes back to its gauge page
+ const s=FL.step;FL.tk++;flWin(false);
+ if(s==='ok'||s==='bad'||s==='check'||(s==='stop'&&cfg.fl&&FL.n)){if(LINK)await postJ('/api/flash',{a:'close'});FL.step='';}
+ else if(s!=='run')FL.step='';
+ flPill();}
+
+/* ---- what the window shows */
+function flStep(s){
+ FL.step=s;FL.job=s==='run';if(s==='send'||s==='link'){FL.show=0;FL.tgt=0;}
+ if(FL.job){L={link:'x'};if(navigator.wakeLock&&!FL.wl)navigator.wakeLock.request('screen').then(w=>{FL.wl=w;w.addEventListener('release',()=>{FL.wl=null;});if(!FL.job)w.release();}).catch(()=>{});}
+ else if(FL.wl){FL.wl.release().catch(()=>{});FL.wl=null;}
+ const at={pick:0,link:1,stop:0,send:2,check:3,run:4,gone:4,ok:5,bad:4}[s]||0,nd=(i,on,dn)=>{$('#flN'+i).className='fln'+(on?' on':dn?' dn':'');};
+ nd(1,at<=2,at>2);nd(2,at===2||at===3||at===4,at===5);nd(3,at===4&&s==='run',at===5);
+ $('#flL1').className='fll'+(s==='send'?' on':at>2?' dn':'');$('#flL2').className='fll'+(s==='run'?' on':at===5?' dn':'');
+ $('#mFlash').classList.toggle('win',s==='ok');$('#flF').textContent=s==='pick'?'':FL.n;
+ $('#flX').textContent=s==='run'?'—':'✕';$('#flX').setAttribute('aria-label',s==='run'?'ย่อหน้านี้ (เกจอัดต่อ)':'ปิดหน้านี้');
+ const ring=(c,x,still)=>'<div class="flr '+(c||'')+(still?' still':'')+'"><svg viewBox="0 0 240 240"><circle class="bg" cx="120" cy="120" r="92"/><circle class="tk" cx="120" cy="120" r="109"/><circle class="sw" cx="120" cy="120" r="116"/><circle class="ar" id="flA" cx="120" cy="120" r="92" transform="rotate(-90 120 120)"/>'+(x||'')+'</svg>'+(still?'':'<div class="ct"><div class="pc"><span id="flPc">0</span><small>%</small></div><div class="sb" id="flSb"></div></div>')+'</div>';
+ let h='';
+ if(s==='pick')h='<div class="flw1"><div class="flt">เลือกไฟล์ที่จะอัด</div><div class="fls">ไฟล์จะถูกส่งเข้าเกจก่อน แล้วเกจอัดลงกล่องเอง</div><div class="list fls1" id="flLs"></div></div>';
+ else if(s==='link')h='<div class="flw1"><div class="flt">กำลังรอเกจ...</div><ol class="wzl" style="margin-top:14px"><li>เปิดกุญแจรถ ให้เกจติด (ยังไม่ต้องสตาร์ท)</li><li>มือถือต่อ Wi-Fi ของเกจ <span class="wzc">'+esc(cfg.ssid||'FeelRacing')+'</span></li><li>กลับมาหน้านี้ แอปส่งไฟล์ให้เองทันทีที่เจอเกจ</li></ol><div class="fla"><button class="b" data-fl="how">วิธีเชื่อมต่อ</button></div></div>';
+ else if(s==='send')h=ring()+'<div class="flt">กำลังส่งไฟล์เข้าเกจ</div><div class="fls">อยู่ใกล้เกจไว้ก่อน ใช้เวลาไม่กี่วินาที</div>';
+ else if(s==='check')h='<div class="flw1"><div class="flt">ไฟล์อยู่ในเกจแล้ว พร้อมอัด</div><div class="flq" id="flQ"></div><label class="flrk hide" id="flR"><input type="checkbox" id="flRc"><span id="flRt"></span></label><button class="flH" id="flH" disabled><i></i><span id="flHt">กดค้าง 2 วินาที เพื่ออัด</span></button><div class="fls" style="font-size:13px">เริ่มแล้วห้ามปิดกุญแจรถจนกว่าจะเสร็จ (ประมาณ 5 นาที)</div></div>';
+ else if(s==='run')h='<div class="flrun">'+ring()+'<div class="flw1"><div class="flt" id="flTt" aria-live="polite"></div><div class="flg" id="flG"><div><b>INIT</b>เตรียม</div><div><b>ERASE</b>ลบของเดิม</div><div><b>WRITE</b>เขียน</div><div><b>VERIFY</b>ตรวจสอบ</div></div><div class="flc" id="flC" aria-hidden="true">'+'<i></i>'.repeat(96)+'</div><div class="flv"><div><b id="flV1">0:00</b><span>ผ่านไป</span></div><div><b id="flV2">-</b><span>เหลือประมาณ</span></div><div><b id="flV3">-</b><span>เขียนแล้ว</span></div></div><div class="flk" id="flK"></div><div class="fla hide" id="flCn"><button class="b o" data-fl="cancel">ยกเลิก (กล่องยังไม่ถูกแตะ)</button></div></div></div>';
+ else if(s==='ok'){const t=FL.st.t||0;h='<div class="flrun">'+ring('g','<path class="ck" d="M82 122l27 27 50-56"/>',true)+'<div><div class="flt">อัดสำเร็จ</div><div class="fls">'+esc(FL.n)+' อยู่ในกล่องแล้ว ใช้เวลา '+flMs(t)+'</div><div class="flw1"><div class="flk g"><b>ปิดกุญแจรถ แล้วสตาร์ทใหม่</b> เพื่อเริ่มใช้ไฟล์นี้</div><div class="fla"><button class="b r" data-fl="done">เสร็จสิ้น</button></div></div></div></div>';}
+ else if(s==='bad'){const j=FL.st||{},e=!!j.er,c=j.res===12;
+  h='<div class="flrun">'+ring(c?'y':'','<path class="ck" d="'+(c?'M120 78v52M120 158v1':'M92 92l56 56M148 92l-56 56')+'"/>',true)+'<div><div class="flt">'+(c?'ยกเลิกแล้ว':e?'อัดไม่สำเร็จ ห้ามสตาร์ทรถ':'อัดไม่สำเร็จ กล่องยังเหมือนเดิม')+'</div><div class="fls">'+esc(FL_RES[j.res]||'ไม่ทราบสาเหตุ')+'</div><div class="flw1">'+
+   (c?'':e?'<div class="flk r"><b>ข้อมูลเดิมในกล่องถูกลบไปแล้ว</b> ปิดกุญแจ เปิดใหม่ แล้วกดอัดซ้ำทันที กล่องกู้คืนได้</div>':'<div class="flk y">ปิดกุญแจ รอสักครู่ เปิดใหม่ แล้วลองอีกครั้ง</div>')+
+   '<div class="fla"><button class="b" data-fl="done">ปิด</button><button class="b r" data-fl="again">อัดอีกครั้ง</button></div></div></div></div>';}
+ else if(s==='gone')h='<div class="flw1"><div class="flt">เกจไม่มีงานอัดค้างอยู่แล้ว</div><div class="flk y">ถ้าที่จอเกจขึ้น <b>แฟลชสำเร็จ</b> และมีคนกดปิดไป แปลว่าเสร็จแล้ว<br>ถ้าเกจดับระหว่างอัด <b>ห้ามสตาร์ทรถ</b> ให้อัดไฟล์ซ้ำทันที</div><div class="fla"><button class="b" data-fl="done">ปิด</button><button class="b r" data-fl="again">อัดอีกครั้ง</button></div></div>';
+ else if(s==='stop'){const e=FL.err||{t:'ทำต่อไม่ได้',s:''};h='<div class="flw1"><div class="flt">'+esc(e.t)+'</div><div class="fls">'+esc(e.s||'')+'</div><div class="fla"><button class="b" data-fl="pick">เลือกไฟล์อื่น</button>'+(e.upd?'<button class="b r" data-fl="upd">ไปหน้าอัปเดต</button>':e.retry?'<button class="b r" data-fl="again">ลองใหม่</button>':'')+'</div></div>';}
+ $('#flM').innerHTML=h;
+ if(s==='ok'||s==='bad'){$('#flA').style.transition='stroke-dashoffset .7s cubic-bezier(.3,.8,.3,1)';requestAnimationFrame(()=>{$('#flA').style.strokeDashoffset=0;});
+  if(s==='ok'&&!flCalm()){const r=$('#flM .flr');for(let i=0;i<26;i++){const p=document.createElement('i');p.className='sp';p.style.cssText='--a:'+Math.round(i*360/26+Math.random()*9)+'deg;--d:'+Math.round(130+Math.random()*70)+'px;--c:'+['#2fd36b','#ffffff','#ffb020'][i%3];r.appendChild(p);}}}
+ if(s==='check')flHold();
+ flUpd();flRun();}
+const flMs=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function flUpd(){
+ const j=FL.st||{};
+ if(FL.step==='check'&&$('#flQ')){
+  const b=FL_BLK[j.block],row=(c,t,v)=>'<div class="'+c+'"><i>'+(c==='k'?'✓':c==='r'?'✕':'!')+'</i><span>'+t+'</span><small>'+v+'</small></div>';
+  const fileBad=b&&!['engine','batt'].includes(j.block);
+  let h=row(fileBad?'r':'k','ไฟล์ในเกจ',fileBad?b[0]:esc(j.type||'')+' · '+kb(j.size||0));
+  h+=j.link?row('k','กล่อง ECU','ต่ออยู่ · '+esc(j.ecm||'-')):row('y','กล่อง ECU','ยังไม่เจอ — เปิดกุญแจรถ');
+  h+=!j.link||!j.known?row('y','ไฟล์ตรงกับรถ','ตรวจไม่ได้'):j.match?row('k','ไฟล์ตรงกับรถ','ตรงกัน'):row('r','ไฟล์ตรงกับรถ','รหัสกล่องไม่ตรงกับไฟล์');
+  if(j.link){h+=row(j.block==='batt'?'r':'k','แบตเตอรี่',j.batt!=null?j.batt.toFixed(1)+' V':'-')+row(j.block==='engine'?'r':'k','เครื่องยนต์',j.block==='engine'?'ติดอยู่ — ดับก่อน':'ดับอยู่');}
+  if($('#flQ').innerHTML!==h)$('#flQ').innerHTML=h;
+  const risk=!b&&(!j.link||!j.known||!j.match);$('#flR').classList.toggle('hide',!risk);
+  $('#flRt').textContent=!j.link?'กล่องยังไม่ตอบ อัดแบบกู้กล่อง ฉันแน่ใจว่าไฟล์นี้เป็นของรถคันนี้':!j.known?'เกจอ่านรหัสกล่องไม่ได้ ฉันแน่ใจว่าไฟล์นี้เป็นของรถคันนี้':'รหัสกล่องไม่ตรงกับไฟล์ อัดผิดรุ่นรถอาจสตาร์ทไม่ติด ฉันตรวจแล้วและยืนยันจะอัด';
+  $('#flH').disabled=!!b||(risk&&!$('#flRc').checked);
+  $('#flHt').textContent=b?b[0]+' — '+b[1]:'กดค้าง 2 วินาที เพื่ออัด';}
+ if(FL.step==='run'&&$('#flTt')){
+  const s=j.stage||0,w=j.bt?j.bd/j.bt:0;
+  $('#flTt').textContent=s===0?(j.cd?'กล่องกำลังเตรียมตัว อีก '+j.cd+' วินาที':'กำลังคุยกับกล่อง'):s===1?'กำลังลบข้อมูลเดิม'+(j.cd?' อีก '+j.cd+' วินาที':''):s===2?'กำลังเขียนไฟล์ใหม่ลงกล่อง':'กำลังตรวจสอบความถูกต้อง';
+  $('#flSb').textContent=LINK?['เตรียมกล่อง','ลบของเดิม','กำลังเขียน','ตรวจสอบ','เสร็จ'][s]:'รอสัญญาณเกจ';
+  $$('#flG div').forEach((e,i)=>{e.className=i<s?'dn':i===s?'on':'';});
+  const n=Math.floor(w*96);$$('#flC i').forEach((e,i)=>{e.className=s===0?'':s===1?'e':s>=3?'v':i<n?'w':i===n?'h':'e';});
+  if(s===2&&!FL.w0&&j.bd)FL.w0={t:j.t,b:j.bd};
+  const f=FL.w0,rate=f&&j.bd>f.b&&j.t>f.t?(j.bd-f.b)/(j.t-f.t):0;
+  $('#flV1').textContent=flMs(j.t||0);$('#flV2').textContent=s>=3?'0:10':rate&&j.t-f.t>=4?flMs((j.bt-j.bd)/rate+8):'-';
+  $('#flV3').textContent=s<2?'-':kb((j.bd||0)*128).replace('.0','');
+  const k=$('#flK');k.className='flk'+(LINK?'':' y');
+  k.innerHTML=LINK?'📱 <b>ปิดแอปหรือล็อกมือถือได้เลย</b> เกจอัดต่อเองจนจบ<br>🔑 <b>ห้ามปิดกุญแจรถ</b> จนกว่าจะเสร็จ':'<b>มือถือหลุดจาก Wi-Fi เกจ แต่เกจยังอัดต่ออยู่</b><br>ต่อ Wi-Fi เกจอีกครั้ง สถานะจะขึ้นเอง · ห้ามปิดกุญแจรถ';
+  $('#flCn').classList.toggle('hide',!(LINK&&s===0&&!j.er));}}
+// smooth ring: the shown number runs after the last known one
+function flRun(){cancelAnimationFrame(FL.raf);
+ const go=()=>{if(!FL.on||!(FL.step==='run'||FL.step==='send'))return;
+  const d=FL.tgt-FL.show;FL.show=flCalm()||Math.abs(d)<.05?FL.tgt:FL.show+d*.07;
+  const a=$('#flA'),p=$('#flPc');if(a&&p){a.style.strokeDashoffset=578*(1-FL.show/100);const t=String(Math.round(FL.show));if(p.textContent!==t)p.textContent=t;}
+  if(FL.step==='send'&&$('#flSb')){const t=FL.tgt>=100?'เกจกำลังตรวจไฟล์':kb(FL.data?FL.data.length*FL.tgt/100:0);if($('#flSb').textContent!==t)$('#flSb').textContent=t;}
+  FL.raf=requestAnimationFrame(go);};go();}
+// hold 2 s (like the button on the gauge): lets go = nothing happens
+function flHold(){
+ const b=$('#flH');let t0=0,r=0;
+ const off=()=>{t0=0;cancelAnimationFrame(r);b.style.setProperty('--h',0);};
+ const tick=()=>{if(!t0)return;if(b.disabled||FL.step!=='check')return off();const p=Math.min(1,(performance.now()-t0)/2000);b.style.setProperty('--h',p);
+  if(p>=1){t0=0;b.disabled=true;$('#flHt').textContent='กำลังเริ่ม...';if(navigator.vibrate)try{navigator.vibrate(80);}catch(e){}flFire();return;}r=requestAnimationFrame(tick);};
+ const on=()=>{if(b.disabled||t0)return;t0=performance.now();tick();};
+ b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(x){}on();};b.onpointerup=b.onpointercancel=off;b.oncontextmenu=e=>e.preventDefault();
+ b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();on();}};b.onkeyup=b.onblur=off;
+ $('#flRc').onchange=flUpd;}
+async function flList(){
+ let a=[];try{a=(await fsLs('/MAPS')).files||[];}catch(e){}
+ if(LINK&&!sdOn.length)try{await loadSd();}catch(e){}
+ if(FL.step!=='pick'||!$('#flLs'))return;
+ const row=(f,src)=>'<div class="fi"><button class="fm" data-flf="'+esc(f.n)+'" data-src="'+src+'"><i>'+(src==='sd'?'💾':'📄')+'</i><span><b>'+esc(f.n)+'</b><small>'+kb(f.s)+(src==='sd'?' · อยู่ใน SD ของเกจแล้ว':' · ในมือถือ')+'</small></span></button></div>',
+  only=sdOn.filter(x=>!a.some(y=>y.n===x.n));
+ $('#flLs').innerHTML=(a.map(f=>row(f,'app')).join('')+only.map(f=>row(f,'sd')).join(''))||'<div class="fe">ยังไม่มีไฟล์ BIN — เพิ่มที่ห้องจูน หรือโหลดจากคลังไฟล์</div>';}
+$('#mFlash').addEventListener('click',e=>{
+ const f=e.target.closest('[data-flf]'),b=e.target.closest('[data-fl]');if(f)return flOpen(f.dataset.flf,f.dataset.src);if(!b)return;
+ const a=b.dataset.fl;
+ if(a==='how'){linkWin();}
+ else if(a==='done')flClose();
+ else if(a==='pick'){if(LINK)postJ('/api/flash',{a:'close'});flOpen();}
+ else if(a==='upd'){flWin(false);FL.step='';showTab('set');setTimeout(()=>{const c=$('#fwWifi');if(c)c.scrollIntoView({block:'center'});},200);}
+ else if(a==='again'){const n=FL.n,s=FL.src;b.disabled=true;(LINK&&(FL.step==='bad')?postJ('/api/flash',{a:'close'}):Promise.resolve()).then(()=>{FL.step='';flOpen(n,s);});}
+ else if(a==='cancel'){b.disabled=true;postJ('/api/flash',{a:'cancel'}).then(j=>{b.disabled=false;if(!j.ok)tMsg('ยกเลิกไม่ทันแล้ว — ปล่อยให้อัดจนเสร็จ','warn');});}
+});
+$('#flX').onclick=()=>{if(FL.step==='run')flWin(false);else flClose();};
+$('#flPl').onclick=()=>{if(FL.step!=='run'){FL.n=(flJobNow()||{}).n||FL.n;FL.st=FL.st||{};flStep('run');}flWin(true);linkTry();};
+$('#dFl').onclick=()=>flOpen();
+setInterval(flPoll,700);flPill();
 
 /* ---- start: the gate decides at once from what this phone remembers; Firebase loads right away */
 acShow();newsShow();ctShow();gateSync();
@@ -2890,20 +3253,22 @@ function appInit(){
 let linkBusy=false;
 async function linkTry(){
  if(LINK||linkBusy||document.hidden)return;linkBusy=true;
- try{const r=await gFetch('/cfg',null,4000,true);if(r.ok){const c=await r.json();cfg={...cfg,...c};linkUp(c);}}catch(e){}
+ try{const r=await gFetch('/cfg',null,4000,true);if(r.ok){const c=await r.json();cfg={...cfg,fl:0,flr:0,...c};linkUp(c);}}catch(e){}
  linkBusy=false;if(!LINK&&wzOn()){wzTry++;wzDraw();}
 }
 function linkUp(c){
  LINK=true;pollFail=0;document.body.classList.add('linked');store('gaugeCa',c.ca||'');store('linkedAt',Date.now());store('acHasGauge',1);acPing(true);if(wzOn())wzI=3;
  linkShow();sdShowGo();showLive();tMsg('ต่อเกจแล้ว ✓','ok');
+ ecmSeen(c.ecm);if(c.flr){flLink(c);if(c.lic!==undefined)linkCfg(c);return;}   // it is flashing (or just ended): show that first
  if(c.lic!==undefined)linkCfg(c);   // my gauge: genuine? (step ② of the gate) + a feature unlock waiting for it
  postJ('/api/time',{t:Math.floor(Date.now()/1000)}).catch(()=>{});   // keeps the gauge's certificate young
  if($('#mFile').classList.contains('on'))loadSd();
  if(tab==='set')loadCfg();if(tab==='dash'||tab==='dtc')status();
+ flLink(c);
 }
 function unlink(){
  if(!LINK)return;LINK=false;document.body.classList.remove('linked');L={link:'x'};
- sdOn=[];sdX=[];linkShow();sdShowGo();showLive();sdShow();tMsg('หลุดจากเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง','warn');
+ sdOn=[];sdX=[];linkShow();sdShowGo();showLive();sdShow();tMsg('หลุดจากเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง','warn');flLink();
 }
 function linkShow(){
  $('#noLink').classList.toggle('hide',LINK||tab==='tune');
