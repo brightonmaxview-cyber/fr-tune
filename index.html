@@ -510,6 +510,15 @@ body.cmode #newsTop,body.cmode #noLink{display:none!important}
 .prof .av{width:46px;height:46px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;background:linear-gradient(135deg,var(--red),#ff7a40)}
 .prof .grow{min-width:0;display:flex;flex-direction:column}.prof .grow b{font-size:16px}.prof .grow span{color:var(--dim);font-size:13px;overflow:hidden;text-overflow:ellipsis}
 .gshop{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.gshop .ctl{margin-top:10px}.gshop .gbtn{margin-top:0}
+.attimg{display:block;max-width:100%;max-height:220px;border-radius:10px;margin-top:4px;cursor:pointer}
+.attf{display:inline-flex;align-items:center;gap:6px;background:#0a0a0c;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;color:#fff;font:inherit;font-size:14px;margin-top:4px;cursor:pointer;max-width:100%;text-align:left;word-break:break-all}
+.attpick{font-size:13px;color:var(--dim);margin-top:6px;display:flex;gap:8px;align-items:center;min-height:0}
+.attpick:empty{display:none}
+.attpick button{background:none;border:0;color:#fff;font-size:16px;cursor:pointer;padding:0 4px}
+.lbrow{display:flex;align-items:center;gap:10px;width:100%;background:#0a0a0c;border:1px solid var(--line2);border-radius:12px;padding:10px 12px;margin-top:8px;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.lbrow small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.lbrow.lbv{cursor:default}
+.lbrow.lbv .b{flex:none}
 </style></head><body>
 <div id="spl" aria-hidden="true"><div class="sp-in">
 <svg class="sp-g" viewBox="0 0 120 120"><defs><linearGradient id="spG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e8202c"/><stop offset="1" stop-color="#ff7a40"/></linearGradient></defs>
@@ -531,7 +540,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <div class="navrow"><div class="msw" id="msw" role="tablist" aria-label="ใช้งาน หรือ ชุมชน"><button data-m="tool" class="on">🛠 ใช้งาน</button><button data-m="com">👥 ชุมชน<i class="hide" id="comBd"></i></button></div>
 <nav id="nav">
 <button data-t="dash" class="on">เกจ</button><button data-t="tune">ห้องจูน</button><button data-t="afr">เก็บ AFR<span class="rd hide" id="capDot"></span></button><button data-t="graph">กราฟ</button><button data-t="dtc">รหัสเสีย<span class="bd hide" id="dtcBd"></span></button><button data-t="set">ตั้งค่า</button>
-<button data-t="news" class="cmb">ประกาศ<span class="rd hide" id="newsBd"></span></button><button data-t="group" class="cmb">แชทกลุ่ม<span class="bd hide" id="grpBd"></span></button><button data-t="shop" class="cmb">แชทกับร้าน<span class="bd hide" id="shopBd"></span></button><button data-t="contact" class="cmb">ติดต่อร้าน</button><button data-t="me" class="cmb">บัญชี</button>
+<button data-t="news" class="cmb">ประกาศ<span class="rd hide" id="newsBd"></span></button><button data-t="group" class="cmb">แชทกลุ่ม<span class="bd hide" id="grpBd"></span></button><button data-t="shop" class="cmb">แชทกับร้าน<span class="bd hide" id="shopBd"></span></button><button data-t="lib" class="cmb">คลังไฟล์</button><button data-t="contact" class="cmb">ติดต่อร้าน</button><button data-t="me" class="cmb">บัญชี</button>
 </nav></div>
 <div class="st"><span class="dot" id="dot"></span><span id="stt">กำลังเชื่อมต่อ</span></div><button class="hb" id="chatB" title="แชทกับร้าน" aria-label="แชทกับร้าน">💬<i class="hide" id="chatBd"></i></button></header>
 <main id="main">
@@ -668,7 +677,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <span class="l">เตือนแบตต่ำ V</span><input id="sBat" type="number" step="0.1" min="10" max="13" style="width:110px">
 <span class="l">ขอบจอกะพริบเมื่อถึงรอบเตือน</span><input id="sFl" type="checkbox">
 <span class="l">กลับหัวจอ 180°</span><input id="sFlip" type="checkbox">
-<span class="l">แบบหน้าเกจ</span><select id="sStyle"><option value="0">RING</option><option value="1">ARC</option><option value="2">BAR</option><option value="3">DIGIT</option><option value="4">TWIN</option><option value="5">CLEAN</option><option value="6">GRID</option><option value="7">SHIFT</option><option value="8">AFR</option><option value="9">ENGINE</option></select>
+<span class="l">แบบหน้าเกจ</span><select id="sStyle"><option value="0">RING</option><option value="1">ARC</option><option value="2">BAR</option><option value="3">DIGIT</option><option value="4">TWIN</option><option value="5">CLEAN</option><option value="6">GRID</option><option value="7">SHIFT</option><option value="8">AFR</option><option value="9">ENGINE</option><option value="10">BLAZE</option><option value="11">TRACK</option><option value="12">CLUSTER</option><option value="13">NITRO</option><option value="14">STEALTH</option><option value="15">SPRINT</option><option value="16">DUAL</option><option value="17">TOWER</option><option value="18">TRIPLE</option><option value="19">PIT</option></select>
 </div>
 <div class="row" style="margin-top:10px"><button class="b r" id="sSave">บันทึกค่าเกจ</button><button class="b o" id="sPeak">ล้างค่า MIN/MAX</button></div><div class="msg" id="sMsg"></div></div>
 <div class="card"><h2>Wi-Fi ของเกจ</h2>
@@ -707,6 +716,12 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <div id="gpBody"><div class="cempty">กำลังโหลด...</div></div>
 </div></section>
 
+<section id="lib"><div class="cwrap">
+<div class="chd"><b>📚 คลังไฟล์</b><span>ไฟล์ BIN / XDF ของรุ่นรถ ที่ร้านแชร์ให้คุณ · ดาวน์โหลดเข้าแอปแล้วเปิดในห้องจูนได้เลย</span></div>
+<div class="gf"><input id="libQ" maxlength="40" placeholder="ค้นหารุ่นรถ เช่น Click, ECU" autocomplete="off"></div>
+<div id="libBody"></div>
+<div class="msg" id="libMsg"></div>
+</div></section>
 <section id="shop"><div class="cwrap">
 <div class="chd"><b>💬 แชทกับร้าน</b><span>คุยส่วนตัวกับร้าน FEEL RACING — คนอื่นไม่เห็น</span></div>
 <div class="card chost" id="shopHost"></div>
@@ -868,7 +883,8 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
  <div class="chbox" id="chBox">
  <div class="dim" style="font-size:12px">คุยส่วนตัวกับร้าน (คนอื่นไม่เห็น) · ต้องมีอินเทอร์เน็ต · มีจุดแดงที่ปุ่ม 💬 เมื่อร้านตอบ</div>
  <div class="cmsgs" id="chList"></div>
- <div class="cin"><textarea id="chTx" maxlength="1000" rows="1" placeholder="พิมพ์ข้อความถึงร้าน..."></textarea><button class="b r" id="chGo">ส่ง</button></div>
+ <div class="cin"><button class="b s" id="chAtt" type="button" title="แนบรูปหรือไฟล์">📎</button><input type="file" id="chFile" hidden><textarea id="chTx" maxlength="1000" rows="1" placeholder="พิมพ์ข้อความถึงร้าน..."></textarea><button class="b r" id="chGo">ส่ง</button></div>
+ <div class="attpick" id="chPick"></div>
  <div class="msg" id="chMsg"></div></div>
 </div></div>
 
@@ -2411,7 +2427,7 @@ function linkCfg(c){
  if(c)go(c);else getJ('/cfg').then(c=>{cfg={...cfg,...c};go(c);}).catch(()=>{});}
 
 /* ---- community: switch between tools and community + badges */
-const COM_TABS=['news','group','shop','contact','me'];
+const COM_TABS=['news','group','shop','lib','contact','me'];
 let lastTool='tune',lastCom='news';
 $('#msw').onclick=e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.m==='com'?lastCom:lastTool);};
 function comTab(t){
@@ -2419,6 +2435,7 @@ function comTab(t){
  if(t==='group'){grpWatch();grpDraw();grpSeenNow();}
  if(t==='news'){newsShow();store('newsSeenAt',Date.now());}
  if(t==='contact')ctShow();
+ if(t==='lib')libShow();
  if(t==='me')acShow();
  comBadge();}
 function comBadge(){
@@ -2491,7 +2508,7 @@ async function chatStart(){
  chDraw();say('#chMsg',navigator.onLine?'':'ไม่มีอินเทอร์เน็ต — ถ้าต่อ Wi-Fi เกจอยู่ ข้อความจะส่งไม่ได้','warn');
  try{const {fs,db}=await fbInit();
   if(!chUnsub)chUnsub=fs.onSnapshot(fs.query(fs.collection(db,'chats',fbUser.uid,'messages'),fs.orderBy('at'),fs.limitToLast(150)),
-   s=>{chMsgs=s.docs.map(d=>d.data({serverTimestamps:'estimate'}));chDraw();if(chOpen())chRead();},e=>say('#chMsg','โหลดแชทไม่ได้'+(e&&e.code?' ('+e.code+')':''),'err'));
+   s=>{chMsgs=s.docs.map(d=>({id:d.id,...d.data({serverTimestamps:'estimate'})}));chDraw();if(chOpen())chRead();},e=>say('#chMsg','โหลดแชทไม่ได้'+(e&&e.code?' ('+e.code+')':''),'err'));
   chRead();}catch(e){say('#chMsg','ต้องต่ออินเทอร์เน็ตก่อน','err');}}
 async function chRead(){
  if(!FB||!fbUser||!navigator.onLine||Date.now()-chReadAt<2000||(!chUnread()&&chMeta.userReadAt))return;chReadAt=Date.now();const {fs,db}=FB;
@@ -2502,17 +2519,17 @@ function chDraw(){
  let h='',day='';
  for(const m of chMsgs){const d=new Date(tms(m.at)||Date.now()),ds=d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'});
   if(ds!==day){day=ds;h+='<div class="cday">'+esc(ds)+'</div>';}
-  h+='<div class="cm '+(m.from==='admin'?'a':'u')+'">'+esc(m.text)+'<small>'+(m.from==='admin'?'ร้าน · ':'')+d.toTimeString().slice(0,5)+'</small></div>';}
+  h+='<div class="cm '+(m.from==='admin'?'a':'u')+'">'+(m.text?esc(m.text):'')+attHtml(m,'c')+'<small>'+(m.from==='admin'?'ร้าน · ':'')+d.toTimeString().slice(0,5)+'</small></div>';}
  el.innerHTML=h;el.scrollTop=el.scrollHeight;}
 async function chSend(){
- const t=$('#chTx').value.trim();if(!t||!fbUser)return;
+ const t=$('#chTx').value.trim(),att=cAtt;if((!t&&!att)||!fbUser)return;
  if(t.length>1000){say('#chMsg','ข้อความยาวเกิน 1000 ตัวอักษร','err');return;}
  if(!navigator.onLine){say('#chMsg','ไม่มีอินเทอร์เน็ต — ถ้าต่อ Wi-Fi เกจอยู่ ให้สลับไปใช้เน็ตมือถือ','err');return;}
  const btn=$('#chGo');btn.disabled=true;
  try{const {fs,db}=await fbInit(),b=fs.writeBatch(db);
-  b.set(fs.doc(db,'chats',fbUser.uid),{email:fbUser.email||'',lastText:t.slice(0,120),lastAt:fs.serverTimestamp(),lastFrom:'user',userReadAt:fs.serverTimestamp()},{merge:true});
-  b.set(fs.doc(fs.collection(db,'chats',fbUser.uid,'messages')),{from:'user',text:t,at:fs.serverTimestamp()});
-  await b.commit();$('#chTx').value='';say('#chMsg','');}
+  b.set(fs.doc(db,'chats',fbUser.uid),{email:fbUser.email||'',lastText:(t||(att.k==='img'?'📷 รูปภาพ':'📎 '+att.n)).slice(0,120),lastAt:fs.serverTimestamp(),lastFrom:'user',userReadAt:fs.serverTimestamp()},{merge:true});
+  b.set(fs.doc(fs.collection(db,'chats',fbUser.uid,'messages')),{from:'user',text:t,at:fs.serverTimestamp(),...(att?{att}:{})});
+  await b.commit();$('#chTx').value='';cAtt=null;attPick('#chPick',null);say('#chMsg','');}
  catch(e){say('#chMsg',e&&e.code==='permission-denied'?'ส่งถี่เกินไป — รอ 2 วินาทีแล้วส่งใหม่':'ส่งไม่สำเร็จ — ลองใหม่','err');}
  btn.disabled=false;}
 $('#chGo').onclick=chSend;
@@ -2552,12 +2569,17 @@ function grpDraw(){
   $('#gpSave').onclick=grpSaveProf;if($('#gpCancel'))$('#gpCancel').onclick=()=>{grp.edit=false;grpDraw();};return;}
  if(el.dataset.v!=='chat'){
   el.innerHTML='<div class="card chost"><div class="cmsgs" id="gpList"></div>'+
-   '<div class="cin"><textarea id="gpTx" maxlength="500" rows="1" placeholder="พิมพ์ข้อความถึงทุกคนในกลุ่ม..."></textarea><button class="b r" id="gpGo">ส่ง</button></div>'+
+   '<div class="cin"><button class="b s" id="gpAtt" type="button" title="แนบรูปหรือไฟล์">📎</button><input type="file" id="gpFile" hidden><textarea id="gpTx" maxlength="500" rows="1" placeholder="พิมพ์ข้อความถึงทุกคนในกลุ่ม..."></textarea><button class="b r" id="gpGo">ส่ง</button></div>'+
+   '<div class="attpick" id="gpPick"></div>'+
    '<div class="msg" id="gpMsg"></div><div class="gpme">คุณคือ <b id="gpNick"></b> · <button class="glink" id="gpEd" style="display:inline;width:auto;margin:0">แก้ไขโปรไฟล์</button> · คุยสุภาพ ร้านดูแลกลุ่มนี้</div></div>';
   el.dataset.v='chat';
   $('#gpGo').onclick=grpSend;$('#gpEd').onclick=()=>{grp.edit=true;grpDraw();};
   $('#gpTx').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!('ontouchstart' in window)){e.preventDefault();grpSend();}};
-  $('#gpList').onclick=grpClick;}
+  $('#gpList').onclick=grpClick;
+  $('#gpAtt').onclick=()=>$('#gpFile').click();
+  $('#gpFile').onchange=e=>attPickFile(e.target,'g');
+  $('#gpPick').onclick=e=>{if(e.target.closest('[data-attx]')){gAtt=null;attPick('#gpPick',null);}};
+  attPick('#gpPick',gAtt);}
  $('#gpNick').textContent=pr.nick;
  if(acc.data&&acc.data.muted)say('#gpMsg','ร้านปิดการส่งข้อความของคุณในกลุ่มชั่วคราว — อ่านได้ตามปกติ','warn');
  grpList();}
@@ -2569,7 +2591,7 @@ function grpList(){
  for(const m of grp.msgs){const d=new Date(tms(m.at)||Date.now()),ds=d.toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}),adm=m.uid===ADMIN_UID,mine=m.uid===me;
   if(ds!==day){day=ds;h+='<div class="cday">'+esc(ds)+'</div>';}
   h+='<div class="gm'+(mine?' me':'')+(adm?' adm':'')+'">'+(mine?'':'<span class="who" data-pu="'+esc(m.uid)+'" data-pn="'+esc(adm?'FEEL RACING':m.nick||'')+'">'+(adm?'FEEL RACING <i class="tagA">ร้าน</i>':esc(m.nick||'สมาชิก'))+'</span>')+
-   '<div class="bb">'+esc(m.text)+'</div><small>'+d.toTimeString().slice(0,5)+(mine||amAdmin?' · <button data-gdel="'+esc(m.id)+'">ลบ</button>':'')+'</small></div>';}
+   '<div class="bb">'+(m.text?esc(m.text):'')+attHtml(m,'g')+'</div><small>'+d.toTimeString().slice(0,5)+(mine||amAdmin?' · <button data-gdel="'+esc(m.id)+'">ลบ</button>':'')+'</small></div>';}
  el.innerHTML=h;if(end||!grpList.once){el.scrollTop=el.scrollHeight;grpList.once=1;}}
 async function grpClick(e){
  const d=e.target.closest('[data-gdel]'),w=e.target.closest('[data-pu]');
@@ -2585,17 +2607,134 @@ async function grpSaveProf(){
   grp.prof={...(grp.prof||{}),nick:n,bio:b};grp.edit=false;grpDraw();acShow();}
  catch(e){say('#gpMsg','บันทึกไม่สำเร็จ'+(e&&e.code?' ('+e.code+')':''),'err');btn.disabled=false;}}
 async function grpSend(){
- const t=$('#gpTx').value.trim();if(!t||!fbUser||!grp.prof)return;
+ const t=$('#gpTx').value.trim(),att=gAtt;if((!t&&!att)||!fbUser||!grp.prof)return;
  if(t.length>500){say('#gpMsg','ข้อความยาวเกิน 500 ตัวอักษร','err');return;}
  if(acc.data&&acc.data.muted){say('#gpMsg','ร้านปิดการส่งข้อความของคุณในกลุ่มชั่วคราว','err');return;}
  if(!navigator.onLine){say('#gpMsg','ไม่มีอินเทอร์เน็ต','err');return;}
  const btn=$('#gpGo');btn.disabled=true;
  try{const {fs,db}=FB,uid=fbUser.uid,b=fs.writeBatch(db);
   b.set(fs.doc(db,'profiles',uid),{lastPost:fs.serverTimestamp()},{merge:true});
-  b.set(fs.doc(fs.collection(db,'group','main','messages')),{uid,nick:grp.prof.nick,text:t,at:fs.serverTimestamp()});
-  await b.commit();$('#gpTx').value='';say('#gpMsg','');}
+  b.set(fs.doc(fs.collection(db,'group','main','messages')),{uid,nick:grp.prof.nick,text:t,at:fs.serverTimestamp(),...(att?{att}:{})});
+  await b.commit();$('#gpTx').value='';gAtt=null;attPick('#gpPick',null);say('#gpMsg','');}
  catch(e){say('#gpMsg',e&&e.code==='permission-denied'?'ส่งถี่เกินไป — รอ 3 วินาทีแล้วส่งใหม่':'ส่งไม่สำเร็จ — ลองใหม่','err');}
  btn.disabled=false;}
+
+/* ---- files: คลังไฟล์ (BIN / XDF per model) + pictures / one file in chat. Same format as the admin page:
+   the library file is gzipped and cut into parts (base64 in each Firestore doc), a chat file is one base64 field */
+const FF={
+ ATT:{img:300*1024,file:380*1024},
+ haveGzip:()=>typeof DecompressionStream==='function',
+ async pipe(u8,ts){const out=new Blob([u8]).stream().pipeThrough(ts);return new Uint8Array(await new Response(out).arrayBuffer());},
+ gunzip(u8){return FF.pipe(u8,new DecompressionStream('gzip'));},
+ b64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s);},
+ unb64(s){const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;},
+ // a camera picture -> JPEG no bigger than ATT.img (smaller side steps until it fits)
+ async shrinkImage(file,maxSide=1280){
+  const bmp=await createImageBitmap(file);let s=Math.min(1,maxSide/Math.max(bmp.width,bmp.height)),q=0.82;
+  for(let i=0;i<8;i++){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*s));c.height=Math.max(1,Math.round(bmp.height*s));
+   c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+   const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));
+   if(blob&&blob.size<=FF.ATT.img){bmp.close&&bmp.close();return blob;}
+   s*=0.8;q=Math.max(0.5,q-0.06);}
+  bmp.close&&bmp.close();return null;},
+};
+const attSz=n=>n<1024?n+' B':n<1048576?Math.round(n/1024)+' KB':(n/1048576).toFixed(1)+' MB';
+const attMap=new Map();
+async function attFrom(f){
+ if(f.type&&f.type.startsWith('image/')){
+  const b=await FF.shrinkImage(f);if(!b)throw new Error('รูปใหญ่เกินไป — ลองรูปที่เล็กลง');
+  return{k:'img',n:(f.name.replace(/\.[^.]+$/,'')||'photo').slice(0,100)+'.jpg',t:'image/jpeg',s:b.size,d:FF.b64(new Uint8Array(await b.arrayBuffer()))};}
+ if(!f.size)throw new Error('ไฟล์ว่าง');
+ if(f.size>FF.ATT.file)throw new Error('ไฟล์ใหญ่เกิน 380 KB — ใช้คลังไฟล์แทน');
+ return{k:'file',n:f.name.slice(0,120),t:(f.type||'application/octet-stream').slice(0,60),s:f.size,d:FF.b64(new Uint8Array(await f.arrayBuffer()))};}
+function attHtml(m,pre){
+ if(!m||!m.att)return '';const key=pre+m.id;attMap.set(key,m.att);
+ return m.att.k==='img'
+  ?'<img class="attimg" src="data:'+esc(m.att.t)+';base64,'+m.att.d+'" alt="'+esc(m.att.n)+'" data-att="'+esc(key)+'">'
+  :'<button class="attf" data-att="'+esc(key)+'">📎 '+esc(m.att.n)+' · '+attSz(m.att.s)+'</button>';}
+function attSave(a){const u=FF.unb64(a.d),el=document.createElement('a');el.href=URL.createObjectURL(new Blob([u],{type:a.t}));el.download=a.n;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(el.href),4000);}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-att]');if(!b)return;const a=attMap.get(b.dataset.att);if(a)attSave(a);});
+let gAtt=null,cAtt=null;   // the picked file, waiting to be sent (group, shop chat)
+function attPick(sel,a){const el=$(sel);if(!el)return;
+ el.innerHTML=a?'<span>'+(a.k==='img'?'📷 ':'📎 ')+esc(a.n)+' · '+attSz(a.s)+' — กดส่งได้เลย</span><button type="button" data-attx aria-label="ยกเลิกการแนบ">✕</button>':'';}
+async function attPickFile(inp,w){
+ const f=inp.files[0];inp.value='';if(!f)return;const msg=w==='g'?'#gpMsg':'#chMsg',sel=w==='g'?'#gpPick':'#chPick';
+ try{const a=await attFrom(f);if(w==='g')gAtt=a;else cAtt=a;attPick(sel,a);say(msg,'');}
+ catch(x){if(w==='g')gAtt=null;else cAtt=null;attPick(sel,null);say(msg,x.message||'แนบไม่ได้','err');}}
+$('#chAtt').onclick=()=>$('#chFile').click();
+$('#chFile').onchange=e=>attPickFile(e.target,'c');
+$('#chPick').onclick=e=>{if(e.target.closest('[data-attx]')){cAtt=null;attPick('#chPick',null);}};
+
+/* ---- คลังไฟล์: library/{รุ่น} → versions/{เวอร์ชัน} (label, audience, bin, xdf) → parts/{k}{nnnn} (gzip, base64).
+   The shop shares a version with everyone approved (audience 'all') or with chosen customers (uids) */
+let libList=null,libSel=null,libVerMap=new Map();
+async function libShow(){
+ libSel=null;
+ if(!unlocked()){$('#libBody').innerHTML='<div class="cempty">คลังไฟล์ใช้ได้เมื่อยืนยันเกจแล้ว</div>';return;}
+ if(!fbUser||!navigator.onLine){$('#libBody').innerHTML='<div class="cempty">ต้องต่ออินเทอร์เน็ตจึงจะเปิดคลังไฟล์ได้</div>';return;}
+ $('#libBody').innerHTML='<div class="cempty">กำลังโหลด...</div>';
+ try{const {fs,db}=await fbInit(),s=await fs.getDocs(fs.collection(db,'library'));
+  libList=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,c)=>String(a.model||a.id).localeCompare(String(c.model||c.id),'th'));
+  libRender();
+ }catch(e){libList=null;$('#libBody').innerHTML='<div class="cempty">เปิดคลังไฟล์ไม่ได้'+(e&&e.code?' ('+esc(e.code)+')':'')+'<br><span style="font-size:13px">ร้านยังไม่ได้เปิดคลังให้ หรือบัญชียังไม่ได้รับอนุมัติ</span></div>';}}
+function libRender(){
+ if(!libList)return;
+ const q=($('#libQ').value||'').trim().toLowerCase();
+ const rows=libList.filter(m=>!q||[m.model,m.ecu,m.year,m.id].join(' ').toLowerCase().includes(q));
+ $('#libBody').innerHTML=rows.length?rows.map(m=>'<button class="lbrow" data-lm="'+esc(m.id)+'"><span class="grow"><b>'+esc(m.model||m.id)+'</b><small>'+esc([m.year,m.ecu].filter(Boolean).join(' · '))+'</small></span><span>›</span></button>').join('')
+  :'<div class="cempty">'+(libList.length?'ไม่พบรุ่นที่ค้นหา':'ยังไม่มีไฟล์ในคลัง')+'</div>';}
+$('#libQ').oninput=()=>{libSel=null;libRender();};
+async function libOpen(mid){
+ libSel=mid;libVerMap=new Map();
+ const m=(libList||[]).find(x=>x.id===mid)||{id:mid},info=[m.year,m.ecu,m.note].filter(Boolean).join(' · ');
+ $('#libBody').innerHTML='<button class="b s" id="libBack" type="button">‹ รายการรุ่น</button><div class="gh" style="font-size:18px;margin-top:10px">'+esc(m.model||mid)+'</div>'+
+  (info?'<div class="gp">'+esc(info)+'</div>':'')+'<div id="libVer"><div class="cempty">กำลังโหลด...</div></div>';
+ $('#libBack').onclick=()=>{libSel=null;libRender();};
+ try{const {fs,db}=await fbInit(),col=fs.collection(db,'library',mid,'versions');
+  const qs=[fs.getDocs(fs.query(col,fs.where('audience','==','all')))];
+  if(fbUser)qs.push(fs.getDocs(fs.query(col,fs.where('uids','array-contains',fbUser.uid))));
+  const seen=new Map();(await Promise.all(qs)).forEach(s=>s.docs.forEach(d=>seen.set(d.id,{id:d.id,...d.data()})));
+  const vers=[...seen.values()].sort((a,c)=>tms(c.at)-tms(a.at));
+  vers.forEach(v=>libVerMap.set(v.id,v));
+  if(libSel!==mid)return;
+  $('#libVer').innerHTML=vers.length?vers.map(v=>'<div class="lbrow lbv"><span class="grow"><b>'+esc(v.label||'เวอร์ชัน')+'</b>'+
+    (v.bin?'<small>BIN '+esc(v.bin.name)+' · '+attSz(v.bin.size)+'</small>':'')+(v.xdf?'<small>XDF '+esc(v.xdf.name)+' · '+attSz(v.xdf.size)+'</small>':'')+
+    (v.note?'<small>'+esc(v.note)+'</small>':'')+'</span><button class="b s r" type="button" data-lvget="'+esc(v.id)+'">⬇ เก็บเข้าแอป</button></div>').join('')
+   :'<div class="cempty">ร้านยังไม่ได้แชร์ไฟล์รุ่นนี้ให้คุณ</div>';
+ }catch(e){if(libSel===mid)$('#libVer').innerHTML='<div class="cempty">โหลดไม่ได้'+(e&&e.code?' ('+esc(e.code)+')':'')+'</div>';}}
+// one version → BIN / XDF into the app (same 8.3 names as the shop's), then the button opens it in the tune room
+async function libGet(btn){
+ const mid=libSel,vid=btn.dataset.lvget,v=libVerMap.get(vid);if(!v||!mid)return;
+ if(!FF.haveGzip())return say('#libMsg','เบราว์เซอร์นี้เปิดไฟล์คลังไม่ได้ — ใช้ Chrome, Edge หรือ Safari รุ่นใหม่','err');
+ const jobs=[['bin','/MAPS/',v.bin],['xdf','/XDF/',v.xdf]].filter(j=>j[2]);
+ if(!jobs.length)return say('#libMsg','เวอร์ชันนี้ไม่มีไฟล์','err');
+ if(jobs.some(j=>!/^[A-Z0-9]{1,8}\.(BIN|XDF)$/.test(j[2].name)))return say('#libMsg','ชื่อไฟล์ในคลังไม่ถูกต้อง','err');
+ btn.disabled=true;
+ try{const {fs,db}=await fbInit();
+  const ps=(await fs.getDocs(fs.collection(db,'library',mid,'versions',vid,'parts'))).docs.map(d=>d.data());
+  for(const [k,dir,f] of jobs){
+   say('#libMsg','กำลังโหลด '+f.name+'...','ok');
+   const parts=ps.filter(p=>p.k===k).sort((a,c)=>a.i-c.i);
+   if(!parts.length)throw new Error('ไฟล์ '+f.name+' ไม่ครบ');
+   const bytes=parts.map(p=>FF.unb64(p.d)),gz=new Uint8Array(bytes.reduce((n,u)=>n+u.length,0));
+   let o=0;for(const u of bytes){gz.set(u,o);o+=u.length;}
+   const raw=await FF.gunzip(gz);
+   if(f.size&&raw.length!==f.size)throw new Error(f.name+' ข้อมูลไม่ครบ — ลองใหม่');
+   const old=await LIB.get(dir+f.name);
+   if(old&&!sameBytes(old,raw.buffer)&&!confirm(f.name+' มีอยู่ในแอปแล้ว (คนละไฟล์กัน)\nแทนที่ด้วยไฟล์ของร้าน?'))throw new Error('ยกเลิก — ยังไม่ได้แทนที่ '+f.name);
+   await LIB.put(dir+f.name,raw.buffer);
+  }
+  btn.textContent='เปิดในห้องจูน';btn.dataset.lvtune=vid;delete btn.dataset.lvget;btn.disabled=false;
+  say('#libMsg','เก็บ '+jobs.map(j=>j[2].name).join(' + ')+' ในแอปแล้ว ✓ กด "เปิดในห้องจูน" ได้เลย','ok');
+ }catch(x){btn.disabled=false;say('#libMsg',x.message||'โหลดไม่สำเร็จ — ลองใหม่','err');}}
+async function libTune(v){
+ if(!v)return;
+ if(v.xdf)await loadXdfSd(v.xdf.name,false);     // XDF first: the BIN opens with it
+ if(v.bin)await loadBinSd(v.bin.name);
+ showTab('tune');}
+$('#libBody').onclick=e=>{
+ const m=e.target.closest('[data-lm]'),g=e.target.closest('[data-lvget]'),t=e.target.closest('[data-lvtune]');
+ if(m)libOpen(m.dataset.lm);else if(g)libGet(g);else if(t)libTune(libVerMap.get(t.dataset.lvtune));};
 
 /* ---- start: the gate decides at once from what this phone remembers; Firebase loads right away */
 acShow();newsShow();ctShow();gateSync();
@@ -2604,7 +2743,7 @@ setTimeout(fwLoad,1500);
 /* ================= settings ================= */async function loadCfg(){
  try{const c=await getJ('/cfg');cfg={...cfg,...c};
   $('#wS').value=c.ssid||'';$('#wP').value=c.pass||'';$('#sShift').value=c.shift;$('#sScale').value=c.scale;$('#sBri').value=c.bright;$('#sEct').value=c.ectHot;$('#sBat').value=c.battLow;
-  $('#sFl').checked=!!c.flash;$('#sFlip').checked=!!c.flip;$('#sStyle').value=c.style;
+  $('#sFl').checked=!!c.flash;$('#sFlip').checked=!!c.flip;for(const o of $('#sStyle').options)o.hidden=o.disabled=+o.value>9&&!(parseFloat(c.fw)>=6);$('#sStyle').value=c.style;
   $('#info').innerHTML=`เฟิร์มแวร์ ${esc(c.fw||'-')} · ${esc(c.model||'')}<br>SD การ์ด: ${c.sd?'พร้อม · ว่าง '+kb(c.free*1024):'ไม่พบ'}<br>ECM ID: ${esc(c.ecm||'-')}`;
   licShow(c);
  }catch(e){$('#info').textContent=!LINK?'ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจก่อน แล้วค่าจะขึ้นเอง':'ติดต่อเกจไม่ได้';}
