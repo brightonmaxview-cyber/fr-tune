@@ -115,7 +115,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--red2)}
 .sc .t{position:absolute;top:-3px;left:50%;width:2px;height:14px;margin-left:-1px;background:#fff;opacity:.45}
 .sc .lb{display:flex;justify-content:space-between;margin-top:4px;font:600 10px var(--num);color:var(--dim2)}
 .sc .lb .hi{color:#ff6a72}
-.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:12px}
 .sm{position:relative;min-width:0;padding:7px 10px 8px 13px;background:#0f0f13;border:1px solid var(--line);border-radius:11px}
 .sm::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:2px;border-radius:2px;background:var(--c)}
 .sm .k{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -126,7 +126,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--red2)}
  .dial{grid-area:d;width:100%;max-width:360px;justify-self:center}
  .col.l{grid-area:l}.col.r{grid-area:r}
  .mv{font-size:34px}.mh span{display:none}
- .strip{grid-template-columns:repeat(3,1fr)}
+ .strip{grid-template-columns:repeat(6,1fr)}.strip .sm{grid-column:span 2}.strip .sm:nth-child(n+4){grid-column:span 3}
 }
 @media(orientation:landscape) and (max-height:560px){
  .brand span{display:none}
@@ -138,7 +138,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--red2)}
  .col{gap:8px}.col.l,.col.r{grid-area:auto}
  .mc{padding:7px 12px 7px;border-radius:12px}
  .mv{font-size:clamp(26px,10vh,42px)}.mh span{display:inline}
- .strip{grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px}
+ .strip{grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}.strip .sm:nth-child(n){grid-column:auto}
  .sm{padding:5px 8px 6px 11px}.sm .v{font-size:18px}
  #dash{position:relative}
  .alerts{position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:5;margin:0;flex-wrap:nowrap;gap:4px;width:max-content}
@@ -523,9 +523,6 @@ body.cmode #newsTop,body.cmode #noLink{display:none!important}
 .fi{grid-template-columns:1fr auto auto}
 .fz{width:50px;border:0;border-left:1px solid var(--line);background:none;color:var(--red2);font-size:18px;cursor:pointer}
 .fz:active{background:#2a0c10}
-.dfl{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin-bottom:12px;border:1px solid #4a1a20;border-radius:14px;background:linear-gradient(100deg,#2a0c10,#111115 60%);color:#fff;font:inherit;text-align:left;cursor:pointer}
-.dfl i{flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--red);font-style:normal;font-size:19px}
-.dfl b{display:block;font-size:15px}.dfl small{display:block;color:var(--dim);font-size:12.5px}.dfl em{margin-left:auto;font-style:normal;color:var(--dim);font-size:20px}
 #mFlash{padding:0;z-index:60;background:#08080a}
 #mFlash .flb{width:100%;height:100%;max-height:none;border:0;border-radius:0;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;background:radial-gradient(700px 420px at 50% 34%,rgba(232,32,44,.13),transparent 70%) #08080a;transition:background .6s}
 #mFlash.win .flt{color:var(--ok)}#mFlash.win .flb{background:radial-gradient(700px 420px at 50% 34%,rgba(47,211,107,.16),transparent 70%) #08080a}
@@ -623,6 +620,85 @@ body.cmode #newsTop,body.cmode #noLink{display:none!important}
 .lbp{height:8px;border-radius:4px;background:#1a1a1f;overflow:hidden;margin-top:10px}.lbp i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,var(--red),#ff7a40);transition:width .35s ease-out}
 .nws button.nwl{position:static;margin-top:6px;padding:6px 12px;border:1px solid var(--line2);border-radius:9px;background:#18181d;color:#fff;font:inherit;font-size:13px;font-weight:800;width:auto;height:auto;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.fll.on i,.flr .sw,.flm>*,.lbc,.lbv2,#flPl i{animation:none}.flr .sp{display:none}.flr .ck{animation-duration:.01s;animation-delay:0s}}
+/* ---- อัดไฟล์ ECU tab */
+.ew{display:grid;grid-template-columns:1fr;gap:12px;max-width:1060px;margin:0 auto}
+.ew>div{min-width:0;display:flex;flex-direction:column;gap:12px}
+.ep{position:relative;padding:14px;border:1px solid var(--line2);background:#0c0c10;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.ep::before,.ep::after{content:"";position:absolute;width:23px;height:1px;background:var(--line2);transform:rotate(45deg)}
+.ep::before{right:-4px;top:7px}.ep::after{left:-4px;bottom:7px}
+.ep h3{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-size:14.5px;font-weight:900}
+.ep h3 small{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--dim)}
+/* the ECU itself */
+.eh{--ec:#5c5c66;padding:14px 14px 12px;background:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px) 0 0/22px 100%,radial-gradient(420px 220px at 18% 30%,color-mix(in srgb,var(--ec) 20%,transparent),transparent 70%),#0a0a0d;transition:--ec .4s}
+.eh.on{--ec:#2fd36b}.eh.key{--ec:#ffb020}.eh.dead{--ec:#ff4650}.eh.run{--ec:#ff4650}.eh.odd{--ec:#3cc8ff}
+.ehs{display:flex;align-items:center;gap:9px;min-height:26px}
+.ehs i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--ec);box-shadow:0 0 12px var(--ec)}
+.eh.key .ehs i,.eh.run .ehs i,.eh.wait .ehs i{animation:bl 1.1s infinite}
+.ehs b{font-size:15.5px;font-weight:900}.ehs button{margin-left:auto}
+.ehm{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;margin:10px 0 12px}
+.ehm svg{width:112px;height:112px;display:block}
+.ecb{fill:#111116;stroke:var(--ec);stroke-width:1.6;transition:stroke .4s}.ecp{stroke:#3a3a45;stroke-width:3}.ect{fill:none;stroke:var(--ec);stroke-width:1.4;opacity:.18}
+.ecf{fill:none;stroke:var(--ec);stroke-width:1.8;stroke-dasharray:7 30;stroke-linecap:round;opacity:0}
+.eh.on .ecf,.eh.run .ecf{opacity:1;animation:ecF 1.15s linear infinite}.eh.run .ecf{animation-duration:.5s}
+@keyframes ecF{to{stroke-dashoffset:-37}}
+.ecd{fill:var(--ec);opacity:.9;transition:fill .4s}.ecx{fill:#fff;font:800 13px var(--num);letter-spacing:1px;text-anchor:middle}
+.eid small{display:block;font-size:12.5px;color:var(--dim);font-weight:700}
+.eby{display:flex;gap:5px;margin:4px 0 7px}
+.eby span{flex:0 1 46px;min-width:0;padding:6px 0;text-align:center;border:1px solid var(--line2);border-bottom:2px solid var(--ec);background:#111116;font:800 clamp(17px,5.4vw,23px)/1.1 var(--num);font-variant-numeric:tabular-nums;transition:border-color .4s}
+.eby.no span{color:var(--dim2)}
+.epn{font-size:14px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}.epn small{display:inline;color:var(--dim);font-weight:600;font-size:13px}
+.ehx{color:#c4c4ce;font-size:14px;line-height:1.55;margin:-2px 0 12px}.ehx:empty{display:none}
+.erd{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.erd div{min-width:0;padding:9px 10px;background:#0c0c10}
+.erd span{display:block;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.erd b{display:block;margin-top:1px;font:800 21px/1.2 var(--num);font-variant-numeric:tabular-nums;white-space:nowrap}.erd b small{font-size:12px;color:var(--dim);margin-left:3px;font-weight:700}
+.erd .g b{color:var(--ok)}.erd .y b{color:var(--warn)}.erd .r b{color:var(--red2)}.erd .n b{color:var(--dim2)}
+.eh.old .erd,.eh.old .eid{opacity:.55}
+/* alert under the ECU */
+#eAl:empty{display:none}
+.eal{padding:13px 14px;border-left:3px solid var(--warn);background:#1a140a;color:#ffd48a;font-size:14px;line-height:1.55}
+.eal.r{border-color:var(--red2);background:#22090c;color:#ffc4c8}.eal b{color:#fff}.eal .b{margin-top:9px}
+/* the file: one cell = one block the gauge writes */
+.efn{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.efn>div{min-width:0;flex:1}.efn b{display:block;font:800 19px/1.25 var(--num);overflow-wrap:anywhere}.efn small{color:var(--dim);font-size:13px}
+.emp{display:block;width:100%;background:#08080a;border:1px solid var(--line)}
+.eml{display:flex;flex-wrap:wrap;gap:4px 14px;margin:7px 0 10px;font-size:12.5px;color:var(--dim)}.eml i{display:inline-block;width:9px;height:9px;margin-right:5px}
+.efk{display:grid;grid-template-columns:auto 1fr;font-size:14px;border-top:1px solid var(--line)}
+.efk>*{padding:7px 0;border-bottom:1px solid #17171c}.efk span{color:var(--dim);padding-right:14px}.efk b{text-align:right;font-weight:700;overflow-wrap:anywhere}
+.efk .g{color:var(--ok)}.efk .y{color:var(--warn)}.efk .r{color:var(--red2)}
+.ego{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:16px;border:0;background:var(--red);color:#fff;font:inherit;font-size:17px;font-weight:900;cursor:pointer;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.ego::after{content:"";position:absolute;top:0;bottom:0;width:70px;left:-90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:egS 3.6s ease-in-out infinite}
+@keyframes egS{0%,55%{left:-90px}100%{left:110%}}
+.ego:disabled{background:#2a1215;color:#a08488}.ego:disabled::after{display:none}.ego:not(:disabled):active{filter:brightness(1.2)}
+.erq{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.erq span{padding:4px 10px;background:#15151a;color:var(--dim);font-size:12.5px;font-weight:700}.erq .g{background:#0f2417;color:#8ff0b3}.erq .y{background:#2a200c;color:#ffcf7a}.erq .r{background:#330d12;color:#ffa3aa}
+.els{margin:0 0 12px}.els .bt{display:flex;gap:8px;margin-top:8px}.els .bt .b{flex:1}
+/* tools */
+.etl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.etl button{display:flex;align-items:center;gap:11px;min-width:0;padding:12px;border:1px solid var(--line2);background:#111116;color:#fff;font:inherit;text-align:left;cursor:pointer;transition:border-color .2s}
+.etl button:not(:disabled):active{border-color:var(--red2);background:#1a0c0f}.etl svg{flex:none;color:var(--red2)}.etl button:disabled svg{color:inherit}
+.etl b{display:block;font-size:14.5px;line-height:1.3}.etl small{display:block;color:var(--dim);font-size:12.5px;line-height:1.35}
+.etl .sp svg{animation:flS 1s linear infinite}
+/* history */
+.elg{display:flex;flex-direction:column}.elg>div{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #17171c;font-size:14px}.elg>div:first-child{border-top:0}
+.elg i{font:800 15px var(--num);font-style:normal;text-align:center;color:var(--ok)}.elg .r i,.elg .r small{color:#ff8a92}.elg .y i{color:var(--warn)}
+.elg b{display:block;overflow-wrap:anywhere}.elg small{color:var(--dim);font-size:12.5px}.elg em{font-style:normal;color:var(--dim);font-size:12.5px;text-align:right}
+.elg>.eno{display:block;color:var(--dim)}
+/* tool window */
+#mTool .mb{padding:18px}.etw{text-align:center}.etw svg.ic{color:var(--red2);width:46px;height:46px}.etw h4{font-size:19px;margin:6px 0 4px}.etw p{color:#c4c4ce;font-size:14.5px;line-height:1.6;margin-bottom:12px}
+.etw .big{font:800 46px/1.1 var(--num);margin:4px 0}.etw .big small{font-size:15px;color:var(--dim);margin-left:6px}
+.ets{display:grid;gap:8px;margin:0 0 14px;text-align:left}.ets div{display:grid;grid-template-columns:30px 1fr;gap:11px;align-items:center;padding:11px 12px;border:1px solid var(--line);background:#0c0c10;color:var(--dim);font-size:14.5px;line-height:1.45;transition:all .3s}
+.ets i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1b1b21;font:800 14px var(--num);font-style:normal}.ets .on{border-color:var(--warn);color:#fff}.ets .on i{background:var(--warn);color:#201400}.ets .dn{color:#8ff0b3;border-color:#1d5a33}.ets .dn i{background:#123a22;color:var(--ok)}
+.etr{width:54px;height:54px;margin:8px auto 10px;border-radius:50%;border:4px solid #26262e;border-top-color:var(--red2);animation:flS .8s linear infinite}
+.eto{width:60px;height:60px;margin:6px auto 8px;border-radius:50%;display:grid;place-items:center;font:800 30px var(--num);background:#123a22;color:var(--ok)}.eto.r{background:#3d0f14;color:var(--red2)}
+.lnk{border:0;background:none;color:var(--dim);font:inherit;font-size:13.5px;text-decoration:underline;padding:10px;cursor:pointer}
+/* speed choice in the flash window */
+.flsp{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px}.flsp span{flex:none;color:var(--dim)}.flsp .seg button{padding:9px 6px;font-size:13px}
+.flmap{display:block;width:100%;margin:8px 0;border:1px solid var(--line);background:#08080a}
+#ecuDot{background:var(--red2)}
+@media(min-width:820px){.ew{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+@media(orientation:landscape) and (max-height:520px) and (min-width:640px){.ew{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:8px}.ew>div{gap:8px}.ehm svg{width:84px;height:84px}.eby span{font-size:18px;padding:4px 0}.ep{padding:11px}.flmap{height:92px!important;margin:6px 0}}
+@media(max-width:360px){.ehm svg{width:86px;height:86px}.erd b{font-size:18px}.etl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ecf,.ego::after,.ehs i,.etl .sp svg{animation:none!important}}
 </style></head><body>
 <div id="spl" aria-hidden="true"><div class="sp-in">
 <svg class="sp-g" viewBox="0 0 120 120"><defs><linearGradient id="spG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e8202c"/><stop offset="1" stop-color="#ff7a40"/></linearGradient></defs>
@@ -643,7 +719,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <header><div class="brand"><i></i><b>FEEL <em>RACING</em></b><span>Race Telemetry</span></div>
 <div class="navrow"><div class="msw" id="msw" role="tablist" aria-label="ใช้งาน หรือ ชุมชน"><button data-m="tool" class="on">🛠 ใช้งาน</button><button data-m="com">👥 ชุมชน<i class="hide" id="comBd"></i></button></div>
 <nav id="nav">
-<button data-t="dash" class="on">เกจ</button><button data-t="tune">ห้องจูน</button><button data-t="afr">เก็บ AFR<span class="rd hide" id="capDot"></span></button><button data-t="graph">กราฟ</button><button data-t="dtc">รหัสเสีย<span class="bd hide" id="dtcBd"></span></button><button data-t="set">ตั้งค่า</button>
+<button data-t="dash" class="on">เกจ</button><button data-t="tune">ห้องจูน</button><button data-t="ecu">อัดไฟล์ ECU<span class="rd hide" id="ecuDot"></span></button><button data-t="afr">เก็บ AFR<span class="rd hide" id="capDot"></span></button><button data-t="graph">กราฟ</button><button data-t="dtc">รหัสเสีย<span class="bd hide" id="dtcBd"></span></button><button data-t="set">ตั้งค่า</button>
 <button data-t="news" class="cmb">ประกาศ<span class="rd hide" id="newsBd"></span></button><button data-t="group" class="cmb">แชทกลุ่ม<span class="bd hide" id="grpBd"></span></button><button data-t="shop" class="cmb">แชทกับร้าน<span class="bd hide" id="shopBd"></span></button><button data-t="lib" class="cmb">คลังไฟล์</button><button data-t="contact" class="cmb">ติดต่อร้าน</button><button data-t="me" class="cmb">บัญชี</button>
 </nav></div>
 <div class="st"><span class="dot" id="dot"></span><span id="stt">กำลังเชื่อมต่อ</span></div><button class="hb" id="chatB" title="แชทกับร้าน" aria-label="แชทกับร้าน">💬<i class="hide" id="chatBd"></i></button></header>
@@ -673,17 +749,32 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
    <div class="sc" id="scBat"><div class="tr"><i class="f"></i></div><div class="lb"></div></div></div>
  </div>
 </div>
-<button class="dfl" id="dFl"><i>⚡</i><span><b>อัดไฟล์ลงกล่อง ECU</b><small>เลือกไฟล์ในมือถือ แล้วเกจอัดให้เอง ไม่ต้องกดที่จอเกจ</small></span><em>›</em></button>
 <div class="strip">
  <div class="sm" style="--c:#a070ff"><div class="k">IGN · จุดระเบิด</div><div class="v"><span id="vIgn">--</span><span class="u">°</span></div></div>
  <div class="sm" style="--c:#5aa0ff"><div class="k">INJ · หัวฉีด</div><div class="v"><span id="vInj">--</span><span class="u">ms</span></div></div>
  <div class="sm" style="--c:#ffffff"><div class="k">SPEED · ความเร็ว</div><div class="v"><span id="vSpd">--</span><span class="u">km/h</span></div></div>
  <div class="sm" style="--c:#ff4650"><div class="k">TOP · สูงสุด</div><div class="v"><span id="vTop">--</span><span class="u">km/h</span></div></div>
  <div class="sm" style="--c:#2fd36b"><div class="k">DATA · รับข้อมูล</div><div class="v"><span id="vHz">--</span><span class="u">/s</span></div></div>
- <div class="sm" style="--c:#8a8a96"><div class="k">ECM ID</div><div class="v" id="vId" style="font-size:15px;padding-top:4px">-</div></div>
 </div>
 </section>
 
+<!-- ================= ECU FILE: everything about the ECU + flashing (the gauge tab shows live values only) ================= -->
+<section id="ecu"><div class="ew"><div>
+ <div class="ep eh wait" id="eH">
+  <div class="ehs" aria-live="polite"><i></i><b id="eSt"></b><button class="b s hide" id="eBtn"></button></div>
+  <div class="ehm">
+   <svg viewBox="0 0 120 120" aria-hidden="true"><g id="eTr"></g><rect class="ecb" x="30" y="30" width="60" height="60" rx="5"/><circle class="ecd" cx="39" cy="39" r="2.6"/><text class="ecx" x="60" y="65">ECU</text></svg>
+   <div class="eid"><small>ไอดี ECM</small><div class="eby no" id="eId"></div><div class="epn" id="ePn"></div></div>
+  </div>
+  <div class="ehx" id="eHx"></div>
+  <div class="erd" id="eRd"></div>
+ </div>
+ <div id="eAl"></div>
+ <div class="ep"><h3>เครื่องมือกล่อง <small id="eTm"></small></h3><div class="etl" id="eTl"></div></div>
+</div><div>
+ <div class="ep"><h3>ไฟล์ที่จะอัด</h3><div id="eF"></div></div>
+ <div class="ep"><h3>ประวัติการอัด <small>เกจจำไว้ 8 ครั้งล่าสุด</small></h3><div class="elg" id="eLg"></div></div>
+</div></div></section>
 <!-- ================= TUNE ROOM ================= -->
 <section id="tune">
 <div class="tbar">
@@ -996,6 +1087,8 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 </div></div>
 <button id="flPl"><i></i><span id="flPt">กำลังอัดไฟล์</span><b id="flPp"></b></button>
 
+<!-- ECU tools: explain, hold 2 s, answer -->
+<div class="mod" id="mTool" role="dialog" aria-label="เครื่องมือกล่อง"><div class="mb"><div class="etw" id="eTw"></div></div></div>
 <!-- app: chat with the shop (Firebase chats/{uid}) -->
 <div class="mod" id="mChat"><div class="mb">
  <div class="mh2">💬 แชทกับร้าน FEEL RACING<button class="b s" data-close>✕</button></div>
@@ -1072,7 +1165,7 @@ function showTab(t){
  document.body.classList.toggle('cmode',cm);$$('#msw button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='com')===cm));if(cm)lastCom=t;else lastTool=t;
  tab=t;$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('section').forEach(s=>s.classList.toggle('on',s.id===t));
  $('#main').classList.toggle('wide',t==='tune'||t==='afr');document.documentElement.classList.toggle('lock',t==='tune'||t==='afr');scrollTo(0,0);fit();popOff();$('#kp').classList.remove('on');
- linkShow();if(t==='set')loadCfg();if(t==='tune'){tuneShow();requestAnimationFrame(()=>TZ.after());}if(t==='afr')aDraw();if(t==='graph')gDraw();if(t==='dash')showLive();if(t==='dtc'||t==='dash')status();
+ linkShow();if(t==='set')loadCfg();if(t==='tune'){tuneShow();requestAnimationFrame(()=>TZ.after());}if(t==='afr')aDraw();if(t==='ecu')ecuShow();if(t==='graph')gDraw();if(t==='dash')showLive();if(t==='dtc'||t==='dash')status();
  if(cm)comTab(t);
 }
 $$('#nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
@@ -1111,7 +1204,7 @@ setInterval(()=>{const now=Date.now();if(tab==='dash'||tab==='graph'||tab==='tun
 let stBusy=false;
 async function status(){
  if(stBusy||!LINK||FL.job)return;stBusy=true;
- try{const s=await getJ('/api/st');ecmSeen(s.ecm);setTxt('#vId',s.ecm||'-');setTxt('#dtcEcm',s.ecm?'ECM '+s.ecm:'');dtcShow(s.dtc,s.codes);}catch(e){}
+ try{const s=await getJ('/api/st');ecmSeen(s.ecm);setTxt('#dtcEcm',s.ecm?'ECM '+s.ecm:'');dtcShow(s.dtc,s.codes);}catch(e){}
  stBusy=false;
 }
 setInterval(()=>{if(tab==='dash'||tab==='dtc')status();},1500);
@@ -2908,14 +3001,14 @@ $('#libBody').onclick=e=>{
    pick a file → it goes onto the gauge's SD → the gauge opens its own flash page and checks the file → hold 2 s →
    the gauge flashes ALONE from its SD; this window only shows how far it is, so the phone may be closed at any time.
    Gauge: POST /api/flash a=open|go|cancel|close, GET = status. The file is named by its CRC in every step. */
-const FL={on:false,step:'',n:'',src:'app',data:null,crc:'',st:null,job:false,miss:0,pb:false,tk:0,risk:false,err:null,show:0,tgt:0,w0:null,raf:0,wl:null};
+const FL={slow:!!load('flSlow',false),on:false,step:'',n:'',src:'app',data:null,crc:'',st:null,job:false,miss:0,pb:false,tk:0,risk:false,err:null,show:0,tgt:0,w0:null,raf:0,wl:null};
 const flHex=b=>((fwCrc(b)^0xFFFFFFFF)>>>0).toString(16).toUpperCase().padStart(8,'0');
 const flCalm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
-const FL_RES={2:'ไม่พบกล่อง ECU หรือกล่องไม่ตอบ',3:'ขอสิทธิ์จากกล่องไม่สำเร็จ',4:'กล่องไม่ยอมรับไฟล์นี้ (ไฟล์อาจไม่ตรงรุ่น)',5:'ลบข้อมูลเดิมในกล่องไม่สำเร็จ',6:'กล่องหยุดตอบระหว่างเขียน',7:'กล่องปฏิเสธข้อมูล',8:'เขียนครบแล้ว แต่กล่องไม่ส่งผลตรวจสอบ',9:'ผลตรวจสอบไม่ผ่าน',10:'อ่านไฟล์จาก SD ไม่ได้',11:'ไฟล์ใน SD ถูกเปลี่ยนระหว่างทำงาน',12:'ยกเลิกแล้ว กล่องไม่ถูกแตะต้อง'};
+const FL_RES={2:'ไม่พบกล่อง ECU หรือกล่องไม่ตอบ',3:'ขอสิทธิ์จากกล่องไม่สำเร็จ',4:'กล่องไม่ยอมรับไฟล์นี้ (ไฟล์อาจไม่ตรงรุ่น)',5:'ลบข้อมูลเดิมในกล่องไม่สำเร็จ',6:'กล่องหยุดตอบระหว่างเขียน',7:'กล่องปฏิเสธข้อมูล',8:'เขียนครบแล้ว แต่กล่องไม่ส่งผลตรวจสอบ',9:'ผลตรวจสอบไม่ผ่าน',10:'อ่านไฟล์จาก SD ไม่ได้',11:'ไฟล์ใน SD ถูกเปลี่ยนระหว่างทำงาน',12:'ยกเลิกแล้ว กล่องไม่ถูกแตะต้อง',255:'เกจดับระหว่างอัด (กุญแจถูกปิด หรือไฟหลุด)'};
 const FL_BLK={engine:['ดับเครื่องก่อน','เปิดกุญแจค้างไว้ แต่ห้ามสตาร์ท'],batt:['แบตเตอรี่ต่ำเกินไป','ชาร์จหรือต่อเครื่องชาร์จก่อน'],nokey:['ไฟล์นี้ไม่มีรหัสสำหรับอัด','ใช้ไฟล์เต็มจากกล่องจริง'],nocks:['หา checksum ในไฟล์ไม่เจอ','ไฟล์อาจไม่สมบูรณ์'],bad:['ชนิดไฟล์ไม่รองรับ','เกจอัดได้เฉพาะกล่อง Shindengen'],read:['เกจอ่านไฟล์ไม่ได้','ลองส่งไฟล์ใหม่']};
 
 function flWin(on){FL.on=on;mod('#mFlash',on);flPill();if(on)flRun();}
-function flPill(){const j=FL.job||(!LINK&&flJobNow());$('#flPl').classList.toggle('on',!!j&&!FL.on);
+function flPill(){$('#ecuDot').classList.toggle('hide',!(FL.job||(!LINK&&flJobNow())));ecuDraw();const j=FL.job||(!LINK&&flJobNow());$('#flPl').classList.toggle('on',!!j&&!FL.on);
  if(j){$('#flPt').textContent=LINK?'กำลังอัดไฟล์ลงกล่อง':'อัดไฟล์อยู่ — ต่อ Wi-Fi เกจเพื่อดูสถานะ';$('#flPp').textContent=LINK&&FL.st?Math.round(FL.st.pm/10||0)+'%':'';}}
 function flJobNow(){const j=load('flJob',null);return j&&Date.now()-j.at<30*60000?j:null;}
 // start: no name = choose a file first
@@ -2961,7 +3054,7 @@ async function flGo(){
  }catch(e){if(!gone()){if(LINK)flStop('ส่งไฟล์ไม่สำเร็จ',e.message||'การเชื่อมต่อหลุด',true);else flStep('link');}}}
 // held for 2 s: the gauge starts; from here on it does not need the phone
 async function flFire(){
- const j=await postJ('/api/flash',{a:'go',c:FL.crc});
+ const j=await postJ('/api/flash',{a:'go',c:FL.crc,s:FL.slow?1:0,t:Math.floor(Date.now()/1000)});
  if(j.ok){store('flJob',{n:FL.n,crc:FL.crc,at:Date.now()});flResume(j);return;}
  const c=['closed','file','block'].includes(j.msg);
  if(!c){try{const s=await getJ('/api/flash');if(s.st==='run'||s.st==='done'){store('flJob',{n:FL.n,crc:FL.crc,at:Date.now()});flResume(s);return;}}catch(e){}if(!LINK){store('flJob',{n:FL.n,crc:FL.crc,at:Date.now()});flStep('link');return;}}
@@ -2981,7 +3074,8 @@ function flTake(j){
   if(j.st==='idle')return flStop('หน้าอัดไฟล์ที่เกจถูกปิด','ยังไม่มีอะไรถูกอัด',true);
   FL.st=j;if(j.st==='run'||j.st==='done')return flResume(j);flUpd();return;}
  if(FL.step!=='run')return;
- if(j.st==='idle'||j.st==='check'){localStorage.removeItem('flJob');FL.job=false;flStep('gone');flWin(true);return;}
+ if(j.st==='idle'||j.st==='check'){localStorage.removeItem('flJob');FL.job=false;flGone();return;}
+ if(!FL.data&&j.crc&&FL.dq!==j.crc){FL.dq=j.crc;fsGet('/MAPS',j.f||FL.n).then(d=>{d=new Uint8Array(d);if(FL.step==='run'&&!FL.data&&flHex(d)===j.crc){FL.data=d;flStep('run');}}).catch(()=>{});}
  FL.st=j;FL.tgt=j.pm/10;if(j.f&&j.f!==FL.n){FL.n=j.f;$('#flF').textContent=j.f;}
  if(j.st==='done'){localStorage.removeItem('flJob');FL.tgt=j.res===1?100:FL.tgt;
   if(navigator.vibrate)try{navigator.vibrate(j.res===1?[60,60,120]:[300]);}catch(e){}
@@ -2992,16 +3086,20 @@ function flLink(c){
  if(LINK){
   if(c&&c.flr){if(FL.step!=='ok'&&FL.step!=='bad')flResume(null);return;}
   if(FL.step==='run'){flPoll();return;}
-  if(flJobNow()){localStorage.removeItem('flJob');flStep('gone');flWin(true);return;}
+  const jn=flJobNow();if(jn){localStorage.removeItem('flJob');FL.n=jn.n;FL.crc=jn.crc;flGone();return;}
   if(FL.on&&FL.step==='link')flGo();
  }else if(FL.step==='send'||FL.step==='check'){FL.tk++;flStep('link');}
  else if(FL.step==='run')flUpd();
  flPill();}
+async function flGone(){
+ try{if(+cfg.fl>=2){const l=((await getJ('/api/ecu')).log||[])[0];
+  if(l&&l.c===FL.crc){FL.st={res:l.r,er:l.e,t:l.d,sl:l.s,f:l.f};FL.n=l.f;flStep(l.r===1?'ok':'bad');flWin(true);return;}}}catch(e){}
+ flStep('gone');flWin(true);}
 async function flClose(){ // the result was read: the gauge goes back to its gauge page
  const s=FL.step;FL.tk++;flWin(false);
  if(s==='ok'||s==='bad'||s==='check'||(s==='stop'&&cfg.fl&&FL.n)){if(LINK)await postJ('/api/flash',{a:'close'});FL.step='';}
  else if(s!=='run')FL.step='';
- flPill();}
+ flPill();if(tab==='ecu')ecuShow();}
 
 /* ---- what the window shows */
 function flStep(s){
@@ -3018,12 +3116,12 @@ function flStep(s){
  if(s==='pick')h='<div class="flw1"><div class="flt">เลือกไฟล์ที่จะอัด</div><div class="fls">ไฟล์จะถูกส่งเข้าเกจก่อน แล้วเกจอัดลงกล่องเอง</div><div class="list fls1" id="flLs"></div></div>';
  else if(s==='link')h='<div class="flw1"><div class="flt">กำลังรอเกจ...</div><ol class="wzl" style="margin-top:14px"><li>เปิดกุญแจรถ ให้เกจติด (ยังไม่ต้องสตาร์ท)</li><li>มือถือต่อ Wi-Fi ของเกจ <span class="wzc">'+esc(cfg.ssid||'FeelRacing')+'</span></li><li>กลับมาหน้านี้ แอปส่งไฟล์ให้เองทันทีที่เจอเกจ</li></ol><div class="fla"><button class="b" data-fl="how">วิธีเชื่อมต่อ</button></div></div>';
  else if(s==='send')h=ring()+'<div class="flt">กำลังส่งไฟล์เข้าเกจ</div><div class="fls">อยู่ใกล้เกจไว้ก่อน ใช้เวลาไม่กี่วินาที</div>';
- else if(s==='check')h='<div class="flw1"><div class="flt">ไฟล์อยู่ในเกจแล้ว พร้อมอัด</div><div class="flq" id="flQ"></div><label class="flrk hide" id="flR"><input type="checkbox" id="flRc"><span id="flRt"></span></label><button class="flH" id="flH" disabled><i></i><span id="flHt">กดค้าง 2 วินาที เพื่ออัด</span></button><div class="fls" style="font-size:13px">เริ่มแล้วห้ามปิดกุญแจรถจนกว่าจะเสร็จ (ประมาณ 5 นาที)</div></div>';
- else if(s==='run')h='<div class="flrun">'+ring()+'<div class="flw1"><div class="flt" id="flTt" aria-live="polite"></div><div class="flg" id="flG"><div><b>INIT</b>เตรียม</div><div><b>ERASE</b>ลบของเดิม</div><div><b>WRITE</b>เขียน</div><div><b>VERIFY</b>ตรวจสอบ</div></div><div class="flc" id="flC" aria-hidden="true">'+'<i></i>'.repeat(96)+'</div><div class="flv"><div><b id="flV1">0:00</b><span>ผ่านไป</span></div><div><b id="flV2">-</b><span>เหลือประมาณ</span></div><div><b id="flV3">-</b><span>เขียนแล้ว</span></div></div><div class="flk" id="flK"></div><div class="fla hide" id="flCn"><button class="b o" data-fl="cancel">ยกเลิก (กล่องยังไม่ถูกแตะ)</button></div></div></div>';
+ else if(s==='check')h='<div class="flw1"><div class="flt">ไฟล์อยู่ในเกจแล้ว พร้อมอัด</div><div class="flq" id="flQ"></div><label class="flrk hide" id="flR"><input type="checkbox" id="flRc"><span id="flRt"></span></label>'+(+cfg.fl>=2?'<div class="flsp"><span>การเขียน</span><div class="seg" id="flSp"><button data-fl="fast">เขียนไว</button><button data-fl="slow">แบบชัวร์</button></div></div>':'')+'<button class="flH" id="flH" disabled><i></i><span id="flHt">กดค้าง 2 วินาที เพื่ออัด</span></button><div class="fls" style="font-size:13px" id="flTm"></div></div>';
+ else if(s==='run')h='<div class="flrun">'+ring()+'<div class="flw1"><div class="flt" id="flTt" aria-live="polite"></div><div class="flg" id="flG"><div><b>INIT</b>เตรียม</div><div><b>ERASE</b>ลบของเดิม</div><div><b>WRITE</b>เขียน</div><div><b>VERIFY</b>ตรวจสอบ</div></div>'+(FL.data?'<canvas class="flmap" id="flMp" aria-hidden="true"></canvas>':'')+'<div class="flc'+(FL.data?' hide':'')+'" id="flC" aria-hidden="true">'+'<i></i>'.repeat(96)+'</div><div class="flv"><div><b id="flV1">0:00</b><span>ผ่านไป</span></div><div><b id="flV2">-</b><span>เหลือประมาณ</span></div><div><b id="flV3">-</b><span>เขียนแล้ว</span></div></div><div class="flk" id="flK"></div><div class="fla hide" id="flCn"><button class="b o" data-fl="cancel">ยกเลิก (กล่องยังไม่ถูกแตะ)</button></div></div></div>';
  else if(s==='ok'){const t=FL.st.t||0;h='<div class="flrun">'+ring('g','<path class="ck" d="M82 122l27 27 50-56"/>',true)+'<div><div class="flt">อัดสำเร็จ</div><div class="fls">'+esc(FL.n)+' อยู่ในกล่องแล้ว ใช้เวลา '+flMs(t)+'</div><div class="flw1"><div class="flk g"><b>ปิดกุญแจรถ แล้วสตาร์ทใหม่</b> เพื่อเริ่มใช้ไฟล์นี้</div><div class="fla"><button class="b r" data-fl="done">เสร็จสิ้น</button></div></div></div></div>';}
  else if(s==='bad'){const j=FL.st||{},e=!!j.er,c=j.res===12;
   h='<div class="flrun">'+ring(c?'y':'','<path class="ck" d="'+(c?'M120 78v52M120 158v1':'M92 92l56 56M148 92l-56 56')+'"/>',true)+'<div><div class="flt">'+(c?'ยกเลิกแล้ว':e?'อัดไม่สำเร็จ ห้ามสตาร์ทรถ':'อัดไม่สำเร็จ กล่องยังเหมือนเดิม')+'</div><div class="fls">'+esc(FL_RES[j.res]||'ไม่ทราบสาเหตุ')+'</div><div class="flw1">'+
-   (c?'':e?'<div class="flk r"><b>ข้อมูลเดิมในกล่องถูกลบไปแล้ว</b> ปิดกุญแจ เปิดใหม่ แล้วกดอัดซ้ำทันที กล่องกู้คืนได้</div>':'<div class="flk y">ปิดกุญแจ รอสักครู่ เปิดใหม่ แล้วลองอีกครั้ง</div>')+
+   (c?'':e?'<div class="flk r"><b>ข้อมูลเดิมในกล่องถูกลบไปแล้ว</b> ปิดกุญแจ เปิดใหม่ แล้วกดอัดซ้ำทันที กล่องกู้คืนได้'+(+cfg.fl>=2&&!j.sl&&j.res<10?' รอบหน้าแอปจะเลือกแบบชัวร์ให้':'')+'</div>':'<div class="flk y">ปิดกุญแจ รอสักครู่ เปิดใหม่ แล้วลองอีกครั้ง</div>')+
    '<div class="fla"><button class="b" data-fl="done">ปิด</button><button class="b r" data-fl="again">อัดอีกครั้ง</button></div></div></div></div>';}
  else if(s==='gone')h='<div class="flw1"><div class="flt">เกจไม่มีงานอัดค้างอยู่แล้ว</div><div class="flk y">ถ้าที่จอเกจขึ้น <b>แฟลชสำเร็จ</b> และมีคนกดปิดไป แปลว่าเสร็จแล้ว<br>ถ้าเกจดับระหว่างอัด <b>ห้ามสตาร์ทรถ</b> ให้อัดไฟล์ซ้ำทันที</div><div class="fla"><button class="b" data-fl="done">ปิด</button><button class="b r" data-fl="again">อัดอีกครั้ง</button></div></div>';
  else if(s==='stop'){const e=FL.err||{t:'ทำต่อไม่ได้',s:''};h='<div class="flw1"><div class="flt">'+esc(e.t)+'</div><div class="fls">'+esc(e.s||'')+'</div><div class="fla"><button class="b" data-fl="pick">เลือกไฟล์อื่น</button>'+(e.upd?'<button class="b r" data-fl="upd">ไปหน้าอัปเดต</button>':e.retry?'<button class="b r" data-fl="again">ลองใหม่</button>':'')+'</div></div>';}
@@ -3039,12 +3137,15 @@ function flUpd(){
   const b=FL_BLK[j.block],row=(c,t,v)=>'<div class="'+c+'"><i>'+(c==='k'?'✓':c==='r'?'✕':'!')+'</i><span>'+t+'</span><small>'+v+'</small></div>';
   const fileBad=b&&!['engine','batt'].includes(j.block);
   let h=row(fileBad?'r':'k','ไฟล์ในเกจ',fileBad?b[0]:esc(j.type||'')+' · '+kb(j.size||0));
-  h+=j.link?row('k','กล่อง ECU','ต่ออยู่ · '+esc(j.ecm||'-')):row('y','กล่อง ECU','ยังไม่เจอ — เปิดกุญแจรถ');
+  h+=j.link?row('k','กล่อง ECU',esc((ecuPart(j.ecm)||{}).p||j.ecm||'ต่ออยู่')):j.rsc===2?row('k','กล่อง ECU','โหมดกู้ พร้อมรับไฟล์'):row('y','กล่อง ECU','ยังไม่เจอ — เปิดกุญแจรถ');
+  $$('#flSp button').forEach(x=>x.classList.toggle('on',(x.dataset.fl==='slow')===FL.slow));
+  $('#flTm').textContent='เริ่มแล้วห้ามปิดกุญแจรถจนกว่าจะเสร็จ (ประมาณ '+(FL.slow?'9':'5')+' นาที)'+(FL.slow?' แบบชัวร์ให้เวลากล่องมากขึ้น เหมาะกับสายยาวหรือเคยอัดไม่ผ่าน':'');
   h+=!j.link||!j.known?row('y','ไฟล์ตรงกับรถ','ตรวจไม่ได้'):j.match?row('k','ไฟล์ตรงกับรถ','ตรงกัน'):row('r','ไฟล์ตรงกับรถ','รหัสกล่องไม่ตรงกับไฟล์');
+  if(j.co)h+=row('k','Checksum',j.co===j.cn?'ถูกต้อง':'เกจแก้ให้ตอนเขียน');
   if(j.link){h+=row(j.block==='batt'?'r':'k','แบตเตอรี่',j.batt!=null?j.batt.toFixed(1)+' V':'-')+row(j.block==='engine'?'r':'k','เครื่องยนต์',j.block==='engine'?'ติดอยู่ — ดับก่อน':'ดับอยู่');}
   if($('#flQ').innerHTML!==h)$('#flQ').innerHTML=h;
   const risk=!b&&(!j.link||!j.known||!j.match);$('#flR').classList.toggle('hide',!risk);
-  $('#flRt').textContent=!j.link?'กล่องยังไม่ตอบ อัดแบบกู้กล่อง ฉันแน่ใจว่าไฟล์นี้เป็นของรถคันนี้':!j.known?'เกจอ่านรหัสกล่องไม่ได้ ฉันแน่ใจว่าไฟล์นี้เป็นของรถคันนี้':'รหัสกล่องไม่ตรงกับไฟล์ อัดผิดรุ่นรถอาจสตาร์ทไม่ติด ฉันตรวจแล้วและยืนยันจะอัด';
+  $('#flRt').textContent=!j.link?(j.rsc===2?'กล่องไม่มีโปรแกรมแล้ว เกจเทียบรุ่นให้ไม่ได้ ฉันแน่ใจว่าไฟล์นี้เป็นของรถคันนี้':'กล่องยังไม่ตอบ อัดแบบกู้กล่อง ฉันแน่ใจว่าไฟล์นี้เป็นของรถคันนี้'):!j.known?'เกจอ่านรหัสกล่องไม่ได้ ฉันแน่ใจว่าไฟล์นี้เป็นของรถคันนี้':'รหัสกล่องไม่ตรงกับไฟล์ อัดผิดรุ่นรถอาจสตาร์ทไม่ติด ฉันตรวจแล้วและยืนยันจะอัด';
   $('#flH').disabled=!!b||(risk&&!$('#flRc').checked);
   $('#flHt').textContent=b?b[0]+' — '+b[1]:'กดค้าง 2 วินาที เพื่ออัด';}
  if(FL.step==='run'&&$('#flTt')){
@@ -3053,6 +3154,7 @@ function flUpd(){
   $('#flSb').textContent=LINK?['เตรียมกล่อง','ลบของเดิม','กำลังเขียน','ตรวจสอบ','เสร็จ'][s]:'รอสัญญาณเกจ';
   $$('#flG div').forEach((e,i)=>{e.className=i<s?'dn':i===s?'on':'';});
   const n=Math.floor(w*96);$$('#flC i').forEach((e,i)=>{e.className=s===0?'':s===1?'e':s>=3?'v':i<n?'w':i===n?'h':'e';});
+  if($('#flMp')){if(FL.mi!==FL.data){FL.mi=FL.data;FL.ms=shInfo(FL.data).start;}ecuMap($('#flMp'),FL.data,FL.ms,s,j.bd||0);}
   if(s===2&&!FL.w0&&j.bd)FL.w0={t:j.t,b:j.bd};
   const f=FL.w0,rate=f&&j.bd>f.b&&j.t>f.t?(j.bd-f.b)/(j.t-f.t):0;
   $('#flV1').textContent=flMs(j.t||0);$('#flV2').textContent=s>=3?'0:10':rate&&j.t-f.t>=4?flMs((j.bt-j.bd)/rate+8):'-';
@@ -3091,18 +3193,539 @@ $('#mFlash').addEventListener('click',e=>{
  else if(a==='done')flClose();
  else if(a==='pick'){if(LINK)postJ('/api/flash',{a:'close'});flOpen();}
  else if(a==='upd'){flWin(false);FL.step='';showTab('set');setTimeout(()=>{const c=$('#fwWifi');if(c)c.scrollIntoView({block:'center'});},200);}
- else if(a==='again'){const n=FL.n,s=FL.src;b.disabled=true;(LINK&&(FL.step==='bad')?postJ('/api/flash',{a:'close'}):Promise.resolve()).then(()=>{FL.step='';flOpen(n,s);});}
+ else if(a==='again'){const n=FL.n,s=FL.src;b.disabled=true;if(FL.step==='bad'&&FL.st&&[5,6,7,8,9].includes(FL.st.res))FL.slow=true;(LINK&&(FL.step==='bad')?postJ('/api/flash',{a:'close'}):Promise.resolve()).then(()=>{FL.step='';flOpen(n,s);});}
+ else if(a==='fast'||a==='slow'){FL.slow=a==='slow';store('flSlow',FL.slow);flUpd();}
  else if(a==='cancel'){b.disabled=true;postJ('/api/flash',{a:'cancel'}).then(j=>{b.disabled=false;if(!j.ok)tMsg('ยกเลิกไม่ทันแล้ว — ปล่อยให้อัดจนเสร็จ','warn');});}
 });
 $('#flX').onclick=()=>{if(FL.step==='run')flWin(false);else flClose();};
 $('#flPl').onclick=()=>{if(FL.step!=='run'){FL.n=(flJobNow()||{}).n||FL.n;FL.st=FL.st||{};flStep('run');}flWin(true);linkTry();};
-$('#dFl').onclick=()=>flOpen();
 setInterval(flPoll,700);flPill();
 
 /* ---- start: the gate decides at once from what this phone remembers; Firebase loads right away */
 acShow();newsShow();ctShow();gateSync();
 fbInit().catch(()=>{fbFail=true;gateSync();});
 setTimeout(fwLoad,1500);
+/* ================= อัดไฟล์ ECU tab (gauge FW 6.2: GET/POST /api/ecu) =================
+   Same information and commands as the shop's Honda flash program: ECM ID, part number, flash count, line state, where the
+   file is written, checksum; clear codes, reset ECM, clear the flash count. The gauge tab shows live values only. */
+// ECM ID → K(eihin) / S(hindengen), part number (~ = 38770-, ^ = 30400-) | model
+const ECUS=(()=>{const m=new Map();`0100020202K~MEE-612
+0100020203K~MEE-613
+0100020302K~MEE-622
+01000F0102K~MEL-643
+01000F0202K~MEL-613
+01000F0302K~MEL-622
+01001A0101K~MEL-D01
+01001B0101K~MEE-D01
+01001B0301K~MEE-F02
+01001B0401K~MEE-A02
+01002B0101K~MEL-D21
+01002B0301K~MEL-F21
+01002B0401K~MEL-A21
+01002B0402K~MEL-A22
+01002B0502K~MEL-L22
+0100300101K~MFA-D03
+0100330103K~MFJ-D04
+0100330171K~N1A-D00
+0100330302K~MFJ-F03
+0100390101K~MFG-D02
+0100450103K~KTW-903
+01004C0601K~MFM-702
+01004C0701K~MFM-651
+0100530101K~KTW-B02
+01005E0103K~MFL-644
+01005E0301K~MFL-622
+01005E0401K~MFL-671
+01005E0503K~MFL-773
+01005E0601K~MFL-702
+01005EFD74K~NLR-B31
+01006A0101K~MFN-D01
+01006A0301K~MFN-F01
+01006B0801K~GFM-601
+01006D1101K~GGE-941
+01007B0101K~MFR-642
+01007C0102K~MFJ-D42
+01008F0101K~MFT-642
+01009C0101K~MEW-D41
+0100AA0301K~MGE-623
+0100B00102K~MFL-761
+0100B00301K~MFL-741
+0100B00401K~MFL-691
+0100B00501K~MFL-861
+0100B00601K~MFL-J41
+0100B00801K~MFL-871
+0100B41101K~GGE-901
+0100B70101K~MFL-D21
+0100B70301K~MFL-F21
+0100B70401K~MFL-A21
+0100B70501K~MFL-L21
+0100B70601K~MFL-J21
+0100B80502K~KYJ-922
+0100B80F01K~KYJ-971
+0100C50D02K~KPP-T03
+0100C60102K~KTY-H52
+0100CE0D01K~KWW-642
+0100CE0D02K~KWW-643
+0100E00101K~MGM-D11
+0100E80F02K~KYZ-713
+0100ED0101K~MGF-D12
+0100F30101K~MGP-D01
+0100F30301K~MGP-F01
+0100F30401K~MGP-A01
+0100F30501K~MGP-L01
+0100F30601K~MGP-J01
+0100F91103K~KVG-V42
+0100FA1001K~KPP-N02
+0100FB0E02K~KYZ-T03
+0100FC0101K~MGH-641
+0101021101K~KZL-E12
+0101030101K~MGE-D01
+0101030301K~MGE-F11
+0101080801K~KVK-B31
+01010C1101K~KYZ-V21
+0101110F01K~KPP-602
+0101190101K~MGE-D41
+01011A0503K~KZZ-914
+01011A0D01K~KZZ-902
+01011B0F02K~K15-903
+01011E0F01K~KZL-C31
+0101200F01K~K18-902
+0101220801K~MCG-602
+0101230F01S^KZRA-601|VARIO 125 OLD (2011-2012)
+0101250101K~MGZ-D02
+0101250501K~MGZ-A03
+0101250701K~MGZ-U02
+0101250B01K~MGZ-C02
+0101250B02K~MGZ-C03
+01012F1101S^K12A-901|LEAD 125 (2013-2015)
+01012F1102S^K12A-903|LEAD 125 (2013-2015)
+01012F1103S^K12A-903|LEAD 125 (2013-2015)
+0101310802K~KWT-703
+0101320671K~KYJ-R11
+0101340F01K~K25-901
+0101350101K~K26-931
+0101350501K~K26-911
+0101350D01K~K26-901
+0101390102K~MGC-D32
+0101411101S^K27-V01
+0101411102S^K27A-V01|AIR BLADE 125 (2013-2015)
+0101420101K~MJC-D01
+0101420171K~N1A-D11
+0101420401K~MJC-A01
+0101461101S^K29A-901|SH MODE 125 (2013-2015)
+0101461102S^K29A-902|SH MODE 125 (2013-2015)
+0101461103S^K29A-903|SH MODE 125 (2013-2015)
+01014E0401K~MJE-A02
+01014E0D03K~MJE-T15
+01014E1201K~MJE-G12
+01015B0D01K~KZZ-A22
+01015F1101K~KYZ-V71
+0101610D01K~K03-T61
+0101690F01S^KZRJ-B11|VARIO 125 OLD (2012-2013)
+0101700F01K~KYE-942
+0101730F01S^KZRA-651|VARIO 125 OLD (2012-2013)
+0101740101K~K33-D02
+0101790101K~K33-D22
+0101790F02K~K33-N03
+0101820101K~MJL-Y11
+0101830101K~MGP-D62
+0101830302K~MGP-F63
+0101830401K~MGP-A92
+0101830D01K~MGP-T42
+0101870F02K~K03-N32
+0101880D01K~K03-H01
+01018B0F01K~K41-N01
+0101990D01S^K36F-T01|PCX150 2014-2015
+01019C0101K~MJE-D41
+01019C0D02K~MJE-T52
+01019C1201K~MJE-G52
+0101A10F01K~K46-N01
+0101AB1101S^K27-V51
+0101AB1102S^K27-V52
+0101AB1103S^K27G-V51|AIR BLADE 125 (2013-2015)
+0101AE0F01S^KZRM-B31|VARIO 125 OLD (2013-2014)
+0101B10F01K~K45-N01
+0101B30D01K~KYZ-T41
+0101B80103K~K53-D03
+0101BA0D01K~KZV-A61
+0101BE0F01S^KZRM-B21|VARIO 125 OLD (2013-2014)
+0101C40F01S^K59A-A11|VARIO 150 LED ISS
+0101C50F01S^K60K-B11|VARIO 125 ISS
+0101C90F01K~K56-N01
+0101CA0F01K~K56-N11
+0101CB1101K~K56-V01
+0101CD1801K~K56-M01
+0101D00D01S^K60F-T01|Click125 2014-2015
+0101D30F01S^K25G-611|BEAT 110 ESP ISS (2017-2019)
+0101D40F01S^K25G-601|BEAT 110 ESP NON ISS (2015-2016)
+0101DA0F01K~K15-921
+0101DD0D01K~MJW-T11
+0101DD0F01K~MJW-N11
+0101DE0101K~MJW-D91
+0101DE0F01K~MJW-961
+0101E20F01S^K60A-B01|VARIO 125 NON ISS
+0101E40601K~K64-J01
+0101E40F03K~K64-N04
+0101E40F11K~K64-N01
+0101F20101K~MJW-D51
+0101F20801K~MJW-B41
+0101F20F01K~MJW-N41
+0101F30F01K~K18-941
+0101F80F01K^K46-N31
+0101FA0F01K^K46-N21
+0101FF0D01S^K20J-T21|Zoomer-X 2015-2017
+0102040F01K~K45-N42
+0102101011K~MJE-S11
+0102130501K~K26-B13
+0102130D01K~K26-B02
+0102170A01S^K36J-N11|PCX 150 (2017)
+0102180D01S^K36S-T31|PCX150 2016-2017
+0102180F01S^K50A-T02|PCX 150 Thailand (2015)
+0102320F01K~K84-901
+0102360101K~KZZ-J81
+0102360D01K~KZZ-J01
+0102360F01K~KZZ-L41
+0102410F01S^K81A-N12|BEAT STREET (2017-2019)
+0102420F01S^K81A-N02|BEAT STREET (2017-2019)
+0102450F01S^K59F-A01|VARIO 150 KEYLESS
+0102460F01S^K60K-B31|VARIO 125 ISS
+0102470F01S^K60K-B21|VARIO 125 NON ISS
+0102480401K~MKF-A22
+0102490101K~MKF-D43
+0102490501K~MKF-L13
+0102490E01K~MKF-H11
+0102560101K~MJP-DA1
+0102570501K~K26-C31
+0102580D01K~K73-T32
+01025A0D01K~K87-T52
+01025C0F01K~MKG-N52
+0102681101K~G90-V02
+0102780D01K~MJW-???
+0102780F01K~MJW-NM1
+01027D0101K~MJE-BB1
+01027D0701K~MJE-VB1
+01027D0D01K~MJE-TB1
+01027D0E02K~MJE-HB3
+01027F0F01K^K93-N01
+0102810D01K^K93-T01
+0102850101K~MKF-D72
+0102850111K~MKFA-D72
+01028501FFK~NLS-000
+0102890101K~K95-A41
+0102970701S^K97A-U01|PCX 150 Thailand (2019)
+0102990D01S^K97F-T|PCX150 2017-2019
+01029E1801K~K76-M02
+0102A00D01K~K94-T02
+0102A10101K~K98-E02
+0102A22101K~K0A-R11
+0102A40101K~MKK-D02
+0102AD1801K~K73-M41
+0102B10101K~K53-DB2
+0102B50D01K~K76-T62
+0102B70401K~K0A-A01
+0102B70D02K~KOA-T11
+0102B90D01K~K58-T81
+0102C70F01S^K97G-N01|PCX 150 (2019)
+0102CA0501K~K0F-A01
+0102D71F01K~KPG-H01
+0102DD0501K~K28-A62
+0102DE0501K~KYK-D12
+0102E20F01S^K81H-N62|BEAT STREET (2017-2019)
+0102E30F01S^K81H-N52|BEAT STREET (2017-2019)
+0102E40F01K~K58-N41
+0102E70F01K~K18-961
+0102E80501K~MKE-A71
+0102E90501K~MKE-A81
+0102F20111K~MJW-DR1
+0102F20511K~MJW-AQ1
+0102F60102K~MKJ-D02
+0102F80F01K^K46-NA1
+0103001101S^K96A-V01|PCX 150 (2019)
+0103050101K~MKN-D51
+0103060F01S^K59J-A71|VARIO 150 NEW (2018)
+0103060F03S|UNKNOWN
+0103070D01S^K59K-T11|Click150 2018-2020
+0103080F01S^K60R-B61|VARIO 125 ISS
+0103090F01S^K60R-B71|VARIO 125 NON ISS
+0103090F03S|UNKNOWN
+01030A0D01S^K60S-T71|Click125 2016-2017
+01030B0F03S^K60S-M61
+01030E0501K~K0G-962
+0103110F01K^K0J-N01
+0103130F01K~K15-601
+0103130F11K~K15-888
+0103141101K~K73-V42
+0103151801S^K59-M01
+0103160801K~K99-B02
+01031A0101K~MKN-D11
+01031A0501K~MKN-L32
+01031A0D01K~MKN-T11
+01031A1201K~MKN-DB1
+01031A1801K~MKN-U11
+0103250F01K~K45-NA1
+0103250F11K~K45-NA1
+0103261801K~K47-M01
+0103380101K~MKFA-DK2
+0103380D01K~MKFA-A22
+01033E0D01K~K73-T61
+01033F1801K~K73-M62
+0103470F01S^K97G-N31|PCX 150 (2019)
+01034C0D01K~K58-TC2
+01034F1801K~K73-TC2
+0103591101K~K56-V51
+0103790F01S^K1AA-N01|BEAT 110 (2020)
+0103790F02S^K1AA-N12|BEAT 110 (2020) ISS
+0103790F03S^K1AA-N13|BEAT 110 (2020) ISS
+01037A0F02S^K1AA-N02|BEAT 110 (2020) NON ISS
+01037A0F03S^K1AA-N03|BEAT 110 (2020) NON ISS
+01037B0F01S^K0WA-N01|ADV 150 (2018)
+01037C0D01S^K0WF-T01|ADV150
+0103920F01K~K56-NJ1
+0103931801K~K56-M91
+0103B60503K~MKE-AF3
+0103BE0E01K~MKN-HB2
+0103BF0E01K~MKN-HF2
+0103CF0D01S^K1ZF-T11|PCX160ABS
+0103D00D01S^K1ZF-T01|PCX160 NOABS
+0103DC0F01K~K64-NB1
+0103FA0D01K~K1M-T01
+0104030F01S^K1ZG-N31|PCX 160 NEW (2021)
+0104040F01S^K1ZG-N21|PCX 160 NEW (2021)
+0104070501K~K1T-A11
+0104070D01K~K1T-T01
+0104080F01K~K2F-N01
+01040F0D01K~K2J-T01
+0104130F01K^K2F-N11
+01046B0F01S^K2SA-N02|NEW VARIO 160 (2021)
+01046D0D01S^K2SF-T01|CLICK160
+0104780D01S^K2TA-T02|LEAD125 4V
+01047B0D01K~K3F-T01
+01048D0F11S^KOWL-NB1|ADV 160 (2023)
+01048E0D01S^K0WM-TA1|ADV160
+0104D80F01S^K2VG-N42|NEW VARIO 125 (2023)
+0104D90F01S^K2VG-N32|NEW VARIO 125 (2023)
+0104DA1F01S^K2VJ-H31|VARIO 125 NEW (2023)
+0104DC0D01S^K2VH-T11|CLICK125 2023
+0105020F01S^K1ZN-N51|PCX 160 NEW (2023)
+0105030F01S^K1ZN-N41|PCX 160 NEW (2023)
+0105040D01S^K1ZP-T71|PCX160 ABS
+0105050D01S^K1ZP-T51|PCX160 NOABS
+01052A0D01S^K3MF-T01|GIONRO 125
+0105550D01K~K2J-TH1
+0800AB0101K~MGE-D02
+0800AB0301K~MGE-F02
+0801040101K~MGH-D21
+0801040301K~MGH-F21
+08017D0101K~MGH-N12
+08017D0301K~MGH-M12
+0801DF0101K~MKA-D71
+0801EB0502K~HL6-A05
+08024C0101K~MKH-D01
+08024CFFFEK~MKH-D42
+08024CFFFFK~MKH-D22
+0802E60102K~MKH-D23
+0802E60E01K~MKH-C02
+0802E60E02K~MKH-C03
+0D02FC0401K~HR6-MO2`.split('\n').forEach(l=>{const [p,n]=l.slice(11).split('|');m.set(l.slice(0,10),{k:l[10],p:p.replace('~','38770-').replace('^','30400-'),n:n||''});});return m;})();
+function ecuPart(id){
+ if(!/^[0-9A-F]{10}$/.test(id||''))return null;const x=ECUS.get(id);if(x)return x;
+ for(const [k,v] of ECUS)if(k.slice(0,6)===id.slice(0,6))return{...v,near:1};return null;}
+let E=null,eBusy=false,eF=null,eRun='',ePick=false,eAuto=0,eLast=load('ecuLast',null),eWz=load('ecuWz',null);
+if(eWz&&Date.now()-eWz.t>10*60000)eWz=null;
+const ecuId=()=>(E&&E.ecm)||(E?'':eLast&&eLast.e.ecm)||'';
+
+/* ---- reading the gauge */
+async function ecuGet(){
+ if(+cfg.fl>=2)return getJ('/api/ecu');
+ const s=await getJ('/api/st');   // older gauge: what it can tell
+ return{ok:true,old:1,fw:cfg.fw||'',link:L.link==='o'?1:0,ecm:s.ecm||'',rsc:0,cnt:-1,svc:'idle',op:'',sd:s.sd,free:cfg.free,batt:L.bat,rpm:L.rpm,ect:L.ect,dtc:s.dtc==='done'?(s.codes||[]).length:undefined,log:[]};}
+async function ecuPoll(){
+ if(eBusy||eRun||tab!=='ecu'||!LINK||FL.job||FL.on||document.hidden)return;eBusy=true;
+ try{const e=await ecuGet();if(!eRun)ecuTake(e);}catch(e){}
+ eBusy=false;}
+function ecuTake(e){
+ if(!e||!e.ok)return;const was=E&&E.link;E=e;ecmSeen(e.ecm);
+ if(e.link&&e.ecm)ecuKeep();
+ if(e.link&&!was)eAuto=0;
+ ecuDraw();
+ // just connected: read the trouble codes once, so that the whole picture is there without a button
+ if(e.link&&!e.old&&e.dtc===undefined&&!eAuto&&e.svc!=='busy'){eAuto=1;ecuDo('info');}
+ ecuWzTick();}
+function ecuKeep(){const n=Date.now();eLast={at:n,e:E};if(n-(ecuKeep.t||0)>8000){ecuKeep.t=n;store('ecuLast',eLast);}}
+function ecuGone(){if(E&&E.link&&E.ecm){ecuKeep.t=0;ecuKeep();}E=null;ecuDraw();ecuWzTick();}   // the gauge is out of reach
+// one service job: started once (the number n), then asked until it ended
+async function ecuDo(op){
+ if(eRun)return{ok:false,msg:'busy'};eRun=op;ecuDraw();let out={ok:false,msg:'net'};
+ try{const n=Math.floor(Math.random()*2e9)+1;let j=await postJ('/api/ecu',{a:op,n});
+  if(!j.ok)out=j;else for(let i=0;i<30;i++){E=j;
+   if(j.n===n&&j.svc!=='busy'){out={ok:j.svc==='done',msg:j.svc};break;}
+   await zz(450);if(!LINK)break;try{const k=await getJ('/api/ecu');if(k.ok)j=k;}catch(e){}}
+ }catch(e){}
+ eRun='';ecuDraw();return out;}
+const ECU_WHY={busy:'เกจกำลังทำงานอื่นอยู่ รอสักครู่แล้วลองใหม่',engine:'ดับเครื่องก่อน แล้วเปิดกุญแจค้างไว้',noecu:'กล่องไม่ตอบ เปิดกุญแจรถแล้วลองใหม่',fail:'กล่องไม่ตอบคำสั่งนี้ ปิด-เปิดกุญแจแล้วลองใหม่',net:'การเชื่อมต่อกับเกจหลุด ลองใหม่อีกครั้ง'};
+
+/* ---- the picture */
+function ecuState(){
+ if(!LINK)return['off','ยังไม่ได้ต่อเกจ','ต่อ Wi-Fi ของเกจ แล้วข้อมูลกล่องจะขึ้นเอง'+(eLast?' ด้านล่างคือข้อมูลที่อ่านได้ล่าสุดเมื่อ '+ecuWhen(eLast.at):'')];
+ if(FL.job)return['run','กำลังอัดไฟล์ลงกล่อง','ห้ามปิดกุญแจรถจนกว่าจะเสร็จ'];
+ if(!E)return['wait','กำลังถามเกจ',''];
+ if(E.link)return['on','เชื่อมต่อกับกล่องแล้ว',''];
+ if(E.rsc===2)return['dead','กล่องยังไม่มีโปรแกรมที่ใช้ได้','กล่องยังตอบอยู่และกู้ได้ อัดไฟล์ของรถคันนี้ลงไปใหม่ แล้วรถจะกลับมาใช้ได้'];
+ if(E.rsc===3)return['dead','กล่อง Keihin ค้างในโหมดเขียน','เกจตัวนี้อัดได้เฉพาะกล่อง Shindengen ให้ใช้โปรแกรมบนคอมกู้กล่องนี้'];
+ if(E.rsc===1)return['odd','กล่องตอบ แต่อ่านค่าสดไม่ได้','เป็นกล่องคนละแบบกับที่เกจรองรับ ตรวจเบอร์กล่องก่อนอัดทุกครั้ง'];
+ return['key','รอกล่องตอบ','เปิดกุญแจรถ ยังไม่ต้องสตาร์ท'];}
+function ecuWhen(t){if(!t)return'';const d=new Date(t);return d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' '+d.toTimeString().slice(0,5);}
+let eIdShown=null,eIdT=0;
+function ecuIdShow(id){
+ if(eIdShown===id)return;eIdShown=id;clearInterval(eIdT);const b=$('#eId'),ok=id.length===10,v=ok?id.match(/../g):['--','--','--','--','--'];
+ b.classList.toggle('no',!ok);b.innerHTML=v.map(x=>'<span>'+x+'</span>').join('');
+ if(!ok||flCalm())return;const c=[...b.children];let k=0;
+ eIdT=setInterval(()=>{k++;c.forEach((s,i)=>{s.textContent=k>=4+i*3?v[i]:(Math.random()*256|0).toString(16).toUpperCase().padStart(2,'0');});if(k>=16)clearInterval(eIdT);},45);}
+const ecuSet=(id,h)=>{const e=$(id);if(e&&e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h;}};
+function ecuFree(f){const m=(f||0)/1024;return m>=1024?(m/1024).toFixed(1)+'<small>GB</small>':Math.round(m)+'<small>MB</small>';}
+function ecuDraw(){
+ if(tab!=='ecu')return;
+ const [k,t,s]=ecuState(),old=!LINK&&!!eLast,e=LINK?E:old?eLast.e:null,live=!!(LINK&&E&&E.link),id=(e&&e.ecm)||'',p=ecuPart(id);
+ $('#eH').className='ep eh '+k+(old?' old':'');setTxt('#eSt',t);setTxt('#eHx',s);
+ const b=$('#eBtn'),bt=k==='off'?'วิธีเชื่อมต่อ':k==='run'?'ดูสถานะ':live&&id?'คัดลอก':'';b.classList.toggle('hide',!bt);setTxt('#eBtn',bt);
+ ecuIdShow(id);
+ ecuSet('#ePn',id?p?(p.near?'<small>ตระกูลเดียวกับ</small> ':'')+esc(p.p||p.n)+(p.p&&p.n?'<br>'+esc(p.n):'')+' <small>· '+(p.k==='S'?'Shindengen':'Keihin')+'</small>':'<small>เบอร์กล่องนี้ยังไม่มีในตาราง</small>':'<small>'+(k==='dead'?'อ่านไอดีไม่ได้ เพราะโปรแกรมในกล่องหายไป':'เบอร์กล่องจะขึ้นเมื่อกล่องตอบ')+'</small>');
+ const q=(c,n,v,unit)=>'<div class="'+(v==null?'n':c)+'"><span>'+n+'</span><b>'+(v==null?'-':v)+(unit&&v!=null?'<small>'+unit+'</small>':'')+'</b></div>',x=e&&(e.link||old)?e:{},on=x.rpm>=300;
+ ecuSet('#eRd',q('','จำนวนการอัด',x.cnt>=0?x.cnt:null,'ครั้ง')+q(x.batt<11.8?'r':x.batt<12.1?'y':'g','แบตเตอรี่',x.batt!=null?(+x.batt).toFixed(1):null,'V')+
+  q(on?'y':'','เครื่องยนต์',x.rpm==null?null:on?x.rpm:'ดับอยู่',on?'rpm':'')+q('','น้ำหล่อเย็น',x.ect,'°C')+
+  q(x.dtc?'y':'g','รหัสเสีย',x.dtc==null?null:x.dtc||'ไม่มี',x.dtc?'รายการ':'')+q(e&&e.sd?'':'r','ว่างใน SD',!e||e.sd===undefined?null:e.sd?ecuFree(e.free):'ไม่พบการ์ด',''));
+ // what needs the user's attention
+ const l=((e&&e.log)||[])[0],cut=LINK&&E&&!E.link&&E.rsc!==3&&l&&l.r!==1&&l.e;
+ ecuSet('#eAl',LINK&&E&&E.old?'<div class="eal"><b>อัปเดตเกจเป็น FW 6.2</b> เพื่อใช้หน้านี้ได้ครบ ตอนนี้เกจเป็น FW '+esc(E.fw||'รุ่นเก่า')+' จึงยังไม่มีจำนวนการอัด เครื่องมือกล่อง และประวัติ<br><button class="b s" data-e="upd">ไปหน้าอัปเดต</button></div>':
+  !FL.job&&cut?'<div class="eal r"><b>การอัด '+esc(l.f)+' ครั้งล่าสุดไม่จบ</b> '+(l.r===255?'เกจดับระหว่างอัด ':'')+'ห้ามสตาร์ทรถ เปิดกุญแจค้างไว้ แล้วอัดซ้ำ กล่องกู้คืนได้<br><button class="b r" data-e="redo">อัด '+esc(l.f)+' ซ้ำ</button></div>':'');
+ const dis=!live||!!eRun||!!E.old||E.svc==='busy'||!!FL.job,tb=(op,ic,a,c)=>'<button data-tool="'+op+'"'+(dis?' disabled':'')+(eRun===op?' class="sp"':'')+'>'+ECU_IC[ic]+'<span><b>'+a+'</b><small>'+c+'</small></span></button>';
+ ecuSet('#eTl',tb('info','read','อ่านใหม่','ไอดี เลขอัด โค้ด')+tb('code','code','ลบโค้ด','ล้างรหัสเสียที่ค้าง')+tb('ecm','ecm','รีเซ็ต ECM','ล้างค่าที่ค้างในกล่อง')+tb('fcnt','cnt','ลบจำนวนอัด','นับใหม่จากศูนย์'));
+ setTxt('#eTm',eRun?'กำลังทำงาน':live?'':'ใช้ได้เมื่อกล่องตอบ');
+ ecuSet('#eLg',((e&&e.log)||[]).map(h=>{const ok=h.r===1,c=h.r===12;return '<div class="'+(ok?'':c||!h.e?'y':'r')+'"><i>'+(ok?'✓':c?'–':'✕')+'</i><span><b>'+esc(h.f)+'</b><small>'+(ok?'อัดสำเร็จ'+(h.s?' (แบบชัวร์)':''):c?'ยกเลิก กล่องไม่ถูกแตะ':esc(FL_RES[h.r]||'ไม่สำเร็จ'))+'</small></span><em>'+(h.t?ecuWhen(h.t*1000):'สั่งที่จอเกจ')+(h.d?'<br>'+flMs(h.d):'')+'</em></div>';}).join('')||'<div class="eno">ยังไม่มีประวัติ</div>');
+ ecuReady();}
+const ECU_IC=(()=>{const s=p=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';return{
+ read:s('<path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 5v6h-6"/>'),code:s('<path d="M6 8h3l1.5-2.5h4L16 8h1.5v3H20v5h-2.5v2H9l-2.5-2.5V12H4"/><path d="M11 11l3 3M14 11l-3 3"/>'),
+ ecm:s('<rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>'),cnt:s('<path d="M4 18l8.5-9.5 5 4.5-5 5.5H7z"/><path d="M4 20h16"/>')};})();
+// the chip: five pins a side, signal runs along the traces while the ECU answers
+$('#eTr').innerHTML=[38,49,60,71,82].map((v,i)=>{const o=[-12,-6,0,6,12][i];
+ return[['M30 '+v+'H16L6 '+(v+o)+'H0',24,v,30,v],['M90 '+v+'h14l10 '+o+'h6',90,v,96,v],['M'+v+' 30V16L'+(v+o)+' 6V0',v,24,v,30],['M'+v+' 90v14l'+o+' 10v6',v,90,v,96]]
+  .map((a,j)=>'<path class="ect" d="'+a[0]+'"/><path class="ecf" style="animation-delay:-'+(((i*3+j*5)%7)/6).toFixed(2)+'s" d="'+a[0]+'"/><line class="ecp" x1="'+a[1]+'" y1="'+a[2]+'" x2="'+a[3]+'" y2="'+a[4]+'"/>').join('');}).join('');
+
+/* ---- the file: the same checks as the gauge, done on the phone (src/ecu/binfile.cpp) */
+function shInfo(d){
+ const at=(sig,f)=>{for(let i=f||0;i+sig.length<=d.length;i++){if(d[i]!==sig[0])continue;let k=1;while(k<sig.length&&d[i+k]===sig[k])k++;if(k===sig.length)return i;}return -1;};
+ const o={size:d.length,type:'',start:0,ck:null,kw:false,kr:false,err:''};
+ if(!isSh(d)||d.length<65536||d.length%128){o.err='bad';return o;}
+ const v=at([83,86,56,53,48]),r=at([83,72,56,53,48]),w=at([0x11,0x12,0x13,0x14,0x15,0x15,0x17]);
+ if(r>=0&&(v<0||r<v))o.type=[0xA5,0xA5,0xA5,0xA5,0].every((x,i)=>d[0xA000+i]===x)?'RH850B':'RH850';else if(v>=0||w>=0)o.type='V850';else{o.err='bad';return o;}
+ o.start=o.type==='RH850B'?0xA000:0x10000;o.ck=shChecksum(d.slice());
+ if(w>=0)for(let j=w+7;j+10<d.length;j++)if(d[j+8]===0xEE&&(d[j+9]===0||d[j+9]===0xFF)){o.kw=true;break;}
+ o.kr=at([0x91,0x91,0x0D,0,0x9E,0x8D],6)>=0;
+ if(!o.ck)o.err='nocks';else if(!o.kw&&!o.kr)o.err='nokey';return o;}
+function binHasId(d,id){ // the first 3 bytes of the ECM ID somewhere in the file = the rule the gauge uses
+ if(!/^[0-9A-F]{6}/.test(id||'')||id.slice(6)==='0000')return null;const a=parseInt(id.slice(0,2),16),b=parseInt(id.slice(2,4),16),c=parseInt(id.slice(4,6),16);
+ for(let i=0;i+2<d.length;i++)if(d[i]===a&&d[i+1]===b&&d[i+2]===c)return true;return false;}
+// how full / how busy each 128-byte block is (0 = empty)
+const ecuCells=new WeakMap();
+function ecuCell(d){let c=ecuCells.get(d);if(c)return c;const n=Math.ceil(d.length/128);c=new Float32Array(n);
+ for(let i=0;i<n;i++){let f=0,v=0;const e=Math.min(d.length,(i+1)*128);for(let j=i*128;j<e;j++){if(d[j]!==0xFF)f++;if(j>i*128&&d[j]!==d[j-1])v++;}c[i]=f?(.25+.35*f/128+.4*v/127):0;}
+ ecuCells.set(d,c);return c;}
+// one cell = one 128-byte block. st: undefined = a still picture, else the stage of the job; done = blocks written
+function ecuMap(cv,d,start,st,done){
+ const w=cv.clientWidth;if(!w||!d)return;const c=ecuCell(d),cols=c.length>2048?128:64,rows=Math.ceil(c.length/cols),r=Math.min(2,window.devicePixelRatio||1),ch=Math.max(3,Math.min(5,w/cols*.6)),W=Math.round(w*r),H=Math.round(ch*rows*r);
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;cv.style.height=ch*rows+'px';}
+ const x=cv.getContext('2d'),cw=W/cols,rh=H/rows,s0=start/128;x.clearRect(0,0,W,H);
+ for(let i=0;i<c.length;i++){const a=c[i],n=i-s0;
+  x.fillStyle=n<0?'rgba(120,120,135,'+(a?.1+a*.2:.06).toFixed(2)+')':st===undefined||st===0?(a?'rgba(255,70,80,'+(a*.95).toFixed(2)+')':'#17171c'):st===1?'#17171c':st===2&&n===done?'#fff':st>=3||n<done?(a?'rgba(47,211,107,'+(.15+a*.85).toFixed(2)+')':'#10281a'):(a?'rgba(255,70,80,'+(a*.3).toFixed(2)+')':'#131317');
+  x.fillRect((i%cols)*cw,Math.floor(i/cols)*rh,cw-r*.6,rh-r*.6);}}
+async function ecuFile(n,src){ // choose (n) or find the last one again
+ if(n){store('ecuFile',{n,src});ePick=false;}
+ let f=load('ecuFile',null),ls=[];try{ls=(await fsLs('/MAPS')).files||[];}catch(e){}
+ if(!n&&f&&f.src!=='sd'&&!ls.some(x=>x.n===f.n))f=null;
+ if(!f&&ls.length)f={n:ls.some(x=>x.n===binSd)?binSd:ls[0].n,src:'app'};
+ if(!f)eF=null;else if(f.src==='sd')eF={n:f.n,src:'sd',size:(sdOn.find(x=>x.n===f.n)||{}).s};
+ else{try{const d=new Uint8Array(await fsGet('/MAPS',f.n));eF={n:f.n,src:'app',d,i:shInfo(d),crc:flHex(d),size:d.length};}catch(e){eF=null;}}
+ ecuFileDraw();}
+const hx=v=>'0x'+v.toString(16).toUpperCase();
+async function ecuFileDraw(){
+ if(tab!=='ecu')return;let h='';const f=eF,i=f&&f.i,list=!f||ePick;
+ if(list){
+  let a=[];try{a=(await fsLs('/MAPS')).files||[];}catch(e){}
+  const row=(x,s)=>'<div class="fi"><button class="fm" data-ef="'+esc(x.n)+'" data-src="'+s+'"><i>'+(s==='sd'?'💾':'📄')+'</i><span><b>'+esc(x.n)+'</b><small>'+kb(x.s)+(s==='sd'?' · อยู่ใน SD ของเกจ':' · ในมือถือ')+'</small></span></button></div>',sd=sdOn.filter(x=>!a.some(y=>y.n===x.n));
+  h='<div class="list">'+(a.map(x=>row(x,'app')).join('')+sd.map(x=>row(x,'sd')).join('')||'<div class="fe">ยังไม่มีไฟล์ BIN ในแอป</div>')+'</div><div class="fla"><button class="b" data-e="add">เพิ่มไฟล์</button><button class="b" data-e="lib">คลังไฟล์ของร้าน</button></div>';
+ }else{
+  h='<div class="efn"><div><b>'+esc(f.n)+'</b><small>'+(f.size?kb(f.size):'')+(i&&i.type?' · Shindengen '+i.type:'')+(f.src==='sd'?' · อยู่ใน SD ของเกจ':'')+'</small></div><button class="b s" data-e="pick">เปลี่ยนไฟล์</button></div>';
+  if(i&&!i.err)h+='<canvas class="emp" id="eMp" role="img" aria-label="แผนที่ข้อมูลในไฟล์"></canvas><div class="eml"><span><i style="background:var(--red2)"></i>ข้อมูลที่จะเขียน</span><span><i style="background:#2a2a33"></i>ช่องว่าง</span><span><i style="background:#55555f"></i>ส่วนบูต ไม่ถูกแตะ</span></div>';
+  h+='<div class="efk" id="eFk"></div><button class="ego" id="eGo"><span id="eGt"></span></button><div class="erq" id="eRq"></div>';}
+ if(tab!=='ecu')return;$('#eF').innerHTML=h;const cv=$('#eMp');if(cv)ecuMap(cv,f.d,i.start);ecuReady();}
+function ecuReady(){ // the file against the ECU, and what is still missing before it can be flashed
+ const f=eF,go=$('#eGo');if(!f||!go)return;const i=f.i,id=ecuId(),live=!!(LINK&&E&&E.link),e=LINK?E:null;
+ if(f.d&&f.mid!==id){f.mid=id;f.m=binHasId(f.d,id);}
+ const m=f.m,bad=i&&i.err,keihin=live&&(ecuPart(id)||{}).k==='K',r=(a,b,c)=>'<span>'+a+'</span><b class="'+(c||'')+'">'+b+'</b>';
+ ecuSet('#eFk',!f.d?r('ตรวจไฟล์','เกจตรวจให้ก่อนเริ่มอัด'):bad?r('ไฟล์นี้',FL_BLK[bad][0]+'<br>'+FL_BLK[bad][1],'r'):
+  r('ตรงกับกล่อง',m==null?'ยังไม่รู้ไอดีกล่อง':m?'ตรงกัน':'ไม่ตรงกัน',m==null?'y':m?'g':'r')+r('เขียนที่ตำแหน่ง',hx(i.start)+' ถึง '+hx(i.size-1))+r('จำนวนบล็อก',(i.size-i.start)/128+' × 128 ไบต์')+
+  r('Checksum',i.ck.old===i.ck.nw?'ถูกต้อง':'เกจแก้ให้ตอนเขียน',i.ck.old===i.ck.nw?'g':'y')+r('CRC32',f.crc));
+ const t=(c,x)=>'<span class="'+c+'">'+x+'</span>';
+ ecuSet('#eRq',t(LINK?'g':'y',LINK?'ต่อเกจแล้ว':'ต่อเกจก่อน')+(!e?'':t(e.sd?'g':'r',e.sd?'SD พร้อม':'ไม่มี SD ในเกจ')+(live?t(e.rpm>=300?'r':'g',e.rpm>=300?'ดับเครื่องก่อน':'เครื่องดับอยู่')+t(e.batt<11.8?'r':'g',e.batt<11.8?'แบตต่ำ '+e.batt+' V':'แบตพอ'):t('y',e.rsc===2?'โหมดกู้กล่อง':'เปิดกุญแจรถ'))));
+ go.disabled=!FL.job&&(!!bad||keihin);setTxt('#eGt',FL.job?'ดูสถานะการอัด':keihin?'กล่อง Keihin เกจยังอัดให้ไม่ได้':bad?'ไฟล์นี้อัดไม่ได้':e&&e.rsc===2?'อัดเพื่อกู้กล่อง':'⚡ อัดลงกล่อง');}
+function ecuShow(){ecuDraw();ecuFile();ecuPoll();if(LINK&&!FL.job&&!sdOn.length)loadSd().then(()=>{if(ePick||!eF)ecuFileDraw();});if(eWz&&eWz.t)ecuTool('fcnt');}
+
+/* ---- tools: a window that explains, holds 2 s, shows the answer */
+const ECU_OP={code:['ลบโค้ด','code','ล้างรหัสเสียที่กล่องจำไว้ ถ้ายังมีอะไรเสียอยู่ รหัสจะกลับมาเอง'],ecm:['รีเซ็ต ECM','ecm','ล้างค่าที่ค้างในกล่อง เสร็จแล้วต้องปิด-เปิดกุญแจหนึ่งครั้ง ไฟล์จูนในกล่องไม่หาย'],fcnt:['ลบจำนวนการอัด','cnt','']};
+const eTool={op:'',st:''};
+function ecuTool(op){
+ if(op==='info'){ecuDo('info').then(r=>{tMsg(r.ok?'อ่านข้อมูลใหม่แล้ว ✓':ECU_WHY[r.msg]||ECU_WHY.net,r.ok?'ok':'err');});return;}
+ if(op==='fcnt'&&!eWz)eWz={t:0};
+ eTool.op=op;eTool.st='';mod('#mTool',true);ecuToolDraw();}
+// the gauge runs on the key: a gauge that has been on for less time than since "start" was switched off and on
+const ecuCycled=()=>!!(eWz&&eWz.t&&LINK&&E&&(eWz.ok||E.up*1000<Date.now()-eWz.t-500));
+const ecuToolHold=()=>eTool.op!=='fcnt'||(ecuCycled()&&!!E.link);
+function ecuToolDraw(){
+ const o=ECU_OP[eTool.op],st=eTool.st,b=$('#eTw');let h='';if(!o)return;
+ const hold='<button class="flH" id="eHd"><i></i><span>กดค้าง 2 วินาที เพื่อ'+o[0]+'</span></button>',x='<button class="lnk" data-te="x">ปิดหน้านี้</button>';
+ if(st==='run')h='<div class="etr"></div><h4>กำลังส่งคำสั่ง</h4><p>เปิดกุญแจค้างไว้ อย่าเพิ่งปิด</p>';
+ else if(st==='ok')h='<div class="eto">✓</div><h4>'+o[0]+'แล้ว</h4>'+(eTool.op==='fcnt'?'<div class="big">'+(E&&E.cnt>=0?E.cnt:'-')+'<small>ครั้ง</small></div><p>จำนวนที่กล่องตอบกลับมาหลังลบ</p>':'<p>ปิดกุญแจรถ รอสักครู่ แล้วเปิดใหม่</p>')+'<button class="b r" data-te="x">เสร็จสิ้น</button>';
+ else if(st)h='<div class="eto r">!</div><h4>ยังไม่สำเร็จ</h4><p>'+esc(st)+'</p><div class="fla"><button class="b" data-te="x">ปิด</button><button class="b r" data-te="again">ลองใหม่</button></div>';
+ else if(eTool.op!=='fcnt')h=ECU_IC[o[1]].replace('<svg','<svg class="ic"')+'<h4>'+o[0]+'</h4><p>'+o[2]+'</p>'+hold+x;
+ else{const on=!!(eWz&&eWz.t),cyc=ecuCycled(),ok=cyc&&!!E.link,c=(n,a,s)=>'<div class="'+s+'"><i>'+(s==='dn'?'✓':n)+'</i><span>'+a+'</span></div>',n=E&&E.cnt>=0?E.cnt:eLast&&eLast.e.cnt>=0?eLast.e.cnt:'-';
+  h='<h4>ลบจำนวนการอัด</h4><div class="big">'+n+'<small>ครั้ง</small></div><div class="ets">'+
+   c(1,'ปิดกุญแจรถ 5 วินาที เกจจะดับไปด้วย ไม่ต้องปิดหน้านี้',!on?'':cyc||!LINK?'dn':'on')+c(2,'เปิดกุญแจ รอเกจติด ถ้ามือถือสลับไป Wi-Fi อื่น ให้ต่อ Wi-Fi เกจอีกครั้ง',!on?'':ok?'dn':cyc||!LINK?'on':'')+c(3,'กดค้างเพื่อยืนยัน',ok?'on':'')+'</div>'+
+   (!on?'<button class="b r" data-te="wz" style="width:100%;padding:14px">เริ่ม</button>'+x:ok?hold+x:(cyc?'':'<button class="lnk" data-te="skip">ปิด-เปิดกุญแจแล้ว ข้ามขั้นนี้</button>')+x);}
+ if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;const k=$('#eHd');if(k)holdBtn(k,ecuToolGo,ecuToolHold);}}
+async function ecuToolGo(){
+ const op=eTool.op,c0=E?E.cnt:-1;eTool.st='run';ecuToolDraw();const r=await ecuDo(op);
+ eTool.st=!r.ok?ECU_WHY[r.msg]||ECU_WHY.net:op==='fcnt'&&E.cnt>0&&E.cnt>=c0?'กล่องยังตอบว่าอัดมาแล้ว '+E.cnt+' ครั้ง ลองปิด-เปิดกุญแจแล้วทำซ้ำ กล่องบางรุ่นไม่ยอมให้ลบ':'ok';
+ if(eTool.st==='ok'&&op==='fcnt'){eWz=null;store('ecuWz',null);}
+ ecuToolDraw();}
+function ecuWzTick(){if($('#mTool').classList.contains('on')&&!eTool.st)ecuToolDraw();}
+$('#mTool').addEventListener('click',e=>{const b=e.target.closest('[data-te]');if(!b)return;const a=b.dataset.te;
+ if(a==='x'){mod('#mTool',false);if(eTool.op==='fcnt'){eWz=null;store('ecuWz',null);}}
+ else if(a==='wz'){eWz={t:Date.now()};store('ecuWz',eWz);ecuToolDraw();}
+ else if(a==='skip'){eWz.ok=1;store('ecuWz',eWz);ecuToolDraw();if(!LINK)linkTry();}
+ else if(a==='again'){eTool.st='';if(eTool.op==='fcnt')eWz={t:0};ecuToolDraw();}});
+// hold a button for 2 s: lets go = nothing happens
+function holdBtn(b,fn,can){
+ let t0=0,r=0;const off=()=>{t0=0;cancelAnimationFrame(r);b.style.setProperty('--h',0);};
+ const tick=()=>{if(!t0)return;if(b.disabled||!can())return off();const p=Math.min(1,(performance.now()-t0)/2000);b.style.setProperty('--h',p);
+  if(p>=1){t0=0;b.disabled=true;if(navigator.vibrate)try{navigator.vibrate(80);}catch(e){}fn();return;}r=requestAnimationFrame(tick);};
+ const on=()=>{if(b.disabled||t0)return;t0=performance.now();tick();};
+ b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(x){}on();};b.onpointerup=b.onpointercancel=off;b.oncontextmenu=e=>e.preventDefault();
+ b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();on();}};b.onkeyup=b.onblur=off;}
+function ecuCopy(){
+ const p=ecuPart(E.ecm),t=['ไอดี ECM: '+E.ecm,p?'เบอร์กล่อง: '+(p.near?'ตระกูล ':'')+p.p+' '+p.n+' ('+(p.k==='S'?'Shindengen':'Keihin')+')':'',E.cnt>=0?'จำนวนการอัด: '+E.cnt:'',E.batt!=null?'แบตเตอรี่: '+E.batt+' V':'',E.dtc!=null?'รหัสเสีย: '+E.dtc+' รายการ':'','เกจ FW '+(E.fw||cfg.fw)].filter(Boolean).join('\n');
+ const ok=()=>tMsg('คัดลอกข้อมูลกล่องแล้ว ✓','ok'),no=()=>prompt('คัดลอกข้อความนี้',t.replace(/\n/g,' · '));
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,no);else no();}
+$('#ecu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.e;
+ if(b.id==='eBtn')return !LINK?linkWin():FL.job?flWin(true):ecuCopy();
+ if(b.id==='eGo')return FL.job?flWin(true):flOpen(eF.n,eF.src);
+ if(b.dataset.tool)return ecuTool(b.dataset.tool);if(b.dataset.ef)return ecuFile(b.dataset.ef,b.dataset.src);
+ if(a==='pick'){ePick=true;ecuFileDraw();if(LINK)loadSd().then(()=>{if(ePick)ecuFileDraw();});}
+ else if(a==='add')fileWin('bin');else if(a==='lib')showTab('lib');
+ else if(a==='upd'){showTab('set');setTimeout(()=>{const c=$('#fwWifi');if(c)c.scrollIntoView({block:'center'});},200);}
+ else if(a==='redo'){const n=E.log[0].f;LIB.get('/MAPS/'+n).then(d=>flOpen(n,d?'app':'sd'));}});
+addEventListener('resize',()=>{const c=$('#eMp');if(tab==='ecu'&&c&&eF&&eF.i)ecuMap(c,eF.d,eF.i.start);});
+setInterval(()=>{ecuPoll();if(!LINK)ecuWzTick();},1000);
+
 /* ================= settings ================= */async function loadCfg(){
  try{const c=await getJ('/cfg');cfg={...cfg,...c};
   $('#wS').value=c.ssid||'';$('#wP').value=c.pass||'';$('#sShift').value=c.shift;$('#sScale').value=c.scale;$('#sBri').value=c.bright;$('#sEct').value=c.ectHot;$('#sBat').value=c.battLow;
@@ -3263,15 +3886,15 @@ function linkUp(c){
  if(c.lic!==undefined)linkCfg(c);   // my gauge: genuine? (step ② of the gate) + a feature unlock waiting for it
  postJ('/api/time',{t:Math.floor(Date.now()/1000)}).catch(()=>{});   // keeps the gauge's certificate young
  if($('#mFile').classList.contains('on'))loadSd();
- if(tab==='set')loadCfg();if(tab==='dash'||tab==='dtc')status();
+ if(tab==='set')loadCfg();if(tab==='dash'||tab==='dtc')status();if(tab==='ecu')ecuShow();
  flLink(c);
 }
 function unlink(){
  if(!LINK)return;LINK=false;document.body.classList.remove('linked');L={link:'x'};
- sdOn=[];sdX=[];linkShow();sdShowGo();showLive();sdShow();tMsg('หลุดจากเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง','warn');flLink();
+ sdOn=[];sdX=[];linkShow();sdShowGo();showLive();sdShow();tMsg('หลุดจากเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง','warn');flLink();ecuGone();
 }
 function linkShow(){
- $('#noLink').classList.toggle('hide',LINK||tab==='tune');
+ $('#noLink').classList.toggle('hide',LINK||tab==='tune'||tab==='ecu');
  const at=load('linkedAt',0),cert=load('certAt',0),d=at?new Date(at):null,
   row=(ok,a,b)=>'<div class="'+(ok?'ok':'no')+'">'+(ok?'✓ '+a:'• '+b)+'</div>';
  $('#lkInfo').innerHTML=row(isInst(),'ติดตั้งแอปแล้ว','ยังไม่ได้ติดตั้งแอป (เปิดอยู่ในเบราว์เซอร์)')+
