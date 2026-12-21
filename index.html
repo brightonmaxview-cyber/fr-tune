@@ -1151,7 +1151,26 @@ const LIB={db:null,
 async function fsLs(dir){return{sd:1,app:1,files:await LIB.ls(dir)};}
 async function fsGet(dir,n){const d=await LIB.get(dir+'/'+n);if(!d)throw new Error('ไม่พบไฟล์ '+n+' ในแอป');return d;}
 // a file on the gauge's SD (while linked)
-async function sdGet(dir,n){const r=await gFetch('/api/get?p='+dir+'/'+encodeURIComponent(n),null,90000);if(!r.ok)throw new Error(r.status===404?'ไม่พบไฟล์ '+n+' ใน SD':'HTTP '+r.status);return r.arrayBuffer();}
+// size: from the SD list; a file that came short is asked again. "ram": the gauge had no room for a moment
+async function sdGet(dir,n,size){
+ for(let k=0;;k++){
+  const r=await gFetch('/api/get?p='+dir+'/'+encodeURIComponent(n),null,90000);
+  if(r.ok){const b=await r.arrayBuffer();if(size==null||b.byteLength===size)return b;
+   if(k<2)continue;throw new Error('ไฟล์ '+n+' มาไม่ครบ ('+kb(b.byteLength)+' จาก '+kb(size)+') — ขยับมือถือใกล้เกจแล้วลองใหม่');}
+  let j={};try{j=await r.json();}catch(e){}
+  if(j.msg==='ram'&&k<3){await new Promise(z=>setTimeout(z,1500));continue;}
+  throw new Error(r.status===404||j.msg==='gone'?'ไม่พบไฟล์ '+n+' ใน SD':j.msg==='ram'?'หน่วยความจำเกจไม่พอชั่วคราว — รอสักครู่แล้วลองใหม่':j.msg==='open'?'เกจอ่านไฟล์ '+n+' จาก SD ไม่ได้ — ลองถอดแล้วเสียบการ์ดใหม่':'HTTP '+r.status);}
+}
+// a file picked on the phone → its bytes. Files in iCloud / Google Drive / LINE may not be readable until downloaded
+async function readPicked(f){
+ let b=null;
+ try{b=await f.arrayBuffer();}catch(e){b=null;}
+ if(!b)b=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>res(null);try{r.readAsArrayBuffer(f);}catch(e){res(null);}});
+ if(!b||!b.byteLength||(f.size&&b.byteLength!==f.size))throw new Error('อ่านไฟล์จากมือถือไม่ได้ — ถ้าไฟล์อยู่ใน iCloud / Google Drive / LINE ให้ดาวน์โหลดลงเครื่องก่อน แล้วเลือกใหม่');
+ return b;
+}
+// the gauge writes new files with short names only (8 letters A-Z 0-9 _ -)
+const is83=n=>/^[A-Z0-9_-]{1,8}\.(BIN|XDF)$/.test(n);
 async function fsPut(dir,n,blob,onp){await LIB.put(dir+'/'+n,await new Response(blob).arrayBuffer());if(onp)onp(100);return{ok:true};}
 async function fsDel(p){await LIB.del(p);return{ok:true};}
 function dlBlob(data,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/octet-stream'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
@@ -1389,19 +1408,21 @@ $('#binList').addEventListener('click',async e=>{
  if(b.dataset.send)sendTo(b.dataset.send);
 });
 /* ---- the gauge's SD next to the phone's files (only while linked) ---- */
-let sdOn=[],sdX=[];
+let sdOn=[],sdX=[],sdSkip=0;
 async function loadSd(){
  if(LINK&&FL.job){$('#sdInfo2').textContent='กำลังอัดไฟล์อยู่';return;}
- if(!LINK){sdOn=[];sdX=[];$('#sdInfo2').textContent='';sdShow();return;}
- try{const a=await getJ('/api/ls?d=/MAPS');sdOn=a.sd?(a.files||[]):[];$('#sdInfo2').textContent=a.sd?'ว่าง '+kb(a.free*1024):'ไม่พบ SD การ์ด';
-  try{const x=await getJ('/api/ls?d=/XDF');sdX=x.sd?(x.files||[]):[];}catch(e){sdX=[];}
- }catch(e){sdOn=[];sdX=[];$('#sdInfo2').textContent='อ่าน SD ไม่ได้';}
+ if(!LINK){sdOn=[];sdX=[];sdSkip=0;$('#sdInfo2').textContent='';sdShow();return;}
+ try{const a=await getJ('/api/ls?d=/MAPS');sdOn=a.sd?(a.files||[]):[];sdSkip=a.skip||0;$('#sdInfo2').textContent=a.sd?'ว่าง '+kb(a.free*1024):'ไม่พบ SD การ์ด';
+  try{const x=await getJ('/api/ls?d=/XDF');sdX=x.sd?(x.files||[]):[];sdSkip+=x.skip||0;}catch(e){sdX=[];}
+ }catch(e){sdOn=[];sdX=[];sdSkip=0;$('#sdInfo2').textContent='อ่าน SD ไม่ได้';}
  sdShow();
 }
 function sdShow(){
  if(!LINK){$('#sdList').innerHTML='<div class="fe">ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจแล้วไฟล์ใน SD จะขึ้นที่นี่<br><button class="b s" data-link style="margin-top:8px">วิธีเชื่อมต่อ</button></div>';$('#sdXList').innerHTML='<div class="fe">ยังไม่ได้ต่อเกจ</div>';return;}
  const row=(f,dir)=>fRow(f.n,kb(f.s)+' · แตะ = คัดลอกเข้าแอปแล้วเปิด',false,'take',`<button class="b s o" data-sdel="${dir}/${esc(f.n)}">🗑 ลบออกจาก SD</button>`,dir==='/MAPS'?'sd':'').replace(`data-take="${esc(f.n)}"`,`data-take="${dir}/${esc(f.n)}"`);
- $('#sdList').innerHTML=sdOn.length?sdOn.map(f=>row(f,'/MAPS')).join(''):'<div class="fe">ยังไม่มีไฟล์ BIN ใน SD</div>';
+ // names with Thai letters (or longer than 39) are on the card but the gauge cannot use them
+ const sk=sdSkip?'<div class="fe">มีอีก '+sdSkip+' ไฟล์ใน SD ที่ชื่อมีภาษาไทยหรือยาวเกินไป เกจใช้ไม่ได้ — เปลี่ยนชื่อเป็นภาษาอังกฤษ/ตัวเลขที่คอมพิวเตอร์</div>':'';
+ $('#sdList').innerHTML=(sdOn.length?sdOn.map(f=>row(f,'/MAPS')).join(''):'<div class="fe">ยังไม่มีไฟล์ BIN ใน SD</div>')+sk;
  $('#sdXList').innerHTML=sdX.length?sdX.map(f=>row(f,'/XDF')).join(''):'<div class="fe">ยังไม่มีไฟล์ XDF ใน SD</div>';
 }
 async function sdAct(e){
@@ -1415,11 +1436,15 @@ $('#sdList').addEventListener('click',sdAct);$('#sdXList').addEventListener('cli
 // a file on the SD → into the phone, then open it
 async function sdTake(p){
  const dir=p.slice(0,p.lastIndexOf('/')),n=p.slice(p.lastIndexOf('/')+1);
- try{say('#sdMsg2','กำลังคัดลอก '+n+' จากเกจ...');const d=await sdGet(dir,n);
-  const old=await LIB.get(p);
-  if(old&&!sameBytes(old,d)&&!confirm(n+' มีอยู่ในแอปแล้ว (คนละไฟล์กัน)\nแทนที่ด้วยไฟล์จาก SD?')){say('#sdMsg2','');return;}
-  await LIB.put(p,d);say('#sdMsg2','คัดลอก '+n+' เข้าแอปแล้ว ✓','ok');
-  if(dir==='/XDF'){loadXdfs();await loadXdfSd(n,false);}else{loadBins();await loadBinSd(n);}
+ const f=(dir==='/XDF'?sdX:sdOn).find(x=>x.n===n);
+ // a long name from a PC card reader is kept in the app under a short one: the gauge can take it back later
+ const an=dir==='/MAPS'&&!is83(n)?shortName(n)+'.BIN':n,ap=dir+'/'+an;
+ try{say('#sdMsg2','กำลังคัดลอก '+n+' จากเกจ...');const d=await sdGet(dir,n,f?f.s:null);
+  const old=await LIB.get(ap);
+  if(old&&!sameBytes(old,d)&&!confirm(an+' มีอยู่ในแอปแล้ว (คนละไฟล์กัน)\nแทนที่ด้วยไฟล์ '+n+' จาก SD?')){say('#sdMsg2','');return;}
+  try{await LIB.put(ap,d);}catch(e){throw new Error('เก็บไฟล์ในมือถือไม่สำเร็จ — พื้นที่ในมือถือเต็ม หรือเบราว์เซอร์อยู่ในโหมดส่วนตัว');}
+  say('#sdMsg2','คัดลอก '+n+' เข้าแอปแล้ว'+(an!==n?' (ชื่อในแอป '+an+')':'')+' ✓','ok');
+  if(dir==='/XDF'){loadXdfs();await loadXdfSd(an,false);}else{loadBins();await loadBinSd(an);}
  }catch(err){say('#sdMsg2',err.message||'คัดลอกไม่สำเร็จ','err');}
 }
 function sameBytes(a,b){const x=new Uint8Array(a),y=new Uint8Array(b);if(x.length!==y.length)return false;for(let i=0;i<x.length;i++)if(x[i]!==y[i])return false;return true;}
@@ -1434,7 +1459,7 @@ async function sendTo(n,msgId,barId){
   const j=await upload('/api/put?p=/MAPS/'+n,new Blob([d]),p=>{bar(barId,p);say(msgId,'กำลังส่ง '+n+' เข้าเกจ '+p+'%');});
   bar(barId,null);
   if(j.ok){say(msgId,'ส่ง '+n+' เข้า SD ของเกจแล้ว ✓ กด ⚡ อัดลงกล่อง ได้เลย','ok');loadSd();return true;}
-  say(msgId,'เกจบันทึกไม่สำเร็จ '+(j.msg||'')+' (มี SD การ์ดไหม?)','err');
+  say(msgId,j.msg==='ram'?'หน่วยความจำเกจไม่พอชั่วคราว — รอสักครู่แล้วกดส่งใหม่':j.msg==='path'?'ชื่อไฟล์ '+n+' ยาวเกินไป — บันทึกเป็นชื่อใหม่ (ไม่เกิน 8 ตัว) แล้วส่งอีกครั้ง':j.msg==='busy'?'เกจกำลังทำงานอื่นอยู่ — ลองใหม่อีกครั้ง':'เกจบันทึกไม่สำเร็จ '+(j.msg||'')+' (มี SD การ์ดไหม? การ์ดเต็มหรือเปล่า?)','err');
  }catch(err){bar(barId,null);say(msgId,'การเชื่อมต่อหลุด — ลองใหม่','err');}
  return false;
 }
@@ -2204,10 +2229,13 @@ function openBinFile(f){
 }
 // app: a BIN picked from the phone is kept in the app (8-letter name like on the gauge) and opened from there
 async function importBin(f){
- await loadBins();let nm=prompt('ชื่อไฟล์ในแอป (ไม่เกิน 8 ตัว A-Z 0-9 _ -)',shortName(f.name));if(nm==null)return;nm=shortName(nm);
+ // read first: some phones let a picked file go once the page waits for something else
+ let d;try{tMsg('กำลังอ่าน '+f.name+'...');d=await readPicked(f);}catch(e){tMsg(e.message,'err');return;}
+ await loadBins();let nm=prompt('ชื่อไฟล์ในแอป (ไม่เกิน 8 ตัว A-Z 0-9 _ -)',shortName(f.name));if(nm==null){tMsg('');return;}nm=shortName(nm);
  if(sdBins.some(x=>x.n===nm+'.BIN')&&!confirm(nm+'.BIN มีอยู่แล้วในแอป เขียนทับ?'))return;
- try{const j=await fsPut('/MAPS',nm+'.BIN',f);if(!j.ok)throw 0;await loadBins();await loadBinSd(nm+'.BIN');}
- catch(e){tMsg('เก็บไฟล์ในมือถือไม่สำเร็จ (พื้นที่เต็ม?)','err');}
+ try{const j=await fsPut('/MAPS',nm+'.BIN',new Blob([d]));if(!j.ok)throw 0;}
+ catch(e){tMsg('เก็บไฟล์ในมือถือไม่สำเร็จ — พื้นที่ในมือถือเต็ม หรือเบราว์เซอร์อยู่ในโหมดส่วนตัว','err');return;}
+ await loadBins();await loadBinSd(nm+'.BIN');
 }
 $('#xdfIn').onchange=e=>{const f=e.target.files[0];e.target.value='';openXdfFile(f);};
 $('#binIn').onchange=e=>{const f=e.target.files[0];e.target.value='';openBinFile(f);};
@@ -2246,8 +2274,13 @@ async function fwLoad(){
   const fit=all.filter(r=>r.active!==false&&r.file&&(!r.chip||(g&&r.chip===g.id))).sort((a,b)=>t(b)-t(a));
   if(fit.length){const r=fit[0];m={ver:r.ver,file:r.file,notes:r.notes||'',mine:(r.audience||[]).indexOf('all')<0,date:t(r)?new Date(t(r)).toLocaleDateString('th-TH'):''};}
  }catch(e){}
- if(!m){try{const r=await fetch('fw.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(j&&j.ver)m={ver:j.ver,file:j.file,date:j.date||'',notes:''};}}catch(e){}}
+ // the newest program on this website (fw.json) is offered too when it is newer than the admin's release
+ try{const r=await fetch('fw.json',{cache:'no-store'});if(r.ok){const j=await r.json();
+  if(j&&j.ver&&(!m||fwNewer(j.ver,m.ver)))m={ver:j.ver,file:j.file,date:j.date||'',notes:j.name||''};}}catch(e){}
  if(m)fwMeta=m;fwShow();}
+// "6.3" > "6.2" > "5.6h" > "5.6"
+function fwNewer(a,b){const p=v=>String(v||'').split('.').map(x=>{const m=/^(\d*)(.*)$/.exec(x);return[parseInt(m[1])||0,m[2]||''];});
+ const x=p(a),y=p(b);for(let i=0;i<Math.max(x.length,y.length);i++){const s=x[i]||[0,''],t=y[i]||[0,''];if(s[0]!==t[0])return s[0]>t[0];if(s[1]!==t[1])return s[1]>t[1];}return false;}
 function fwShow(){
  const g=acGaugeLocal(),cur=cfg.fw||(g&&g.fw)||'';
  if(fwMeta)$('#fwInfo').innerHTML=(fwMeta.mine?'<b style="color:#ffb020">★ อัปเดตสำหรับเกจของคุณ</b><br>':'')+'เวอร์ชันล่าสุด FW '+esc(fwMeta.ver)+(fwMeta.date?' ('+esc(fwMeta.date)+')':'')+
@@ -3006,6 +3039,10 @@ const flHex=b=>((fwCrc(b)^0xFFFFFFFF)>>>0).toString(16).toUpperCase().padStart(8
 const flCalm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const FL_RES={2:'ไม่พบกล่อง ECU หรือกล่องไม่ตอบ',3:'ขอสิทธิ์จากกล่องไม่สำเร็จ',4:'กล่องไม่ยอมรับไฟล์นี้ (ไฟล์อาจไม่ตรงรุ่น)',5:'ลบข้อมูลเดิมในกล่องไม่สำเร็จ',6:'กล่องหยุดตอบระหว่างเขียน',7:'กล่องปฏิเสธข้อมูล',8:'เขียนครบแล้ว แต่กล่องไม่ส่งผลตรวจสอบ',9:'ผลตรวจสอบไม่ผ่าน',10:'อ่านไฟล์จาก SD ไม่ได้',11:'ไฟล์ใน SD ถูกเปลี่ยนระหว่างทำงาน',12:'ยกเลิกแล้ว กล่องไม่ถูกแตะต้อง',255:'เกจดับระหว่างอัด (กุญแจถูกปิด หรือไฟหลุด)'};
 const FL_BLK={engine:['ดับเครื่องก่อน','เปิดกุญแจค้างไว้ แต่ห้ามสตาร์ท'],batt:['แบตเตอรี่ต่ำเกินไป','ชาร์จหรือต่อเครื่องชาร์จก่อน'],nokey:['ไฟล์นี้ไม่มีรหัสสำหรับอัด','ใช้ไฟล์เต็มจากกล่องจริง'],nocks:['หา checksum ในไฟล์ไม่เจอ','ไฟล์อาจไม่สมบูรณ์'],bad:['ชนิดไฟล์ไม่รองรับ','เกจอัดได้เฉพาะกล่อง Shindengen'],read:['เกจอ่านไฟล์ไม่ได้','ลองส่งไฟล์ใหม่']};
+// FW 6.3 says why the card did not give the file (fe)
+const FL_FE={ram:['หน่วยความจำเกจไม่พอชั่วคราว','กด ลองใหม่ อีกครั้ง'],gone:['เกจหาไฟล์ใน SD ไม่เจอ','ส่งไฟล์เข้าเกจใหม่'],open:['เกจอ่านไฟล์ใน SD ไม่ได้','ถอดแล้วเสียบการ์ดใหม่ หรือส่งไฟล์ใหม่']};
+const flBlk=j=>j.block==='read'&&FL_FE[j.fe]?FL_FE[j.fe]:FL_BLK[j.block];
+const flRes=j=>j.res===10&&FL_FE[j.fe]?FL_FE[j.fe][0]:FL_RES[j.res];
 
 function flWin(on){FL.on=on;mod('#mFlash',on);flPill();if(on)flRun();}
 function flPill(){$('#ecuDot').classList.toggle('hide',!(FL.job||(!LINK&&flJobNow())));ecuDraw();const j=FL.job||(!LINK&&flJobNow());$('#flPl').classList.toggle('on',!!j&&!FL.on);
@@ -3017,7 +3054,7 @@ async function flOpen(n,src){
  ['#mFile','#mSave','#mSend'].forEach(m=>mod(m,false));FL.tk++;FL.st=null;FL.risk=false;FL.err=null;FL.data=null;FL.crc='';
  if(!n){FL.n='';flStep('pick');flWin(true);flList();return;}
  if(src!=='sd'&&dirty&&binSd===n&&!confirm('มีค่าที่แก้แล้วยังไม่ได้บันทึก\nจะอัดไฟล์ '+n+' ฉบับที่บันทึกไว้ล่าสุด ต่อไหม?'))return;
- FL.n=n;FL.src=src==='sd'?'sd':'app';flWin(true);
+ FL.n=n;FL.an=n;FL.src=src==='sd'?'sd':'app';flWin(true);
  if(FL.src==='app'){
   try{FL.data=new Uint8Array(await fsGet('/MAPS',n));}catch(e){return flStop('ไม่พบไฟล์นี้ในแอป','ลองเลือกไฟล์ใหม่อีกครั้ง');}
   if(!isSh(FL.data))return flStop('ไฟล์นี้อัดผ่านเกจไม่ได้','เกจอัดได้เฉพาะไฟล์ของกล่อง Shindengen');
@@ -3036,6 +3073,8 @@ async function flGo(){
   return flStop('เกจไม่ตอบ','ขยับมือถือเข้าใกล้เกจ แล้วลองใหม่',true);};
  try{let j=null;
   if(FL.src==='app'){
+   // the gauge writes short names only: a long one (library, older copies) goes in as NAME.BIN
+   if(!is83(FL.n)){FL.n=shortName(FL.n)+'.BIN';$('#flF').textContent=FL.n;}
    const sent=load('flSent',{}),ls=await getJ('/api/ls?d=/MAPS');if(gone())return;
    if(!ls.sd)return flStop('ไม่พบการ์ด SD ในเกจ','ใส่การ์ด SD แล้วลองใหม่',true);
    const old=(ls.files||[]).find(f=>f.n===FL.n);let same=false,known=false;
@@ -3044,9 +3083,11 @@ async function flGo(){
    if(!same){
     if(old&&!known&&!confirm('ใน SD ของเกจมี '+FL.n+' อยู่แล้ว (คนละไฟล์กัน)\nแทนที่ด้วยไฟล์จากมือถือ?')){postJ('/api/flash',{a:'close'});return flStop('ยังไม่ได้ส่งไฟล์','ไฟล์ใน SD ยังอยู่เหมือนเดิม บันทึกไฟล์ในแอปเป็นชื่ออื่น แล้วอัดใหม่ได้');}
     const u=await upload('/api/put?p=/MAPS/'+FL.n,new Blob([FL.data]),p=>{FL.tgt=p;});if(gone())return;
-    if(!u.ok)return flStop('เกจบันทึกไฟล์ลง SD ไม่ได้',u.msg==='busy'?'เกจกำลังทำงานอื่นอยู่':'การ์ดอาจเต็มหรือเสีย',true);
+    if(!u.ok)return flStop('เกจบันทึกไฟล์ลง SD ไม่ได้',u.msg==='busy'?'เกจกำลังทำงานอื่นอยู่':u.msg==='ram'?'หน่วยความจำเกจไม่พอชั่วคราว รอสักครู่แล้วกดลองใหม่':u.msg==='sd'?'ไม่พบการ์ด SD ในเกจ':'การ์ดอาจเต็มหรือเสีย',true);
     sent[FL.n]=FL.crc;store('flSent',sent);FL.tgt=100;j=await ask();}
   }else{FL.tgt=100;j=await ask();}
+  // the gauge had no RAM for the file at that moment (its secure link holds a lot): ask it again
+  for(let k=0;k<3&&j&&j.ok&&j.st==='check'&&j.block==='read'&&j.fe==='ram'&&!gone();k++){await new Promise(z=>setTimeout(z,1500));if(gone())return;j=await ask();}
   if(gone())return;
   if(!j||!j.ok)return bad(j||{});
   if(FL.src==='app'&&j.crc!==FL.crc)return flStop('ไฟล์ที่เกจได้รับไม่ครบ','ยังไม่มีอะไรถูกอัด กดลองใหม่เพื่อส่งไฟล์อีกครั้ง',true);
@@ -3120,7 +3161,7 @@ function flStep(s){
  else if(s==='run')h='<div class="flrun">'+ring()+'<div class="flw1"><div class="flt" id="flTt" aria-live="polite"></div><div class="flg" id="flG"><div><b>INIT</b>เตรียม</div><div><b>ERASE</b>ลบของเดิม</div><div><b>WRITE</b>เขียน</div><div><b>VERIFY</b>ตรวจสอบ</div></div>'+(FL.data?'<canvas class="flmap" id="flMp" aria-hidden="true"></canvas>':'')+'<div class="flc'+(FL.data?' hide':'')+'" id="flC" aria-hidden="true">'+'<i></i>'.repeat(96)+'</div><div class="flv"><div><b id="flV1">0:00</b><span>ผ่านไป</span></div><div><b id="flV2">-</b><span>เหลือประมาณ</span></div><div><b id="flV3">-</b><span>เขียนแล้ว</span></div></div><div class="flk" id="flK"></div><div class="fla hide" id="flCn"><button class="b o" data-fl="cancel">ยกเลิก (กล่องยังไม่ถูกแตะ)</button></div></div></div>';
  else if(s==='ok'){const t=FL.st.t||0;h='<div class="flrun">'+ring('g','<path class="ck" d="M82 122l27 27 50-56"/>',true)+'<div><div class="flt">อัดสำเร็จ</div><div class="fls">'+esc(FL.n)+' อยู่ในกล่องแล้ว ใช้เวลา '+flMs(t)+'</div><div class="flw1"><div class="flk g"><b>ปิดกุญแจรถ แล้วสตาร์ทใหม่</b> เพื่อเริ่มใช้ไฟล์นี้</div><div class="fla"><button class="b r" data-fl="done">เสร็จสิ้น</button></div></div></div></div>';}
  else if(s==='bad'){const j=FL.st||{},e=!!j.er,c=j.res===12;
-  h='<div class="flrun">'+ring(c?'y':'','<path class="ck" d="'+(c?'M120 78v52M120 158v1':'M92 92l56 56M148 92l-56 56')+'"/>',true)+'<div><div class="flt">'+(c?'ยกเลิกแล้ว':e?'อัดไม่สำเร็จ ห้ามสตาร์ทรถ':'อัดไม่สำเร็จ กล่องยังเหมือนเดิม')+'</div><div class="fls">'+esc(FL_RES[j.res]||'ไม่ทราบสาเหตุ')+'</div><div class="flw1">'+
+  h='<div class="flrun">'+ring(c?'y':'','<path class="ck" d="'+(c?'M120 78v52M120 158v1':'M92 92l56 56M148 92l-56 56')+'"/>',true)+'<div><div class="flt">'+(c?'ยกเลิกแล้ว':e?'อัดไม่สำเร็จ ห้ามสตาร์ทรถ':'อัดไม่สำเร็จ กล่องยังเหมือนเดิม')+'</div><div class="fls">'+esc(flRes(j)||'ไม่ทราบสาเหตุ')+'</div><div class="flw1">'+
    (c?'':e?'<div class="flk r"><b>ข้อมูลเดิมในกล่องถูกลบไปแล้ว</b> ปิดกุญแจ เปิดใหม่ แล้วกดอัดซ้ำทันที กล่องกู้คืนได้'+(+cfg.fl>=2&&!j.sl&&j.res<10?' รอบหน้าแอปจะเลือกแบบชัวร์ให้':'')+'</div>':'<div class="flk y">ปิดกุญแจ รอสักครู่ เปิดใหม่ แล้วลองอีกครั้ง</div>')+
    '<div class="fla"><button class="b" data-fl="done">ปิด</button><button class="b r" data-fl="again">อัดอีกครั้ง</button></div></div></div></div>';}
  else if(s==='gone')h='<div class="flw1"><div class="flt">เกจไม่มีงานอัดค้างอยู่แล้ว</div><div class="flk y">ถ้าที่จอเกจขึ้น <b>แฟลชสำเร็จ</b> และมีคนกดปิดไป แปลว่าเสร็จแล้ว<br>ถ้าเกจดับระหว่างอัด <b>ห้ามสตาร์ทรถ</b> ให้อัดไฟล์ซ้ำทันที</div><div class="fla"><button class="b" data-fl="done">ปิด</button><button class="b r" data-fl="again">อัดอีกครั้ง</button></div></div>';
@@ -3134,7 +3175,7 @@ const flMs=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 function flUpd(){
  const j=FL.st||{};
  if(FL.step==='check'&&$('#flQ')){
-  const b=FL_BLK[j.block],row=(c,t,v)=>'<div class="'+c+'"><i>'+(c==='k'?'✓':c==='r'?'✕':'!')+'</i><span>'+t+'</span><small>'+v+'</small></div>';
+  const b=flBlk(j),row=(c,t,v)=>'<div class="'+c+'"><i>'+(c==='k'?'✓':c==='r'?'✕':'!')+'</i><span>'+t+'</span><small>'+v+'</small></div>';
   const fileBad=b&&!['engine','batt'].includes(j.block);
   let h=row(fileBad?'r':'k','ไฟล์ในเกจ',fileBad?b[0]:esc(j.type||'')+' · '+kb(j.size||0));
   h+=j.link?row('k','กล่อง ECU',esc((ecuPart(j.ecm)||{}).p||j.ecm||'ต่ออยู่')):j.rsc===2?row('k','กล่อง ECU','โหมดกู้ พร้อมรับไฟล์'):row('y','กล่อง ECU','ยังไม่เจอ — เปิดกุญแจรถ');
@@ -3193,7 +3234,7 @@ $('#mFlash').addEventListener('click',e=>{
  else if(a==='done')flClose();
  else if(a==='pick'){if(LINK)postJ('/api/flash',{a:'close'});flOpen();}
  else if(a==='upd'){flWin(false);FL.step='';showTab('set');setTimeout(()=>{const c=$('#fwWifi');if(c)c.scrollIntoView({block:'center'});},200);}
- else if(a==='again'){const n=FL.n,s=FL.src;b.disabled=true;if(FL.step==='bad'&&FL.st&&[5,6,7,8,9].includes(FL.st.res))FL.slow=true;(LINK&&(FL.step==='bad')?postJ('/api/flash',{a:'close'}):Promise.resolve()).then(()=>{FL.step='';flOpen(n,s);});}
+ else if(a==='again'){const s=FL.src,n=s==='app'&&FL.an?FL.an:FL.n;b.disabled=true;if(FL.step==='bad'&&FL.st&&[5,6,7,8,9].includes(FL.st.res))FL.slow=true;(LINK&&(FL.step==='bad')?postJ('/api/flash',{a:'close'}):Promise.resolve()).then(()=>{FL.step='';flOpen(n,s);});}
  else if(a==='fast'||a==='slow'){FL.slow=a==='slow';store('flSlow',FL.slow);flUpd();}
  else if(a==='cancel'){b.disabled=true;postJ('/api/flash',{a:'cancel'}).then(j=>{b.disabled=false;if(!j.ok)tMsg('ยกเลิกไม่ทันแล้ว — ปล่อยให้อัดจนเสร็จ','warn');});}
 });
