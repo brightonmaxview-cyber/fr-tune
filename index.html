@@ -2288,26 +2288,36 @@ function fwShow(){
  $('#fwGo').classList.toggle('hide',!('serial' in navigator));
  fwCached().then(b=>{const v=b?fwVerOf(b):'';$('#fwFile').innerHTML=v?'ไฟล์ในมือถือ: <b>FW '+esc(v)+'</b> ✓ พร้อมอัปเดตผ่าน Wi-Fi':'ยังไม่มีไฟล์อัปเดตในมือถือ — ต่ออินเทอร์เน็ตแล้วกด “โหลดไฟล์อัปเดต”';
   // online, not on the gauge Wi-Fi, the gauge is older: keep the new file ready in the phone
-  if(fwMeta&&v!==fwMeta.ver&&cur&&cur!==fwMeta.ver&&navigator.onLine&&!LINK&&!fwShow.dl){fwShow.dl=1;fwFetch().catch(()=>{fwShow.dl=0;});}});}
+  if(fwMeta&&v!==fwMeta.ver&&cur&&cur!==fwMeta.ver&&navigator.onLine&&!LINK&&!fwShow.dl){fwShow.dl=1;
+   $('#fwFile').innerHTML='กำลังดาวน์โหลดไฟล์อัปเดต FW '+esc(fwMeta.ver)+' อัตโนมัติ...';
+   fwFetch(p=>{if(p>=0)$('#fwFile').innerHTML='กำลังดาวน์โหลดไฟล์อัปเดต FW '+esc(fwMeta.ver)+' '+p+'%';}).then(()=>fwShow()).catch(()=>{fwShow.dl=0;fwShow();});}});}
 /* ---- update over Wi-Fi (gauge FW 5.8+): ① online: the file is kept in the phone ② on the gauge Wi-Fi: file -> gauge SD
    (/api/put /FWUP/NEW.FRP), /api/fwgo -> the gauge's update mode checks + writes it (recovery/), answer in /cfg "fwr" */
 const FW_KEY='_fw/update.frup';
 async function fwCached(){try{const d=await LIB.get(FW_KEY);if(!d)return null;const b=new Uint8Array(d);return b.length>1024?b:null;}catch(e){return null;}}
 const fwVerOf=b=>new TextDecoder().decode(b.slice(32,48)).replace(/\0[\s\S]*$/,'');
-async function fwFetch(){
+async function fwFetch(onProg){
  if(!fwMeta)await fwLoad();if(!fwMeta)throw new Error('ยังไม่มีข้อมูลอัปเดต — ต้องต่ออินเทอร์เน็ต');
  const c=await fwCached();if(c&&fwVerOf(c)===fwMeta.ver)return c;
  const r=await fetch(fwMeta.file||'fw.frup',{cache:'no-store'});if(!r.ok)throw new Error('โหลดไฟล์อัปเดตไม่ได้ — ต้องต่ออินเทอร์เน็ต');
- const b=new Uint8Array(await r.arrayBuffer());if(b.length<1024||String.fromCharCode(...b.slice(0,4))!=='FRUP')throw new Error('ไฟล์อัปเดตเสีย — ลองใหม่');
+ // read the body as a stream so the page can show "กำลังดาวน์โหลด N%" instead of freezing
+ const total=+(r.headers.get('content-length')||0);let b;
+ if(onProg&&r.body&&r.body.getReader){const rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onProg(total?Math.min(99,Math.round(got*100/total)):-1,got);}
+  b=new Uint8Array(got);let o=0;for(const p of parts){b.set(p,o);o+=p.length;}}
+ else b=new Uint8Array(await r.arrayBuffer());
+ if(onProg)onProg(100,b.length);
+ if(b.length<1024||String.fromCharCode(...b.slice(0,4))!=='FRUP')throw new Error('ไฟล์อัปเดตเสีย — ลองใหม่');
  await LIB.put(FW_KEY,b.buffer);fwShow();return b;}
 const FWERR={sd:'ไม่พบการ์ด SD ในเกจ — อัปเดตผ่าน Wi-Fi ต้องมีการ์ด SD',file:'ไฟล์อัปเดตไม่ถูกต้อง — กดโหลดไฟล์อัปเดตใหม่',chip:'ไฟล์นี้ทำไว้สำหรับเกจเครื่องอื่น',busy:'เกจกำลังอัดไฟล์ ECU อยู่ — รอให้เสร็จก่อน',
  nofile:'ไม่พบไฟล์ในเกจ — ส่งใหม่อีกครั้ง',norec:'เกจนี้ยังไม่มีโหมดอัปเดต — ต้องลงที่ร้าน',write:'เขียนลงการ์ด SD ไม่ได้ (การ์ดเต็ม?)',path:'เกจนี้ยังอัปเดตผ่าน Wi-Fi ไม่ได้'};
 function fwBusy(on){$('#fwWifi').disabled=on;$('#fwGo').disabled=on;$('#fwDl').disabled=on;}
 $('#fwDl').onclick=async()=>{
  if(LINK){say('#fwMsg','ตอนนี้ต่อ Wi-Fi เกจอยู่ (ไม่มีเน็ต) — สลับไปใช้เน็ตมือถือก่อน แล้วกดโหลด','err');return;}
- fwBusy(true);say('#fwMsg','กำลังโหลดไฟล์อัปเดต...');
- try{const b=await fwFetch();say('#fwMsg','โหลดเก็บไว้แล้ว ✓ FW '+fwVerOf(b)+' — ต่อ Wi-Fi เกจ แล้วกด “อัปเดตผ่าน Wi-Fi”','ok');}
- catch(e){say('#fwMsg',e.message||'โหลดไม่ได้','err');}fwBusy(false);};
+ fwBusy(true);bar('#fwBar',0);say('#fwMsg','กำลังเริ่มดาวน์โหลด...');
+ try{const b=await fwFetch((p,got)=>{bar('#fwBar',p<0?null:p);say('#fwMsg',p<0?'กำลังดาวน์โหลด... '+Math.round(got/1024)+' KB':'กำลังดาวน์โหลดไฟล์อัปเดต '+p+'%');});
+  bar('#fwBar',null);say('#fwMsg','โหลดเก็บไว้แล้ว ✓ FW '+fwVerOf(b)+' — ต่อ Wi-Fi เกจ แล้วกด “อัปเดตผ่าน Wi-Fi”','ok');}
+ catch(e){bar('#fwBar',null);say('#fwMsg',e.message||'โหลดไม่ได้','err');}fwBusy(false);};
 $('#fwWifi').onclick=async()=>{
  if(!LINK){say('#fwMsg','ต่อ Wi-Fi ของเกจก่อน แล้วรอให้ขึ้น “ต่อเกจแล้ว”','err');return;}
  if(!cfg.fwup){say('#fwMsg','เกจนี้ (FW '+(cfg.fw||'?')+') ยังอัปเดตผ่าน Wi-Fi ไม่ได้ — อัปเดตครั้งแรกด้วยสาย USB กับคอมพิวเตอร์','err');return;}
@@ -3179,6 +3189,11 @@ function flUpd(){
   const fileBad=b&&!['engine','batt'].includes(j.block);
   let h=row(fileBad?'r':'k','ไฟล์ในเกจ',fileBad?b[0]:esc(j.type||'')+' · '+kb(j.size||0));
   h+=j.link?row('k','กล่อง ECU',esc((ecuPart(j.ecm)||{}).p||j.ecm||'ต่ออยู่')):j.rsc===2?row('k','กล่อง ECU','โหมดกู้ พร้อมรับไฟล์'):row('y','กล่อง ECU','ยังไม่เจอ — เปิดกุญแจรถ');
+  // รุ่นรถ + จำนวนการอัด (เอาจากที่อ่านไว้ในหน้า ECU ถ้าเป็นกล่องเดียวกัน)
+  const vmod=(E&&E.ecm===j.ecm&&E.veh)||((ecuPart(j.ecm)||{}).n)||'';
+  if(j.link&&vmod)h+=row('k','รุ่นรถ',esc(vmod));
+  const vcnt=(E&&E.ecm===j.ecm&&E.cnt>=0)?E.cnt:(j.cnt>=0?j.cnt:null);
+  if(j.link&&vcnt!=null)h+=row('k','จำนวนการอัด',vcnt+' ครั้ง');
   $$('#flSp button').forEach(x=>x.classList.toggle('on',(x.dataset.fl==='slow')===FL.slow));
   $('#flTm').textContent='เริ่มแล้วห้ามปิดกุญแจรถจนกว่าจะเสร็จ (ประมาณ '+(FL.slow?'9':'5')+' นาที)'+(FL.slow?' แบบชัวร์ให้เวลากล่องมากขึ้น เหมาะกับสายยาวหรือเคยอัดไม่ผ่าน':'');
   h+=!j.link||!j.known?row('y','ไฟล์ตรงกับรถ','ตรวจไม่ได้'):j.match?row('k','ไฟล์ตรงกับรถ','ตรงกัน'):row('r','ไฟล์ตรงกับรถ','รหัสกล่องไม่ตรงกับไฟล์');
@@ -3630,7 +3645,8 @@ function ecuDraw(){
  $('#eH').className='ep eh '+k+(old?' old':'');setTxt('#eSt',t);setTxt('#eHx',s);
  const b=$('#eBtn'),bt=k==='off'?'วิธีเชื่อมต่อ':k==='run'?'ดูสถานะ':live&&id?'คัดลอก':'';b.classList.toggle('hide',!bt);setTxt('#eBtn',bt);
  ecuIdShow(id);
- ecuSet('#ePn',id?p?(p.near?'<small>ตระกูลเดียวกับ</small> ':'')+esc(p.p||p.n)+(p.p&&p.n?'<br>'+esc(p.n):'')+' <small>· '+(p.k==='S'?'Shindengen':'Keihin')+'</small>':'<small>เบอร์กล่องนี้ยังไม่มีในตาราง</small>':'<small>'+(k==='dead'?'อ่านไอดีไม่ได้ เพราะโปรแกรมในกล่องหายไป':'เบอร์กล่องจะขึ้นเมื่อกล่องตอบ')+'</small>');
+ const vn=(e&&e.veh)||'';   // รุ่นรถจากไอดีกล่อง (ตารางในเกจ) — vex=0 คือเจอเฉพาะตระกูลเดียวกัน
+ ecuSet('#ePn',(vn&&id?'<b class="vmod">'+esc(vn)+(e&&e.vex===0?' <small>· รุ่นใกล้เคียง</small>':'')+'</b><br>':'')+(id?p?(p.near?'<small>ตระกูลเดียวกับ</small> ':'')+esc(p.p||p.n)+(p.p&&p.n&&!vn?'<br>'+esc(p.n):'')+' <small>· '+(p.k==='S'?'Shindengen':'Keihin')+'</small>':'<small>เบอร์กล่องนี้ยังไม่มีในตาราง</small>':'<small>'+(k==='dead'?'อ่านไอดีไม่ได้ เพราะโปรแกรมในกล่องหายไป':'เบอร์กล่องจะขึ้นเมื่อกล่องตอบ')+'</small>'));
  const q=(c,n,v,unit)=>'<div class="'+(v==null?'n':c)+'"><span>'+n+'</span><b>'+(v==null?'-':v)+(unit&&v!=null?'<small>'+unit+'</small>':'')+'</b></div>',x=e&&(e.link||old)?e:{},on=x.rpm>=300;
  ecuSet('#eRd',q('','จำนวนการอัด',x.cnt>=0?x.cnt:null,'ครั้ง')+q(x.batt<11.8?'r':x.batt<12.1?'y':'g','แบตเตอรี่',x.batt!=null?(+x.batt).toFixed(1):null,'V')+
   q(on?'y':'','เครื่องยนต์',x.rpm==null?null:on?x.rpm:'ดับอยู่',on?'rpm':'')+q('','น้ำหล่อเย็น',x.ect,'°C')+
@@ -3728,10 +3744,20 @@ function ecuToolDraw(){
  else if(st==='ok')h='<div class="eto">✓</div><h4>'+o[0]+'แล้ว</h4>'+(eTool.op==='fcnt'?'<div class="big">'+(E&&E.cnt>=0?E.cnt:'-')+'<small>ครั้ง</small></div><p>จำนวนที่กล่องตอบกลับมาหลังลบ</p>':'<p>ปิดกุญแจรถ รอสักครู่ แล้วเปิดใหม่</p>')+'<button class="b r" data-te="x">เสร็จสิ้น</button>';
  else if(st)h='<div class="eto r">!</div><h4>ยังไม่สำเร็จ</h4><p>'+esc(st)+'</p><div class="fla"><button class="b" data-te="x">ปิด</button><button class="b r" data-te="again">ลองใหม่</button></div>';
  else if(eTool.op!=='fcnt')h=ECU_IC[o[1]].replace('<svg','<svg class="ic"')+'<h4>'+o[0]+'</h4><p>'+o[2]+'</p>'+hold+x;
- else{const on=!!(eWz&&eWz.t),cyc=ecuCycled(),ok=cyc&&!!E.link,c=(n,a,s)=>'<div class="'+s+'"><i>'+(s==='dn'?'✓':n)+'</i><span>'+a+'</span></div>',n=E&&E.cnt>=0?E.cnt:eLast&&eLast.e.cnt>=0?eLast.e.cnt:'-';
-  h='<h4>ลบจำนวนการอัด</h4><div class="big">'+n+'<small>ครั้ง</small></div><div class="ets">'+
-   c(1,'ปิดกุญแจรถ 5 วินาที เกจจะดับไปด้วย ไม่ต้องปิดหน้านี้',!on?'':cyc||!LINK?'dn':'on')+c(2,'เปิดกุญแจ รอเกจติด ถ้ามือถือสลับไป Wi-Fi อื่น ให้ต่อ Wi-Fi เกจอีกครั้ง',!on?'':ok?'dn':cyc||!LINK?'on':'')+c(3,'กดค้างเพื่อยืนยัน',ok?'on':'')+'</div>'+
-   (!on?'<button class="b r" data-te="wz" style="width:100%;padding:14px">เริ่ม</button>'+x:ok?hold+x:(cyc?'':'<button class="lnk" data-te="skip">ปิด-เปิดกุญแจแล้ว ข้ามขั้นนี้</button>')+x);}
+ else{const on=!!(eWz&&eWz.t),
+   reb=on&&LINK&&E&&E.up!=null&&E.up*1000<Date.now()-eWz.t+1500,     // เกจ reboot หลังกดเริ่มแล้ว (ปิด-เปิดกุญแจมาแล้ว)
+   fcr=E&&E.fcr!=null?E.fcr:(eLast&&eLast.e?eLast.e.fcr:null),
+   done=on&&LINK&&fcr===1,fail=on&&LINK&&fcr===2,
+   c=(n,a,s)=>'<div class="'+s+'"><i>'+(s==='dn'?'✓':n)+'</i><span>'+a+'</span></div>',
+   cnt=E&&E.cnt>=0?E.cnt:eLast&&eLast.e&&eLast.e.cnt>=0?eLast.e.cnt:'-';
+  if(done)h='<div class="eto">✓</div><h4>ลบจำนวนการอัดแล้ว</h4><div class="big">'+cnt+'<small>ครั้ง</small></div><p>จำนวนที่กล่องตอบกลับมาหลังลบ</p><button class="b r" data-te="xok">เสร็จสิ้น</button>';
+  else if(fail)h='<div class="eto r">!</div><h4>ยังไม่สำเร็จ</h4><p>กล่องไม่ยอมลบจำนวน ลองปิด-เปิดกุญแจแล้วทำซ้ำอีกครั้ง กล่องบางรุ่นล็อกจำนวนไว้</p><div class="fla"><button class="b" data-te="x">ปิด</button><button class="b r" data-te="again">ลองใหม่</button></div>';
+  else h='<h4>ลบจำนวนการอัด</h4><div class="big">'+cnt+'<small>ครั้ง</small></div><div class="ets">'+
+   c(1,'กดเริ่ม เพื่อสั่งเกจเตรียมลบ (กดได้แม้เครื่องติดอยู่)',on?'dn':'on')+
+   c(2,'ปิดกุญแจรถ 5 วินาที เกจจะดับไปด้วย ไม่ต้องปิดหน้านี้',!on?'':reb?'dn':'on')+
+   c(3,'เปิดกุญแจ รอเกจติด เกจจะลบจำนวนให้เองทันที',!on?'':reb?'on':'')+'</div>'+
+   (!on?'<button class="b r" data-te="wz" style="width:100%;padding:14px">เริ่ม</button>'+x
+      :'<div class="etr" style="margin:8px auto"></div><p>'+(reb?'เกจกำลังลบจำนวน... รอสักครู่':LINK?'ปิดกุญแจรถได้เลย (ค้างไว้ ~5 วิ) แล้วเปิดใหม่':'รอเกจกลับมา... ถ้ามือถือสลับ Wi-Fi อื่น ให้ต่อ Wi-Fi เกจอีกครั้ง')+'</p><button class="lnk" data-te="x">ปิดหน้านี้ไว้ก่อน (เกจจะลบให้เองหลังเปิดกุญแจ)</button>');}
  if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;const k=$('#eHd');if(k)holdBtn(k,ecuToolGo,ecuToolHold);}}
 async function ecuToolGo(){
  const op=eTool.op,c0=E?E.cnt:-1;eTool.st='run';ecuToolDraw();const r=await ecuDo(op);
@@ -3739,11 +3765,20 @@ async function ecuToolGo(){
  if(eTool.st==='ok'&&op==='fcnt'){eWz=null;store('ecuWz',null);}
  ecuToolDraw();}
 function ecuWzTick(){if($('#mTool').classList.contains('on')&&!eTool.st)ecuToolDraw();}
+// ลบจำนวนการอัดแบบมีขั้นตอน: กด "เริ่ม" = สั่งเกจตั้งธงไว้ (a=fcntarm) ตอนนี้เลย จากนั้นผู้ใช้ปิด-เปิดกุญแจ
+// เกจจะดับแล้วบูตใหม่ แล้วส่งคำสั่งลบ "ก่อนเปิดเซสชันใด ๆ" (กล่องถึงจะยอมลบ) แอปอ่านผล fcr กลับมา
+async function armFcnt(){
+ if(!LINK||!E||!E.link){tMsg('ต่อเกจและเปิดกุญแจให้กล่องตอบก่อน','err');return;}
+ const btn=$('#eTw [data-te="wz"]');if(btn)btn.disabled=true;
+ const n=Math.floor(Math.random()*2e9)+1;let r=null;
+ try{r=await postJ('/api/ecu',{a:'fcntarm',n});}catch(e){}
+ if(!r||!r.ok){tMsg((r&&ECU_WHY[r.msg])||ECU_WHY.net,'err');if(btn)btn.disabled=false;return;}
+ E=r;eWz={t:Date.now()};store('ecuWz',eWz);ecuToolDraw();}
 $('#mTool').addEventListener('click',e=>{const b=e.target.closest('[data-te]');if(!b)return;const a=b.dataset.te;
- if(a==='x'){mod('#mTool',false);if(eTool.op==='fcnt'){eWz=null;store('ecuWz',null);}}
- else if(a==='wz'){eWz={t:Date.now()};store('ecuWz',eWz);ecuToolDraw();}
- else if(a==='skip'){eWz.ok=1;store('ecuWz',eWz);ecuToolDraw();if(!LINK)linkTry();}
- else if(a==='again'){eTool.st='';if(eTool.op==='fcnt')eWz={t:0};ecuToolDraw();}});
+ if(a==='x')mod('#mTool',false);                                 // ปิดเฉย ๆ: fcnt ที่ตั้งธงไว้ยังทำต่อ แล้วหน้านี้เปิดกลับมาเองได้
+ else if(a==='xok'){mod('#mTool',false);eWz=null;store('ecuWz',null);}   // กดเสร็จสิ้นหลังลบสำเร็จ
+ else if(a==='wz')armFcnt();                                      // สั่งเตรียมลบ (ตั้งธงในเกจ)
+ else if(a==='again'){eTool.st='';if(eTool.op==='fcnt'){eWz={t:0};store('ecuWz',null);}ecuToolDraw();}});
 // hold a button for 2 s: lets go = nothing happens
 function holdBtn(b,fn,can){
  let t0=0,r=0;const off=()=>{t0=0;cancelAnimationFrame(r);b.style.setProperty('--h',0);};
@@ -3753,7 +3788,7 @@ function holdBtn(b,fn,can){
  b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(x){}on();};b.onpointerup=b.onpointercancel=off;b.oncontextmenu=e=>e.preventDefault();
  b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();on();}};b.onkeyup=b.onblur=off;}
 function ecuCopy(){
- const p=ecuPart(E.ecm),t=['ไอดี ECM: '+E.ecm,p?'เบอร์กล่อง: '+(p.near?'ตระกูล ':'')+p.p+' '+p.n+' ('+(p.k==='S'?'Shindengen':'Keihin')+')':'',E.cnt>=0?'จำนวนการอัด: '+E.cnt:'',E.batt!=null?'แบตเตอรี่: '+E.batt+' V':'',E.dtc!=null?'รหัสเสีย: '+E.dtc+' รายการ':'','เกจ FW '+(E.fw||cfg.fw)].filter(Boolean).join('\n');
+ const p=ecuPart(E.ecm),t=['ไอดี ECM: '+E.ecm,E.veh?'รุ่นรถ: '+E.veh+(E.vex===0?' (ใกล้เคียง)':''):'',p?'เบอร์กล่อง: '+(p.near?'ตระกูล ':'')+p.p+' '+p.n+' ('+(p.k==='S'?'Shindengen':'Keihin')+')':'',E.cnt>=0?'จำนวนการอัด: '+E.cnt:'',E.batt!=null?'แบตเตอรี่: '+E.batt+' V':'',E.dtc!=null?'รหัสเสีย: '+E.dtc+' รายการ':'','เกจ FW '+(E.fw||cfg.fw)].filter(Boolean).join('\n');
  const ok=()=>tMsg('คัดลอกข้อมูลกล่องแล้ว ✓','ok'),no=()=>prompt('คัดลอกข้อความนี้',t.replace(/\n/g,' · '));
  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,no);else no();}
 $('#ecu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.e;
