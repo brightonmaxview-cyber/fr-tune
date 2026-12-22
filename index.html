@@ -153,9 +153,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--red2)}
 .tb.g{background:#17532f;border-color:#2fd36b}
 .tb.on{border-color:var(--cy);color:var(--cy)}
 .tb:disabled{opacity:.35}
-.tb.rec i{width:9px;height:9px;border-radius:50%;background:#77777f}
-.tb.rec.on{background:#3a0c10;border-color:var(--red2);color:#fff}.tb.rec.on i{background:var(--red2);box-shadow:0 0 8px var(--red2);animation:bl 1s steps(2) infinite}
-.tb.rec b{font:700 12px var(--num);color:var(--dim)}.tb.rec.on b{color:#ffc2c6}
+
 @keyframes bl{50%{opacity:.2}}
 select.tb{appearance:none;-webkit-appearance:none;padding-right:26px;background:#16161b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238a8a96'/%3E%3C/svg%3E") no-repeat right 10px center;font-size:13px}
 .tb svg{flex:0 0 auto}
@@ -712,7 +710,51 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 #afr .tbar{flex-wrap:wrap;justify-content:flex-start;padding:6px;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:12px}
 #afr .tname{order:-1;background:none;border:none;min-width:165px}
 #afr .tb:not(.on):not(.tname){background-color:#1b293c}
-#afr #capBtn:not(.on){background:#bc2436;border-color:#ef5365}
+#afrState{display:inline-flex;align-items:center;gap:6px;color:#ffc370;font-size:12px;font-weight:700;padding:4px 7px;white-space:nowrap}
+#afrState::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+#afrState.active{color:#59e7ae}
+#afr #aLive.on{color:#7fe6ff;border-color:#2686a6;background:#123344}
+#afr #aLive .lb{display:inline}
+#afr .ainfo{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;flex:none}
+#afr #agw{min-height:0;scroll-padding:38px 8px 8px 66px}
+#ecu .erd{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;border:0;background:none}
+#ecu .erd>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;padding:10px 12px}
+#ecu .erd b{font-size:18px;margin:0}
+#ecu .ehm svg{width:74px;height:74px}
+#ecu .ehm{gap:12px}
+#ecu .ep{padding:14px}
+#ecu .ep h3{font-size:15px}
+#ecu summary{cursor:pointer;font-weight:700;font-size:15px}
+#ecu summary small{font-weight:400;color:var(--dim);margin-left:6px}
+#ecu details[open] summary{margin-bottom:12px}
+@media(max-width:819px){
+ #ecu .ew{gap:12px}
+ #ecu .ew>div{display:contents}
+ #ecu #eH{order:1}
+ #ecu #eAl{order:2}
+ #ecu #eAl:empty{display:none}
+ #ecu .filePanel{order:3}
+ #ecu .toolsPanel{order:4}
+ #ecu .logPanel{order:5}
+}
+@media(max-width:600px){
+ #afr .tbar{padding:4px}
+ #afr .tb:not(.tname){height:30px;padding-inline:6px}
+ #afr #aView{padding-right:22px}
+ #afr .tname{min-width:0;flex:1 1 54%;order:-2}
+ #afrState{order:-1}
+ #afr #aZoom{height:30px}
+ #afr #aZoom .tb{min-width:26px}
+ #ecu .erd>div{flex-direction:column;align-items:start}
+ #ecu .etl small{display:none}
+}
+@media(max-height:490px){#afr.on{min-height:0}#afr .tbar{flex-wrap:nowrap;overflow-x:auto}#afr .tname{display:none}#afr #afrPlot{height:clamp(48px,16vh,72px)}
+ #afr .ainfo{padding-block:0;scrollbar-width:none}
+ #afr .tbar{padding:2px;flex:none;scrollbar-width:none}
+ #afr.on{gap:3px;overflow-y:auto}
+ #afr #agw{min-height:76px}
+ #afr .tb{height:30px}
+}
 #aClr{color:#ff9ca4}
 #afr .ainfo{padding:4px 8px;font-variant-numeric:tabular-nums}
 #agw{background:#0e1622;border:1px solid #304058;border-radius:10px}
@@ -880,10 +922,10 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
   <div class="erd" id="eRd"></div>
  </div>
  <div id="eAl"></div>
- <div class="ep"><h3>ตรวจสอบและรีเซ็ต <small id="eTm"></small></h3><div class="etl" id="eTl"></div></div>
+ <div class="ep toolsPanel"><h3>ตรวจสอบและรีเซ็ต <small id="eTm"></small></h3><div class="etl" id="eTl"></div></div>
 </div><div>
- <div class="ep"><h3>เลือกไฟล์และตรวจความพร้อม</h3><div id="eF"></div></div>
- <div class="ep"><h3>ประวัติการอัด <small>เกจจำไว้ 8 ครั้งล่าสุด</small></h3><div class="elg" id="eLg"></div></div>
+ <div class="ep filePanel"><h3>เลือกไฟล์และตรวจความพร้อม</h3><div id="eF"></div></div>
+ <details class="ep logPanel"><summary>ประวัติการอัด <small>8 ครั้งล่าสุด</small></summary><div class="elg" id="eLg"></div></details>
 </div></div></section>
 <!-- ================= TUNE ROOM ================= -->
 <section id="tune">
@@ -938,11 +980,11 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <!-- ================= AFR HISTORY (TPS x RPM) ================= -->
 <section id="afr">
 <div class="tbar">
- <button class="tb rec" id="capBtn" title="เก็บ AFR จากค่าสด"><i></i><span id="capT">เริ่มเก็บ</span> <b id="capN">0</b></button>
+ <span id="afrState">รอ ECU</span>
  <select class="tb" id="aView" title="แสดงค่า"><option value="l">ล่าสุด</option><option value="a">เฉลี่ย</option><option value="mn">ต่ำสุด</option><option value="mx">สูงสุด</option><option value="n">จำนวนตัวอย่าง</option></select>
  <div class="tb tname"><b>AFR · TPS (%) × RPM</b><small id="aSub">ยังไม่มีข้อมูล</small></div>
  <button class="tb" id="aPull" title="ดึงตารางเก็บ MAP จากเกจ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lb">ดึงจากเกจ</span></button>
- <button class="tb" id="aLive" title="เรียลไทม์: เลื่อนตามช่องที่รถอยู่"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><span class="lb">ตามจุด</span></button>
+ <button class="tb on" id="aLive" aria-pressed="true" title="เรียลไทม์: เลื่อนตามช่องที่รถอยู่"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><span class="lb">ตามจุด</span></button>
  <button class="tb" id="aSet" title="ตัวกรอง / ตั้งค่า"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span class="lb">ตัวกรอง</span></button>
  <button class="tb" id="aClr" title="ล้างข้อมูล"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="lb">ล้าง</span></button>
  <button class="tb" id="aGraph" aria-pressed="false">กราฟ</button>
@@ -1328,11 +1370,10 @@ let pollBusy=false,pollFail=0;
 async function poll(){
  if(pollBusy||!LINK||FL.job)return;pollBusy=true;
  try{const r=await gFetch('/d',null,5000);if(!r.ok)throw new Error('HTTP '+r.status);L=parseD(await r.text());pollFail=0;rxN++;const n=performance.now();if(n-rxAt>=2000){rxRate=rxN*1000/(n-rxAt);rxN=0;rxAt=n;}
-  gPush(L);showLive();if(cap)capSample(L);if(tab==='tune')markLive();if(tab==='afr')aLive();}catch(e){L={link:'x'};showLive();if(tab==='afr')aLive();if(++pollFail>=3)unlink();}
+  capSample(L);gPush(L);showLive();if(tab==='tune')markLive();if(tab==='afr')aLive();}catch(e){L={link:'x'};captureStatus('รอ ECU');showLive();if(tab==='afr')aLive();if(++pollFail>=3)unlink();}
  pollBusy=false;
 }
-let slowAt=0;
-setInterval(()=>{const now=Date.now();if(tab==='dash'||tab==='graph'||tab==='tune'||tab==='afr'||cap||now-slowAt>2000){slowAt=now;poll();}},100);
+setInterval(poll,100);
 let stBusy=false;
 async function status(){
  if(stBusy||!LINK||FL.job)return;stBusy=true;
@@ -2182,36 +2223,51 @@ $('#liveBtn').onclick=()=>{follow=!follow;$('#liveBtn').classList.toggle('on',fo
 const AR=[800,1000,1100,1200,1300,1400,1500,1600,1800,2000,2250,2500,2750,3000,3250,3500,3700,4000,4250,4500,5000,5500,6000,7000,8000,9000,10000,11000,12000,13000,14000,15000];
 const AT=[0,0.2,0.4,0.8,1.2,2,3,5,6,7,8,10,12.5,15,17.5,20,22.5,25,27.5,30,35,40,45,50,55,60,70,72.5,85,97];
 const AFD={t1:14.2,t2:13.6,t3:12.8,ect:0,cl:0,tr:0};
-let AF={...AFD,...(load('afCfg',{})||{})},H=load('afrH',{})||{},aView=load('aView','l'),aSel=null,aFollow=false,aTd=[],aCell=null,aTot=0;
-let cap=false,lastAfrAt=null,aSaveAt=0,prevS=null;
+let AF={...AFD,...(load('afCfg',{})||{})},H=load('afrH',{})||{},aView=load('aView','l'),aSel=null,aFollow=true,aTd=[],aCell=null,aTot=0;
+let importingAfr=false,lastAfrAt=null,aSaveAt=0,prevS=null;
 if(!['l','a','mn','mx','n'].includes(aView))aView='l';
 function rule(tps){return tps<15?AF.t1:tps<=50?AF.t2:AF.t3;}
 function target(tps){return rule(tps||0);}
 function aSave(){store('afrH',H);}
 function aCount(){aTot=0;for(const k in H)aTot+=H[k].n;}
-function capShow(){$('#capBtn').classList.toggle('on',cap);setTxt('#capT',cap?'หยุดเก็บ':'เริ่มเก็บ');setTxt('#capN',String(aTot));$('#capDot').classList.toggle('hide',!cap);}
 function addS(r,c,a,n){const k=r+'_'+c,e=H[k]||(H[k]={n:0,s:0,mn:a,mx:a,l:a});e.n+=n;e.s=Math.round((e.s+a*n)*100)/100;if(a<e.mn)e.mn=a;if(a>e.mx)e.mx=a;e.l=a;aTot+=n;}
-// one live sample -> nearest cell (bad readings such as -15.178 or a dead sensor are dropped)
+function afrPosition(v){
+ if(v.link!=='o'||!Number.isFinite(v.rpm)||v.rpm<500||
+    !Number.isFinite(v.tps)||v.tps<0||v.tps>100)return null;
+ return [nearest(AR,v.rpm),nearest(AT,v.tps)];
+}
+function captureStatus(message,active=false){
+ setTxt('#afrState',message);
+ $('#afrState').classList.toggle('active',active);
+ $('#capDot').classList.toggle('hide',!active);
+}
 function capSample(v){
- if(v.link!=='o'||v.rpm==null||v.afr==null||v.tps==null)return;
+ if(importingAfr)return;
+ const pos=afrPosition(v);
+ if(!pos){
+  prevS=null;
+  if(v.afrAt!=null)lastAfrAt=v.afrAt;
+  return captureStatus(v.link!=='o'?'รอ ECU':v.rpm<500&&v.rpm!=null?'รอสตาร์ต':'รอ RPM / TPS');
+ }
+ if(!Number.isFinite(v.afr)||v.afr<9||v.afr>20.5)return captureStatus('รอค่า AFR');
+ // A live response can contain a newer RPM/TPS frame and the previous AFR.
  if(v.afrAt!=null){
   if(v.afrAt===lastAfrAt)return;
+  if(!Number.isFinite(v.mainAt)||Math.abs((v.afrAt-v.mainAt)|0)>200)return captureStatus('รอเฟรมตรงกัน');
   lastAfrAt=v.afrAt;
-  if(v.mainAt==null||Math.abs((v.afrAt-v.mainAt)|0)>200)return;
  }
- const t=Date.now(),tps=v.tps||0,rate=prevS&&t-prevS.t<1000&&t>prevS.t?Math.abs(tps-prevS.tps)/((t-prevS.t)/1000):0;prevS={t,tps};
- if(!(v.afr>=9&&v.afr<=20.5)||v.rpm<500)return;
- if(AF.ect&&(v.ect==null||v.ect<AF.ect))return;
- if(AF.cl&&tps>=25)return;
- if(AF.tr&&rate>40)return;
- const row=nearest(AR,v.rpm),col=nearest(AT,tps);
+ const t=Date.now(),tps=v.tps;
+ const rate=prevS&&t-prevS.t<1000&&t>prevS.t?Math.abs(tps-prevS.tps)*1000/(t-prevS.t):0;
+ prevS={t,tps};
+ if(AF.ect&&(!Number.isFinite(v.ect)||v.ect<AF.ect))return captureStatus('กรองอุณหภูมิ');
+ if(AF.cl&&tps>=25)return captureStatus('กรอง TPS');
+ if(AF.tr&&rate>40)return captureStatus('กรองช่วงเร่ง');
+ const [row,col]=pos;
  addS(row,col,Math.round(v.afr*100)/100,1);
- setTxt('#capN',String(aTot));
+ captureStatus('เก็บอัตโนมัติ',true);
  if(tab==='afr')refreshSample(row,col);
  if(t-aSaveAt>5000){aSaveAt=t;aSave();}
 }
-$('#capBtn').onclick=()=>{cap=!cap;capShow();if(!cap)aSave();
- tMsg(cap?'กำลังเก็บ AFR... ขี่ตามปกติ (เปิดหน้านี้ค้างไว้ อย่าปิดจอมือถือ)':'หยุดเก็บแล้ว · ทั้งหมด '+aTot+' ตัวอย่าง',cap?'':'ok');};
 const AST=[[11,[45,95,230]],[12.5,[30,150,210]],[13.5,[35,170,95]],[14.7,[215,175,40]],[16,[225,70,50]],[19,[150,30,45]]];
 function afrRgb(v){if(v<=AST[0][0])return AST[0][1];for(let i=1;i<AST.length;i++)if(v<=AST[i][0]){const[a,p]=AST[i-1],[b,q]=AST[i],t=(v-a)/(b-a);return p.map((x,j)=>Math.round(x+(q[j]-x)*t));}return AST[AST.length-1][1];}
 function aVal(e){return aView==='n'?e.n:aView==='a'?e.s/e.n:aView==='mn'?e.mn:aView==='mx'?e.mx:e.l;}
@@ -2268,7 +2324,7 @@ $('#aGraph').onclick=()=>{
  drawSlice();
 };
 window.addEventListener('resize',drawSlice);
-window.addEventListener('pagehide',()=>{if(cap)aSave();});
+window.addEventListener('pagehide',aSave);
 function aDraw(){
  const gw2=$('#agw');let h='<table class="g ah"><thead><tr><th class="cn">RPM<br>TPS%</th>',cells=0;
  AT.forEach((t,c)=>h+=`<th data-c="${c}">${t}</th>`);h+='</tr></thead><tbody>';
@@ -2279,11 +2335,12 @@ function aDraw(){
   h+='</tr>';});
  const sx=gw2.scrollLeft,sy=gw2.scrollTop;gw2.innerHTML=h+'</tbody></table>';gw2.scrollLeft=sx;gw2.scrollTop=sy;
  aTd=[];for(const td of gw2.querySelectorAll('td')){const r=+td.dataset.r;(aTd[r]||(aTd[r]=[]))[+td.dataset.c]=td;}
- setTxt('#aSub',cells?cells+' ช่อง · '+aTot+' ตัวอย่าง':'ยังไม่มีข้อมูล · กด เริ่มเก็บ หรือ ดึงจากเกจ');capShow();
+ setTxt('#aSub',cells?cells+' ช่อง · '+aTot+' ตัวอย่าง':'0 ช่อง · 0 ตัวอย่าง');
  aCell=null;aLive(true);AZ.after();
 }
 function aLive(force){
- const on=L.link==='o'&&L.rpm!=null&&L.tps!=null,k=on?nearest(AR,L.rpm)+'_'+nearest(AT,L.tps):null;
+ const pos=afrPosition(L);
+ const k=pos?pos.join('_'):null;
  if(force||k!==aCell){
   if(aCell){const[r,c]=aCell.split('_');const o=aTd[r]&&aTd[r][c];if(o)o.classList.remove('cur');}
   $('#agw').querySelectorAll('th.activeAxis').forEach(th=>th.classList.remove('activeAxis'));
@@ -2309,12 +2366,20 @@ $('#agw').onclick=e=>{const td=e.target.closest('td');if(!td)return;const p=[+td
  if(aSel){const o=aTd[aSel[0]][aSel[1]];if(o)o.classList.remove('sel');}
  aSel=aSel&&aSel[0]===p[0]&&aSel[1]===p[1]?null:p;if(aSel)td.classList.add('sel');aInfo();};
 $('#aView').value=aView;$('#aView').onchange=e=>{aView=e.target.value;store('aView',aView);aDraw();};
-$('#aLive').onclick=()=>{aFollow=!aFollow;$('#aLive').classList.toggle('on',aFollow);tMsg(aFollow?'เรียลไทม์: ตารางเลื่อนตามช่องที่รถอยู่ (กรอบฟ้า)':'');aLive(true);};
+$('#aLive').onclick=()=>{
+ aFollow=!aFollow;
+ $('#aLive').classList.toggle('on',aFollow);
+ $('#aLive').setAttribute('aria-pressed',String(aFollow));
+ tMsg(aFollow?'เลื่อนตาม RPM และ TPS':'หยุดเลื่อนตาราง เก็บค่าต่ออัตโนมัติ');
+ aLive(true);
+};
 $('#aPull').onclick=async()=>{
- if(cap){tMsg('หยุดเก็บก่อนดึงจากเกจ','warn');return;}
+ if(importingAfr)return;
  const modern=parseFloat(cfg.fw)>=6.5;
  if(modern&&aTot&&!confirm('แทนที่ตารางในเว็บด้วยข้อมูลเกจ? ดาวน์โหลด CSV ก่อนหากต้องการเก็บตารางเดิม'))return;
- const buttons=['#aPull','#aClr','#capBtn'].map(id=>$(id));
+ importingAfr=true;
+ captureStatus('กำลังดึงตาราง');
+ const buttons=['#aPull','#aClr'].map(id=>$(id));
  buttons.forEach(b=>b.disabled=true);
  try{
   if(modern){
@@ -2337,9 +2402,9 @@ $('#aPull').onclick=async()=>{
   plotKey='';aSave();aDraw();
   tMsg(modern?'ดึงตารางจากเกจแล้ว':'นำเข้าค่าเฉลี่ยจากเกจรุ่นก่อนแล้ว','ok');
  }catch(e){tMsg('ดึงตารางไม่สำเร็จ','err');}
- finally{buttons.forEach(b=>b.disabled=false);}
+ finally{importingAfr=false;captureStatus('รอข้อมูลสด');buttons.forEach(b=>b.disabled=false);}
 };
-$('#aClr').onclick=()=>{if(!confirm('ล้างข้อมูล AFR ที่เก็บไว้ทั้งหมด?'))return;H={};aTot=0;aSel=null;aSave();aDraw();tMsg('ล้างแล้ว','ok');};
+$('#aClr').onclick=()=>{if(!confirm('ล้างข้อมูล AFR ที่เก็บไว้ทั้งหมด?'))return;H={};aTot=0;aSel=null;plotKey='';aSave();aDraw();tMsg('ล้างแล้ว','ok');};
 $('#aCsv').onclick=()=>{
  let s='rpm,tps,n,avg,min,max,last\n';AR.forEach((rp,r)=>AT.forEach((t,c)=>{const e=H[r+'_'+c];if(e&&e.n)s+=[rp,t,e.n,(e.s/e.n).toFixed(2),e.mn,e.mx,e.l].join(',')+'\n';}));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='feelracing_afr_history.csv';a.click();};
@@ -3858,9 +3923,9 @@ function ecuDraw(){
  ecuIdShow(id);
  const vn=(e&&e.veh)||'';   // รุ่นรถจากไอดีกล่อง (ตารางในเกจ) — vex=0 คือเจอเฉพาะตระกูลเดียวกัน
  ecuSet('#ePn',(vn&&id?'<b class="vmod">'+esc(vn)+(e&&e.vex===0?' <small>· รุ่นใกล้เคียง</small>':'')+'</b><br>':'')+(id?p?(p.near?'<small>ตระกูลเดียวกับ</small> ':'')+esc(p.p||p.n)+(p.p&&p.n&&!vn?'<br>'+esc(p.n):'')+' <small>· '+(p.k==='S'?'Shindengen':'Keihin')+'</small>':'<small>เบอร์กล่องนี้ยังไม่มีในตาราง</small>':'<small>'+(k==='dead'?'อ่านไอดีไม่ได้ เพราะโปรแกรมในกล่องหายไป':'เบอร์กล่องจะขึ้นเมื่อกล่องตอบ')+'</small>'));
- const q=(c,n,v,unit)=>'<div class="'+(v==null?'n':c)+'"><span>'+n+'</span><b>'+(v==null?'-':v)+(unit&&v!=null?'<small>'+unit+'</small>':'')+'</b></div>',x=e&&(e.link||old)?e:{},on=x.rpm>=300;
+ const q=(c,n,v,unit)=>'<div class="'+(v==null?'n':c)+'"><span>'+n+'</span><b>'+(v==null?'-':v)+(unit&&v!=null?'<small>'+unit+'</small>':'')+'</b></div>',x=e&&(e.link||old)?e:{};
  ecuSet('#eRd',q('','จำนวนการอัด',x.cnt>=0?x.cnt:null,'ครั้ง')+q(x.batt<11.8?'r':x.batt<12.1?'y':'g','แบตเตอรี่',x.batt!=null?(+x.batt).toFixed(1):null,'V')+
-  q(on?'y':'','เครื่องยนต์',x.rpm==null?null:on?x.rpm:'ดับอยู่',on?'rpm':'')+q('','น้ำหล่อเย็น',x.ect,'°C')+
+
   q(x.dtc?'y':'g','รหัสเสีย',x.dtc==null?null:x.dtc||'ไม่มี',x.dtc?'รายการ':'')+q(e&&e.sd?'':'r','ว่างใน SD',!e||e.sd===undefined?null:e.sd?ecuFree(e.free):'ไม่พบการ์ด',''));
  // what needs the user's attention
  const l=((e&&e.log)||[])[0],cut=LINK&&E&&!E.link&&E.rsc!==3&&l&&l.r!==1&&l.e;
@@ -3934,7 +3999,7 @@ function ecuReady(){ // the file against the ECU, and what is still missing befo
   r('ตรงกับกล่อง',m==null?'ยังไม่รู้ไอดีกล่อง':m?'ตรงกัน':'ไม่ตรงกัน',m==null?'y':m?'g':'r')+r('เขียนที่ตำแหน่ง',hx(i.start)+' ถึง '+hx(i.size-1))+r('จำนวนบล็อก',(i.size-i.start)/128+' × 128 ไบต์')+
   r('Checksum',i.ck.old===i.ck.nw?'ถูกต้อง':'เกจแก้ให้ตอนเขียน',i.ck.old===i.ck.nw?'g':'y')+r('CRC32',f.crc));
  const t=(c,x)=>'<span class="'+c+'">'+x+'</span>';
- ecuSet('#eRq',t(LINK?'g':'y',LINK?'ต่อเกจแล้ว':'ต่อเกจก่อน')+(!e?'':t(e.sd?'g':'r',e.sd?'SD พร้อม':'ไม่มี SD ในเกจ')+(live?t(e.rpm>=300?'r':'g',e.rpm>=300?'ดับเครื่องก่อน':'เครื่องดับอยู่')+t(e.batt<11.8?'r':'g',e.batt<11.8?'แบตต่ำ '+e.batt+' V':'แบตพอ'):t('y',e.rsc===2?'โหมดกู้กล่อง':'เปิดกุญแจรถ'))));
+ ecuSet('#eRq',t(LINK?'g':'y',LINK?'ต่อเกจแล้ว':'ต่อเกจก่อน')+(!e?'':t(e.sd?'g':'r',e.sd?'SD พร้อม':'ไม่มี SD ในเกจ')+(live?(e.rpm>=300?t('r','ดับเครื่องก่อนอัดไฟล์'):'')+t(e.batt<11.8?'r':'g',e.batt<11.8?'แบตต่ำ '+e.batt+' V':'แบตพอ'):t('y',e.rsc===2?'โหมดกู้กล่อง':'เปิดกุญแจรถ'))));
  go.disabled=!FL.job&&(!!bad||keihin);setTxt('#eGt',FL.job?'ดูสถานะการอัด':keihin?'กล่อง Keihin เกจยังอัดให้ไม่ได้':bad?'ไฟล์นี้อัดไม่ได้':e&&e.rsc===2?'อัดเพื่อกู้กล่อง':'⚡ อัดลงกล่อง');}
 function ecuShow(){ecuDraw();ecuFile();ecuPoll();if(LINK&&!FL.job&&!sdOn.length)loadSd().then(()=>{if(ePick||!eF)ecuFileDraw();});if(eWz&&eWz.t)ecuTool('fcnt');}
 
@@ -4170,6 +4235,7 @@ async function linkTry(){
  linkBusy=false;if(!LINK&&wzOn()){wzTry++;wzDraw();}
 }
 function linkUp(c){
+ lastAfrAt=null;prevS=null;
  LINK=true;pollFail=0;document.body.classList.add('linked');store('gaugeCa',c.ca||'');store('linkedAt',Date.now());store('acHasGauge',1);acPing(true);if(wzOn())wzI=3;
  linkShow();sdShowGo();showLive();tMsg('ต่อเกจแล้ว ✓','ok');
  ecmSeen(c.ecm);if(c.flr){flLink(c);if(c.lic!==undefined)linkCfg(c);return;}   // it is flashing (or just ended): show that first
@@ -4181,6 +4247,7 @@ function linkUp(c){
 }
 function unlink(){
  if(!LINK)return;LINK=false;document.body.classList.remove('linked');L={link:'x'};
+ captureStatus('รอ ECU');aSave();if(tab==='afr')aLive();
  sdOn=[];sdX=[];linkShow();sdShowGo();showLive();sdShow();tMsg('หลุดจากเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง','warn');flLink();ecuGone();
 }
 function linkShow(){
@@ -4292,6 +4359,6 @@ restoreXdf();
 showTab(eWz?.t?'ecu':'home');
 // open the tab named in the link (#tune ...) without the browser jumping to the section
 if(/^#\w+$/.test(location.hash)){const t=location.hash.slice(1);if($('#nav button[data-t='+t+']'))showTab(t);addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),50));}
-fit();lDraw();tuneShow();capShow();listTables();
+fit();lDraw();tuneShow();listTables();
 {const b=load('appBin','');if(b)loadBinSd(b);}
 </script></body></html>
