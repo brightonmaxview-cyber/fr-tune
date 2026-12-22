@@ -829,7 +829,26 @@ header .navrow,#dock{display:none}
 }
 @media(max-width:700px){.launchGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.launchGrid button{padding:14px}.garage{padding:16px}#ecu .ep{padding:12px}}
 </style>
-</head><body>
+<style>
+#rideLab .mb{width:min(1200px,100%);background:#101925;max-height:96dvh}
+#rideLab .rideRow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}
+#rideLab [hidden]{display:none!important}
+#rideLab select{width:auto;max-width:100%;border:1px solid #36465a;background:#172638;color:#ecf7ff;padding:7px;border-radius:8px;font-size:13px}
+#rideBike,#ridePick,#rideSeek{flex:1 1 145px;min-width:90px}
+#rideLab summary,#rideLab small,#rideFiles{color:#9aafc6;font-size:12px;cursor:pointer;overflow-wrap:anywhere}
+#rideNote,#rideDetail{padding:8px 0;color:#78defe;font:600 13px/1.6 var(--num);overflow-wrap:anywhere}
+#rideGrid{max-height:48dvh;overflow:auto;border-radius:9px;scroll-padding:37px 6px 6px 68px}
+#rideGrid table{border-spacing:0;text-align:center;font:600 13px var(--num);width:100%}
+#rideGrid td,#rideGrid th{min-width:55px;height:29px;border-right:1px solid #25354a;border-bottom:1px solid #25354a;background:#0c1521;cursor:pointer}
+#rideGrid th{position:sticky;left:0;z-index:1;color:#b8d9ff;background:#20324a}
+#rideGrid thead th{top:0;z-index:2}
+#rideGrid thead th:first-child{z-index:3}
+#rideGrid .cursor{outline:2px solid #fff;outline-offset:-2px;background:#007998!important}
+#rideGrid td.selected{box-shadow:inset 0 0 0 2px #ffd35e}
+#rideRemove{color:#ff9aa6}
+#afr #rideOpen{color:#86deff}
+@media(max-height:480px){#rideGrid{max-height:58dvh}#rideLab .mb{padding:9px}#ridePlayer{position:sticky;top:0;background:#101925;z-index:5}}
+</style></head><body>
 <div id="spl" aria-hidden="true"><div class="sp-in">
 <svg class="sp-g" viewBox="0 0 120 120"><defs><linearGradient id="spG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e8202c"/><stop offset="1" stop-color="#ff7a40"/></linearGradient></defs>
 <circle class="c sp-t" cx="60" cy="60" r="50"/><circle class="c sp-k" cx="60" cy="60" r="40"/><circle class="c sp-a" cx="60" cy="60" r="50"/>
@@ -925,7 +944,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
  <div class="ep toolsPanel"><h3>ตรวจสอบและรีเซ็ต <small id="eTm"></small></h3><div class="etl" id="eTl"></div></div>
 </div><div>
  <div class="ep filePanel"><h3>เลือกไฟล์และตรวจความพร้อม</h3><div id="eF"></div></div>
- <details class="ep logPanel"><summary>ประวัติการอัด <small>8 ครั้งล่าสุด</small></summary><div class="elg" id="eLg"></div></details>
+ <details class="ep logPanel"><summary>ประวัติการอัด <small>8 ครั้งล่าสุด</small></summary><div class="elg" id="eLg"></div><button class="b s" id="rideEcu">โปรไฟล์รถและรอบ AFR</button></details>
 </div></div></section>
 <!-- ================= TUNE ROOM ================= -->
 <section id="tune">
@@ -988,6 +1007,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
  <button class="tb" id="aSet" title="ตัวกรอง / ตั้งค่า"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span class="lb">ตัวกรอง</span></button>
  <button class="tb" id="aClr" title="ล้างข้อมูล"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="lb">ล้าง</span></button>
  <button class="tb" id="aGraph" aria-pressed="false">กราฟ</button>
+ <button class="tb" id="rideOpen">ประวัติ</button>
  <button class="tb" id="aCsv" title="ดาวน์โหลด CSV">CSV</button>
  <div class="tgrp" id="aZoom"><button class="tb" data-z="-1" title="ซูมออก">−</button><button class="tb zl" data-z="0" title="100%">100%</button><button class="tb" data-z="1" title="ซูมเข้า">+</button><button class="tb" data-z="fit" title="พอดีจอ">⤢</button></div>
 </div>
@@ -1177,6 +1197,37 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
  <div class="row" style="margin-top:10px"><button class="b r" id="pnGo">วางลงตารางที่เลือก</button><button class="b s" id="pnAll">เลือกทั้งหมด</button></div>
 </div></div>
 
+<div class="mod" id="rideLab" role="dialog" aria-label="ประวัติ AFR">
+ <div class="mb">
+  <div class="mh2">ประวัติ AFR <button class="b s" data-close>ปิด</button></div>
+  <div class="rideRow">
+   <select id="rideBike" aria-label="รถ"></select>
+   <button class="b s" id="rideName">ตั้งชื่อรถ</button>
+   <button class="b s" id="rideSplit">แยกรอบใหม่</button>
+   <button class="b s" id="rideReload">รีเฟรช</button>
+  </div>
+  <details id="rideProfile"><summary id="rideIdentity"></summary><div id="rideFiles"></div></details>
+  <div class="rideRow">
+   <select id="ridePick" aria-label="รอบที่ดู"></select>
+   <select id="rideMode" aria-label="มุมมอง">
+    <option value="play">เล่นย้อนหลัง</option><option value="heat">ความหนาแน่น</option>
+    <option value="diff">เปรียบเทียบ AFR</option><option value="avg">ค่าเฉลี่ย</option>
+   </select>
+   <button class="b s" id="rideCsv">CSV ตามเวลา</button>
+   <button class="b s" id="rideRemove">ลบรอบ</button>
+  </div>
+  <div id="rideCompare" hidden>รอบอ้างอิง <select id="rideBase"></select></div>
+  <div id="ridePlayer" class="rideRow">
+   <button class="b r s" id="ridePlay">เล่น</button>
+   <input type="range" id="rideSeek" min="0" value="0" aria-label="ตำแหน่งเวลา">
+   <select id="rideRate" aria-label="ความเร็ว"><option>0.5×</option><option selected>1×</option><option>2×</option><option>5×</option></select>
+  </div>
+  <div id="rideNote"></div>
+  <div id="rideGrid"></div>
+  <div id="rideDetail">แตะช่องเพื่อดูรายละเอียด</div>
+  <small>ประวัติเก็บในเบราว์เซอร์นี้ • ข้อมูลสดยังเก็บต่อระหว่างดูย้อนหลัง</small>
+ </div>
+</div>
 <div class="mod" id="mAf"><div class="mb">
  <div class="mh2">ตั้งค่าการเก็บ AFR<button class="b s" data-close>✕</button></div>
  <div class="kv">
@@ -2241,10 +2292,269 @@ function captureStatus(message,active=false){
  $('#afrState').classList.toggle('active',active);
  $('#capDot').classList.toggle('hide',!active);
 }
+// Session summaries and sample batches are committed together. The live grid remains independent.
+const rides=(()=>{
+ const el=id=>document.getElementById('ride'+id);
+ let dbPromise,active=null,queue=Promise.resolve(),failed=false;
+ let list=[],frames=[],cells={},ref={},cursor=null,timer=0,request=0;
+ const profiles=load('rideProfiles',{})||{};
+ const date=t=>new Date(t).toLocaleString('th-TH',{hour12:false});
+ function database(){
+  if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
+   const req=indexedDB.open('frTelemetry',1);
+   req.onupgradeneeded=()=>{
+    req.result.createObjectStore('sessions',{keyPath:'id'});
+    req.result.createObjectStore('samples');
+   };
+   req.onsuccess=()=>resolve(req.result);
+   req.onerror=()=>reject(req.error);
+  });
+  return dbPromise;
+ }
+ async function transaction(mode,work){
+  const db=await database();
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction(['sessions','samples'],mode);
+   tx.onabort=()=>reject(tx.error);
+   let query;
+   try{query=work(tx.objectStore('sessions'),tx.objectStore('samples'));}
+   catch(error){tx.abort();reject(error);return;}
+   tx.oncomplete=()=>resolve(query?.result);
+  });
+ }
+ function problem(){
+  if(!failed)tMsg('บันทึกประวัติไม่ได้ ตรวจพื้นที่ในเบราว์เซอร์','err');
+  failed=true;
+  el('Note').textContent='เปิดหรือบันทึกประวัติไม่ได้ ตรวจพื้นที่ในเบราว์เซอร์';
+  el('Open').textContent='ตรวจพื้นที่';
+ }
+ function flush(){
+  if(!active?.pending.length||failed)return queue;
+  const batch=active.pending.splice(0);
+  const meta={...active.meta};
+  const offset=meta.count-batch.length;
+  queue=queue.then(()=>failed?undefined:transaction('readwrite',(sessions,samples)=>{
+   sessions.put(meta);
+   samples.put(batch,[meta.id,offset]);
+  })).catch(()=>{if(active?.meta.id===meta.id)active=null;problem();});
+  return queue;
+ }
+ function finish(){const saved=flush();active=null;return saved;}
+ function vehicle(){
+  const ecm=(E?.link&&E.ecm)||cfg.ecm||'';
+  return {key:(cfg.id||'local')+'-'+(ecm||'unknown'),ecm,gauge:cfg.id||''};
+ }
+ function remember(e){
+  if(!e?.link||!e.ecm)return;
+  const key=vehicle().key;
+  const profile=profiles[key]||{};
+  const updated={...profile,model:e.veh||profile.model,fw:e.fw||cfg.fw,
+   files:(e.log||[]).filter(item=>item.f).map(item=>[item.t,item.f,item.r])};
+  if(JSON.stringify(profile)!==JSON.stringify(updated)){
+   profiles[key]=updated;store('rideProfiles',profiles);
+  }
+ }
+ function record(v,now){
+  if(failed)return;
+  const bike=vehicle();
+  if(active&&(active.meta.key!==bike.key||now-active.meta.end>30000||now<active.meta.end))finish();
+  if(!active){
+   const id=now+'-'+crypto.getRandomValues(new Uint32Array(1))[0];
+   active={meta:{...bike,id,start:now,end:now,count:0},pending:[]};
+  }
+  const meta=active.meta;
+  meta.end=Math.max(now,meta.end);
+  meta.count++;
+  active.pending.push([meta.end-meta.start,v.rpm,v.tps,v.afr,v.inj,v.ign]);
+  if(active.pending.length>=25)flush();
+ }
+ function range(id){return IDBKeyRange.bound([id,0],[id,Number.MAX_SAFE_INTEGER]);}
+ async function read(id){
+  if(!id||id==='summary')return [];
+  const parts=await transaction('readonly',(_,samples)=>samples.getAll(range(id)));
+  return parts.flat();
+ }
+ function aggregate(data){
+  const result={};
+  for(const [,rpm,tps,afr] of data){
+   const key=nearest(AR,rpm)+'_'+nearest(AT,tps);
+   const cell=result[key]||(result[key]={n:0,s:0});
+   cell.n++;cell.s+=afr;
+  }
+  return result;
+ }
+ const mean=e=>e?.n?e.s/e.n:null;
+ function stop(){
+  cancelAnimationFrame(timer);timer=0;
+  el('Play').textContent='เล่น';
+ }
+ function seek(index){
+  const frame=frames[index];if(!frame)return;
+  const [ms,rpm,tps,afr,inj,ign]=frame;
+  el('Seek').value=index;
+  el('Note').textContent=(ms/1000).toFixed(2)+' s · '+rpm+' RPM · TPS '+tps+'% · AFR '+afr.toFixed(2)+' · INJ '+(inj??'—')+' ms · IGN '+(ign??'—')+'°';
+  const td=el('Grid').querySelector('[data-cell="'+nearest(AR,rpm)+'_'+nearest(AT,tps)+'"]');
+  if(cursor!==td){
+   if(cursor){cursor.classList.remove('cursor');cursor.textContent='';}cursor=td;
+   td.classList.add('cursor');
+   td.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
+  td.textContent=afr.toFixed(2);
+ }
+ function play(){
+  if(timer){stop();return;}
+  if(!frames.length)return;
+  let i=Number(el('Seek').value);
+  if(i===frames.length-1)i=0;
+  const start=performance.now(),offset=frames[i][0],rate=parseFloat(el('Rate').value);
+  el('Play').textContent='พัก';
+  function tick(){
+   if(!el('Lab').classList.contains('on')){stop();return;}
+   const at=offset+(performance.now()-start)*rate;
+   while(i+1<frames.length&&frames[i+1][0]<=at)i++;
+   seek(i);
+   if(i===frames.length-1)stop();else timer=requestAnimationFrame(tick);
+  }
+  tick();
+ }
+ function draw(){
+  const mode=el('Mode').value;
+  const replay=mode==='play',diff=mode==='diff';
+  el('Player').hidden=!replay||!frames.length;
+  el('Compare').hidden=!diff;
+  el('Csv').disabled=!frames.length;
+  el('Remove').disabled=!el('Pick').value||el('Pick').value===active?.meta.id;
+  el('Seek').max=Math.max(0,frames.length-1);
+  el('Detail').textContent='แตะช่องเพื่อดูรายละเอียด';
+  const max=Math.max(1,...Object.values(cells).map(e=>e.n));
+  let shared=0;
+  let html='<table><thead><tr><th>RPM / %</th>'+AT.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>';
+  AR.forEach((rpm,r)=>{
+   html+='<tr><th>'+rpm+'</th>';
+   AT.forEach((tps,c)=>{
+    const key=r+'_'+c,e=cells[key],a=mean(e),b=mean(ref[key]);
+    let label='',color='';
+    if(diff&&a!=null&&b!=null){
+     shared++;const delta=a-b;
+     label=(delta>0?'+':'')+delta.toFixed(2);
+     const rgb=delta>0?'201,66,77':'26,129,190';
+     color='rgba('+rgb+','+Math.min(.95,.16+Math.abs(delta)/2)+')';
+    }else if(!diff&&e&&!replay){
+     if(mode==='heat'){
+      label=e.n;
+      color='rgba(0,143,192,'+(.13+.75*Math.log1p(e.n)/Math.log1p(max))+')';
+     }else{
+      label=a.toFixed(2);color='rgb('+afrRgb(a).map(v=>Math.round(v*.7)).join(',')+')';
+     }
+    }
+    html+='<td data-cell="'+key+'" style="background-color:'+color+'">'+label+'</td>';
+   });
+   html+='</tr>';
+  });
+  el('Grid').innerHTML=html+'</tbody></table>';cursor=null;
+  el('Note').textContent=diff?(el('Base').value?'ค่าเฉลี่ยรอบที่ดู − รอบอ้างอิง · '+shared+' ช่องร่วม · แดงเพิ่ม / ฟ้าลด':'เลือกรอบอื่นเพื่อเปรียบเทียบ'):
+   mode==='heat'?'จำนวนตัวอย่างต่อช่อง · สูงสุด '+max+' ครั้ง':
+   mode==='avg'?'ค่าเฉลี่ย AFR · '+Object.keys(cells).length+' ช่อง':'ยังไม่มีข้อมูลตามเวลา';
+  if(replay&&frames.length)seek(0);
+ }
+ async function render(){
+  const version=++request;
+  stop();
+  el('Csv').disabled=true;
+  el('Remove').disabled=true;
+  el('Player').hidden=true;
+  const id=el('Pick').value,base=el('Base').value;
+  const [data,other]=await Promise.all([read(id),el('Mode').value==='diff'?read(base):[]]);
+  if(version!==request)return;
+  frames=data;
+  cells=id?aggregate(data):structuredClone(H);
+  ref=base==='summary'?structuredClone(H):aggregate(other);
+  draw();
+ }
+ function options(select,items,value){
+  select.replaceChildren(...items.map(([id,name])=>new Option(name,id)));
+  if(items.some(item=>item[0]===value))select.value=value;
+ }
+ function selectRun(){
+  const choices=Array.from(el('Pick').options).filter(o=>o.value&&o.value!==el('Pick').value).map(o=>[o.value,o.text]);
+  if(el('Pick').value)choices.push(['summary','ตารางสะสมในเว็บ']);
+  options(el('Base'),choices,el('Base').value);
+  if(!el('Pick').value&&el('Mode').value==='play')el('Mode').value='avg';
+  el('Mode').options[0].disabled=!el('Pick').value;
+  return render();
+ }
+ function selectBike(){
+  const key=el('Bike').value,profile=profiles[key]||{};
+  const runs=list.filter(item=>item.key===key);
+  const choices=runs.map(item=>[item.id,date(item.start)+' · '+item.count+' จุด']);
+  choices.push(['','ตารางสะสมในเว็บ (ทุกคัน)']);
+  options(el('Pick'),choices,null);
+  el('Identity').textContent='โปรไฟล์ ECU · '+key+' · FW '+(profile.fw||'—');
+  el('Files').textContent=(profile.files||[]).map(([t,name,result])=>(t?date(t*1000)+' · ':'')+name+(result===1?' ✓':' · ไม่สำเร็จ')).join(' / ')||'ยังไม่มีประวัติไฟล์จากเกจ';
+  if(choices.length>1)el('Mode').value='play';
+  return selectRun();
+ }
+ async function reload(preferred){
+  stop();
+  await flush();
+  list=(await transaction('readonly',sessions=>sessions.getAll())).sort((a,b)=>b.start-a.start);
+  const keys=[...new Set([...list.map(item=>item.key),...Object.keys(profiles)])];
+  if(LINK||!keys.length)keys.unshift(vehicle().key);
+  options(el('Bike'),[...new Set(keys)].map(key=>[key,profiles[key]?.name||[profiles[key]?.model,key].filter(Boolean).join(' · ')]),preferred);
+  await selectBike();
+ }
+ function open(){mod('#rideLab',true);return reload(LINK?vehicle().key:null).catch(problem);}
+ el('Open').onclick=open;
+ el('Ecu').onclick=open;
+ el('Bike').onchange=()=>selectBike().catch(problem);
+ el('Pick').onchange=()=>selectRun().catch(problem);
+ el('Base').onchange=el('Mode').onchange=()=>render().catch(problem);
+ el('Reload').onclick=()=>reload(el('Bike').value).catch(problem);
+ el('Split').onclick=async()=>{
+  if(!active){tMsg('รอข้อมูลสดก่อนแยกรอบ');return;}
+  await finish();await reload(vehicle().key).catch(problem);
+  tMsg('ตัวอย่างถัดไปเริ่มรอบใหม่');
+ };
+ el('Name').onclick=()=>{
+  const key=el('Bike').value;
+  const name=prompt('ชื่อรถ',profiles[key]?.name||'')?.trim();
+  if(!name)return;
+  profiles[key]={...profiles[key],name:name.slice(0,60)};
+  store('rideProfiles',profiles);el('Bike').selectedOptions[0].text=profiles[key].name;
+ };
+ el('Remove').onclick=async()=>{
+  const id=el('Pick').value;
+  if(!id||id===active?.meta.id||!confirm('ลบข้อมูลตามเวลาของรอบนี้จากเครื่อง?'))return;
+  stop();
+  try{
+   await transaction('readwrite',(sessions,samples)=>{sessions.delete(id);samples.delete(range(id));});
+   await reload(el('Bike').value);
+  }catch(e){problem();}
+ };
+ el('Play').onclick=play;
+ el('Seek').oninput=()=>{stop();seek(Number(el('Seek').value));};
+ el('Rate').onchange=()=>{if(timer){stop();play();}};
+ el('Grid').onclick=event=>{
+  const td=event.target.closest('td');if(!td)return;
+  el('Grid').querySelector('.selected')?.classList.remove('selected');td.classList.add('selected');
+  const key=td.dataset.cell,[r,c]=key.split('_');
+  const stat=e=>e?mean(e).toFixed(2)+' AFR ('+e.n+' จุด)':'—';
+  el('Detail').textContent=AR[r]+' RPM · '+AT[c]+'% · เฉลี่ย '+stat(cells[key])+(el('Mode').value==='diff'?' · อ้างอิง '+stat(ref[key]):'');
+ };
+ el('Csv').onclick=()=>{
+  const csv=['elapsed_ms,rpm,tps_pct,afr,inj_ms,ign_deg',...frames.map(row=>row.join(','))].join('\n');
+  dlBlob(csv,'afr-'+el('Pick').value+'.csv');
+ };
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();flush();}});
+ setInterval(flush,3000);
+ window.addEventListener('pagehide',finish);
+ return {record,finish,remember,open};
+})();
 function capSample(v){
  if(importingAfr)return;
  const pos=afrPosition(v);
  if(!pos){
+  if(v.link==='o'&&v.rpm!=null&&v.rpm<500)rides.finish();
   prevS=null;
   if(v.afrAt!=null)lastAfrAt=v.afrAt;
   return captureStatus(v.link!=='o'?'รอ ECU':v.rpm<500&&v.rpm!=null?'รอสตาร์ต':'รอ RPM / TPS');
@@ -2264,6 +2574,7 @@ function capSample(v){
  if(AF.tr&&rate>40)return captureStatus('กรองช่วงเร่ง');
  const [row,col]=pos;
  addS(row,col,Math.round(v.afr*100)/100,1);
+ rides.record(v,t);
  captureStatus('เก็บอัตโนมัติ',true);
  if(tab==='afr')refreshSample(row,col);
  if(t-aSaveAt>5000){aSaveAt=t;aSave();}
@@ -2404,7 +2715,7 @@ $('#aPull').onclick=async()=>{
  }catch(e){tMsg('ดึงตารางไม่สำเร็จ','err');}
  finally{importingAfr=false;captureStatus('รอข้อมูลสด');buttons.forEach(b=>b.disabled=false);}
 };
-$('#aClr').onclick=()=>{if(!confirm('ล้างข้อมูล AFR ที่เก็บไว้ทั้งหมด?'))return;H={};aTot=0;aSel=null;plotKey='';aSave();aDraw();tMsg('ล้างแล้ว','ok');};
+$('#aClr').onclick=()=>{if(!confirm('ล้างข้อมูล AFR ที่เก็บไว้ทั้งหมด?'))return;rides.finish();H={};aTot=0;aSel=null;plotKey='';aSave();aDraw();tMsg('ล้างแล้ว','ok');};
 $('#aCsv').onclick=()=>{
  let s='rpm,tps,n,avg,min,max,last\n';AR.forEach((rp,r)=>AT.forEach((t,c)=>{const e=H[r+'_'+c];if(e&&e.n)s+=[rp,t,e.n,(e.s/e.n).toFixed(2),e.mn,e.mx,e.l].join(',')+'\n';}));
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download='feelracing_afr_history.csv';a.click();};
@@ -3866,7 +4177,7 @@ async function ecuPoll(){
   try{
    const info=await ecuGet();
    if(LINK&&cfg.id===gauge&&info.ok){
-    E=info;garageUpdate();
+    E=info;rides.remember(info);garageUpdate();
    }
   }catch(e){garageUpdate.last=0;}
   finally{eBusy=false;}
@@ -3876,7 +4187,7 @@ async function ecuPoll(){
  try{const e=await ecuGet();if(!eRun)ecuTake(e);}catch(e){}
  eBusy=false;}
 function ecuTake(e){
- if(!e||!e.ok)return;const was=E&&E.link;E=e;ecmSeen(e.ecm);
+ if(!e||!e.ok)return;const was=E&&E.link;E=e;rides.remember(e);ecmSeen(e.ecm);
  if(e.link&&e.ecm)ecuKeep();
  if(e.link&&!was)eAuto=0;
  ecuDraw();
@@ -4247,7 +4558,7 @@ function linkUp(c){
 }
 function unlink(){
  if(!LINK)return;LINK=false;document.body.classList.remove('linked');L={link:'x'};
- captureStatus('รอ ECU');aSave();if(tab==='afr')aLive();
+ rides.finish();captureStatus('รอ ECU');aSave();if(tab==='afr')aLive();
  sdOn=[];sdX=[];linkShow();sdShowGo();showLive();sdShow();tMsg('หลุดจากเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง','warn');flLink();ecuGone();
 }
 function linkShow(){
