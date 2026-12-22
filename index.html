@@ -659,7 +659,7 @@ body.cmode #newsTop,body.cmode #noLink{display:none!important}
 /* the file: one cell = one block the gauge writes */
 .efn{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .efn>div{min-width:0;flex:1}.efn b{display:block;font:800 19px/1.25 var(--num);overflow-wrap:anywhere}.efn small{color:var(--dim);font-size:13px}
-.emp{display:block;width:100%;background:#08080a;border:1px solid var(--line)}
+canvas.emp{display:block;width:100%;background:#08080a;border:1px solid var(--line)}
 .eml{display:flex;flex-wrap:wrap;gap:4px 14px;margin:7px 0 10px;font-size:12.5px;color:var(--dim)}.eml i{display:inline-block;width:9px;height:9px;margin-right:5px}
 .efk{display:grid;grid-template-columns:auto 1fr;font-size:14px;border-top:1px solid var(--line)}
 .efk>*{padding:7px 0;border-bottom:1px solid #17171c}.efk span{color:var(--dim);padding-right:14px}.efk b{text-align:right;font-weight:700;overflow-wrap:anywhere}
@@ -838,8 +838,15 @@ header .navrow,#dock{display:none}
 #rideLab summary,#rideLab small,#rideFiles{color:#9aafc6;font-size:12px;cursor:pointer;overflow-wrap:anywhere}
 #rideNote,#rideDetail{padding:8px 0;color:#78defe;font:600 13px/1.6 var(--num);overflow-wrap:anywhere}
 #rideGrid{max-height:48dvh;overflow:auto;border-radius:9px;scroll-padding:37px 6px 6px 68px}
-#rideGrid table{border-spacing:0;text-align:center;font:600 13px var(--num);width:100%}
-#rideGrid td,#rideGrid th{min-width:55px;height:29px;border-right:1px solid #25354a;border-bottom:1px solid #25354a;background:#0c1521;cursor:pointer}
+#rideGrid table{border-spacing:0;text-align:center;font:600 11px var(--num);--z:1}
+#agw table.ah,#rideGrid table{table-layout:fixed;width:calc(1700px * var(--z))}
+#agw table.ah :is(th,td),#rideGrid table :is(th,td){
+ box-sizing:border-box;min-width:0;height:calc(20px * var(--z));padding:0 calc(2px * var(--z));
+ font-size:calc(11px * var(--z));line-height:1.1;text-align:center;white-space:nowrap
+}
+#agw table.ah th:first-child,#rideGrid table th:first-child{width:calc(50px * var(--z));text-align:right}
+#agw table.ah thead th:first-child,#rideGrid table thead th:first-child{text-align:center}
+#rideGrid td,#rideGrid th{border-right:1px solid #25354a;border-bottom:1px solid #25354a;background:#0c1521;cursor:pointer}
 #rideGrid th{position:sticky;left:0;z-index:1;color:#b8d9ff;background:#20324a}
 #rideGrid thead th{top:0;z-index:2}
 #rideGrid thead th:first-child{z-index:3}
@@ -2273,6 +2280,14 @@ $('#liveBtn').onclick=()=>{follow=!follow;$('#liveBtn').classList.toggle('on',fo
 /* ================= เก็บ AFR: history table TPS (%) x RPM ================= */
 const AR=[800,1000,1100,1200,1300,1400,1500,1600,1800,2000,2250,2500,2750,3000,3250,3500,3700,4000,4250,4500,5000,5500,6000,7000,8000,9000,10000,11000,12000,13000,14000,15000];
 const AT=[0,0.2,0.4,0.8,1.2,2,3,5,6,7,8,10,12.5,15,17.5,20,22.5,25,27.5,30,35,40,45,50,55,60,70,72.5,85,97];
+// Use the same TPS labels in the live grid and all session views.
+function afrHeader(){
+ const columns=AT.map((tps,c)=>{
+  const label=Number.isInteger(tps)?String(tps):tps.toFixed(3);
+  return '<th scope="col" data-c="'+c+'">'+label+'</th>';
+ });
+ return '<thead><tr><th class="cn" aria-label="RPM / TPS %"></th>'+columns.join('')+'</tr></thead>';
+}
 const AFD={t1:14.2,t2:13.6,t3:12.8,ect:0,cl:0,tr:0};
 let AF={...AFD,...(load('afCfg',{})||{})},H=load('afrH',{})||{},aView=load('aView','l'),aSel=null,aFollow=true,aTd=[],aCell=null,aTot=0;
 let importingAfr=false,lastAfrAt=null,aSaveAt=0,prevS=null;
@@ -2428,7 +2443,7 @@ const rides=(()=>{
   el('Detail').textContent='แตะช่องเพื่อดูรายละเอียด';
   const max=Math.max(1,...Object.values(cells).map(e=>e.n));
   let shared=0;
-  let html='<table><thead><tr><th>RPM / %</th>'+AT.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>';
+  let html='<table>'+afrHeader()+'<tbody>';
   AR.forEach((rpm,r)=>{
    html+='<tr><th>'+rpm+'</th>';
    AT.forEach((tps,c)=>{
@@ -2637,8 +2652,7 @@ $('#aGraph').onclick=()=>{
 window.addEventListener('resize',drawSlice);
 window.addEventListener('pagehide',aSave);
 function aDraw(){
- const gw2=$('#agw');let h='<table class="g ah"><thead><tr><th class="cn">RPM<br>TPS%</th>',cells=0;
- AT.forEach((t,c)=>h+=`<th data-c="${c}">${t}</th>`);h+='</tr></thead><tbody>';
+ const gw2=$('#agw');let h='<table class="g ah">'+afrHeader()+'<tbody>',cells=0;
  AR.forEach((rp,r)=>{h+=`<tr><th data-r="${r}">${rp}</th>`;
   AT.forEach((t,c)=>{const {m,st,cl}=cellStyle(r,c);
    if(H[r+'_'+c])cells++;
