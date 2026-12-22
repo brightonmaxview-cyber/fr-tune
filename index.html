@@ -699,7 +699,33 @@ body.cmode #newsTop,body.cmode #noLink{display:none!important}
 @media(orientation:landscape) and (max-height:520px) and (min-width:640px){.ew{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:8px}.ew>div{gap:8px}.ehm svg{width:84px;height:84px}.eby span{font-size:18px;padding:4px 0}.ep{padding:11px}.flmap{height:92px!important;margin:6px 0}}
 @media(max-width:360px){.ehm svg{width:86px;height:86px}.erd b{font-size:18px}.etl{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ecf,.ego::after,.ehs i,.etl .sp svg{animation:none!important}}
-</style></head><body>
+</style><style>
+:root{--bg:#0b1019;--card:#141d2b;--card2:#101824;--line:#263447;--line2:#384960;--dim:#a8b7cb;--cy:#61d6ff;--red2:#ff6069}
+body{background:var(--bg);font-variant-numeric:tabular-nums}
+header{background:#0f1622f5;border-bottom:1px solid var(--line)}
+#nav button{color:#b6c4d7;border-radius:8px;letter-spacing:0}
+#nav button.on{background:#39212d;color:white;border-color:#703343}
+.card{background:var(--card);border-radius:12px}
+.card h2{letter-spacing:.2px;font-size:15px;color:#ecf2ff}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+@media(hover:hover){#nav button:hover,.tb:hover{background-color:#263449;color:white}}
+#afr .tbar{flex-wrap:wrap;justify-content:flex-start;padding:6px;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+#afr .tname{order:-1;background:none;border:none;min-width:165px}
+#afr .tb:not(.on):not(.tname){background-color:#1b293c}
+#afr #capBtn:not(.on){background:#bc2436;border-color:#ef5365}
+#aClr{color:#ff9ca4}
+#afr .ainfo{padding:4px 8px;font-variant-numeric:tabular-nums}
+#agw{background:#0e1622;border:1px solid #304058;border-radius:10px}
+#agw th{background:#20324a;color:#cfe4ff}
+#agw td.emp{background:#101b2b}
+#agw tr:nth-child(even) td.emp{background:#152235}
+#agw td,#agw th{border-color:#314159}
+#agw td.cur{outline:2px solid #69edff;box-shadow:inset 0 0 0 3px #082836}
+#agw th.activeAxis{background:#166482;color:white}
+#afrPlot{width:100%;height:120px;flex:none;background:#101b2b;border-radius:10px}
+@media(max-width:640px){#afr .tname{flex:1 1 100%;height:26px}#afr .tb{font-size:12px}#afr .tbar{gap:4px}#afr .tb .lb{display:none}#afrPlot{height:80px}}
+</style>
+</head><body>
 <div id="spl" aria-hidden="true"><div class="sp-in">
 <svg class="sp-g" viewBox="0 0 120 120"><defs><linearGradient id="spG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e8202c"/><stop offset="1" stop-color="#ff7a40"/></linearGradient></defs>
 <circle class="c sp-t" cx="60" cy="60" r="50"/><circle class="c sp-k" cx="60" cy="60" r="40"/><circle class="c sp-a" cx="60" cy="60" r="50"/>
@@ -832,13 +858,15 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
  <select class="tb" id="aView" title="แสดงค่า"><option value="l">ล่าสุด</option><option value="a">เฉลี่ย</option><option value="mn">ต่ำสุด</option><option value="mx">สูงสุด</option><option value="n">จำนวนตัวอย่าง</option></select>
  <div class="tb tname"><b>AFR · TPS (%) × RPM</b><small id="aSub">ยังไม่มีข้อมูล</small></div>
  <button class="tb" id="aPull" title="ดึงตารางเก็บ MAP จากเกจ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span class="lb">ดึงจากเกจ</span></button>
- <button class="tb" id="aLive" title="เรียลไทม์: เลื่อนตามช่องที่รถอยู่"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></button>
- <button class="tb" id="aSet" title="ตัวกรอง / ตั้งค่า"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
- <button class="tb" id="aClr" title="ล้างข้อมูล"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+ <button class="tb" id="aLive" title="เรียลไทม์: เลื่อนตามช่องที่รถอยู่"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg><span class="lb">ตามจุด</span></button>
+ <button class="tb" id="aSet" title="ตัวกรอง / ตั้งค่า"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span class="lb">ตัวกรอง</span></button>
+ <button class="tb" id="aClr" title="ล้างข้อมูล"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span class="lb">ล้าง</span></button>
+ <button class="tb" id="aGraph" aria-pressed="false">กราฟ</button>
  <button class="tb" id="aCsv" title="ดาวน์โหลด CSV">CSV</button>
  <div class="tgrp" id="aZoom"><button class="tb" data-z="-1" title="ซูมออก">−</button><button class="tb zl" data-z="0" title="100%">100%</button><button class="tb" data-z="1" title="ซูมเข้า">+</button><button class="tb" data-z="fit" title="พอดีจอ">⤢</button></div>
 </div>
 <div class="ainfo" id="aInfo"></div>
+<canvas id="afrPlot" hidden aria-label="กราฟตามรอบเครื่องที่ TPS ที่เลือก"></canvas>
 <div class="gw" id="agw"></div>
 </section>
 
@@ -1209,17 +1237,17 @@ addEventListener('resize',()=>{fit();if(tab==='graph')gDraw();
 // defaults until /cfg answers (also used if it never does)
 let L={link:'x'},cfg={shift:8500,scale:10000,ectHot:105,battLow:11.8,battHigh:15,flash:1};
 function num(s){return s===''||s==null?null:+s}
-function parseD(t){const a=t.trim().split(',');return{link:a[0],rpm:num(a[1]),spd:num(a[2]),afr:num(a[3]),ect:num(a[4]),ign:num(a[5]),tps:num(a[6]),bat:num(a[7]),inj:num(a[8]),pk:num(a[9]),t:performance.now()};}
+function parseD(t){const a=t.trim().split(',');return{link:a[0],rpm:num(a[1]),spd:num(a[2]),afr:num(a[3]),ect:num(a[4]),ign:num(a[5]),tps:num(a[6]),bat:num(a[7]),inj:num(a[8]),pk:num(a[9]),afrAt:num(a[10]),mainAt:num(a[11]),t:performance.now()};}
 function fmt(v,d){return v==null?'--':v.toFixed(d)}
 let pollBusy=false,pollFail=0;
 async function poll(){
  if(pollBusy||!LINK||FL.job)return;pollBusy=true;
  try{const r=await gFetch('/d',null,5000);if(!r.ok)throw new Error('HTTP '+r.status);L=parseD(await r.text());pollFail=0;rxN++;const n=performance.now();if(n-rxAt>=2000){rxRate=rxN*1000/(n-rxAt);rxN=0;rxAt=n;}
-  gPush(L);showLive();if(cap)capSample(L);if(tab==='tune')markLive();if(tab==='afr')aLive();}catch(e){L={link:'x'};showLive();if(++pollFail>=3)unlink();}
+  gPush(L);showLive();if(cap)capSample(L);if(tab==='tune')markLive();if(tab==='afr')aLive();}catch(e){L={link:'x'};showLive();if(tab==='afr')aLive();if(++pollFail>=3)unlink();}
  pollBusy=false;
 }
 let slowAt=0;
-setInterval(()=>{const now=Date.now();if(tab==='dash'||tab==='graph'||tab==='tune'||tab==='afr'||cap||now-slowAt>2000){slowAt=now;poll();}},200);
+setInterval(()=>{const now=Date.now();if(tab==='dash'||tab==='graph'||tab==='tune'||tab==='afr'||cap||now-slowAt>2000){slowAt=now;poll();}},100);
 let stBusy=false;
 async function status(){
  if(stBusy||!LINK||FL.job)return;stBusy=true;
@@ -2070,7 +2098,7 @@ const AR=[800,1000,1100,1200,1300,1400,1500,1600,1800,2000,2250,2500,2750,3000,3
 const AT=[0,0.2,0.4,0.8,1.2,2,3,5,6,7,8,10,12.5,15,17.5,20,22.5,25,27.5,30,35,40,45,50,55,60,70,72.5,85,97];
 const AFD={t1:14.2,t2:13.6,t3:12.8,ect:0,cl:0,tr:0};
 let AF={...AFD,...(load('afCfg',{})||{})},H=load('afrH',{})||{},aView=load('aView','l'),aSel=null,aFollow=false,aTd=[],aCell=null,aTot=0;
-let cap=false,aDrawAt=0,aSaveAt=0,prevS=null;
+let cap=false,lastAfrAt=null,aSaveAt=0,prevS=null;
 if(!['l','a','mn','mx','n'].includes(aView))aView='l';
 function rule(tps){return tps<15?AF.t1:tps<=50?AF.t2:AF.t3;}
 function target(tps){return rule(tps||0);}
@@ -2080,15 +2108,21 @@ function capShow(){$('#capBtn').classList.toggle('on',cap);setTxt('#capT',cap?'�
 function addS(r,c,a,n){const k=r+'_'+c,e=H[k]||(H[k]={n:0,s:0,mn:a,mx:a,l:a});e.n+=n;e.s=Math.round((e.s+a*n)*100)/100;if(a<e.mn)e.mn=a;if(a>e.mx)e.mx=a;e.l=a;aTot+=n;}
 // one live sample -> nearest cell (bad readings such as -15.178 or a dead sensor are dropped)
 function capSample(v){
- if(v.link!=='o'||v.rpm==null||v.afr==null)return;
+ if(v.link!=='o'||v.rpm==null||v.afr==null||v.tps==null)return;
+ if(v.afrAt!=null){
+  if(v.afrAt===lastAfrAt)return;
+  lastAfrAt=v.afrAt;
+  if(v.mainAt==null||Math.abs((v.afrAt-v.mainAt)|0)>200)return;
+ }
  const t=Date.now(),tps=v.tps||0,rate=prevS&&t-prevS.t<1000&&t>prevS.t?Math.abs(tps-prevS.tps)/((t-prevS.t)/1000):0;prevS={t,tps};
  if(!(v.afr>=9&&v.afr<=20.5)||v.rpm<500)return;
  if(AF.ect&&(v.ect==null||v.ect<AF.ect))return;
  if(AF.cl&&tps>=25)return;
  if(AF.tr&&rate>40)return;
- addS(nearest(AR,v.rpm),nearest(AT,tps),Math.round(v.afr*100)/100,1);
+ const row=nearest(AR,v.rpm),col=nearest(AT,tps);
+ addS(row,col,Math.round(v.afr*100)/100,1);
  setTxt('#capN',String(aTot));
- if(t-aDrawAt>1000){aDrawAt=t;if(tab==='afr')aDraw();}
+ if(tab==='afr')refreshSample(row,col);
  if(t-aSaveAt>5000){aSaveAt=t;aSave();}
 }
 $('#capBtn').onclick=()=>{cap=!cap;capShow();if(!cap)aSave();
@@ -2096,15 +2130,66 @@ $('#capBtn').onclick=()=>{cap=!cap;capShow();if(!cap)aSave();
 const AST=[[11,[45,95,230]],[12.5,[30,150,210]],[13.5,[35,170,95]],[14.7,[215,175,40]],[16,[225,70,50]],[19,[150,30,45]]];
 function afrRgb(v){if(v<=AST[0][0])return AST[0][1];for(let i=1;i<AST.length;i++)if(v<=AST[i][0]){const[a,p]=AST[i-1],[b,q]=AST[i],t=(v-a)/(b-a);return p.map((x,j)=>Math.round(x+(q[j]-x)*t));}return AST[AST.length-1][1];}
 function aVal(e){return aView==='n'?e.n:aView==='a'?e.s/e.n:aView==='mn'?e.mn:aView==='mx'?e.mx:e.l;}
+function cellStyle(r,c){
+ const e=H[r+'_'+c];let m='',st='',cl='emp';
+   if(e&&e.n){const v=aVal(e);cl='';
+    if(aView==='n'){m=e.n;st=`background-color:rgba(232,32,44,${Math.min(.85,.15+Math.log10(e.n+1)/3).toFixed(2)})`;}
+    else{m=v.toFixed(2);if(v>=19.5)cl='peg';else{const[R,G,B]=afrRgb(v);st=`background-color:rgb(${R},${G},${B})`+(R*.299+G*.587+B*.114>150?';color:#111;text-shadow:none':'');}}}
+   if(aSel&&aSel[0]===r&&aSel[1]===c)cl+=' sel';
+
+ return {m,st,cl:cl.trim()};
+}
+function refreshSample(r,c){
+ const td=aTd[r]?.[c];
+ if(!td)return;
+ const {m,st,cl}=cellStyle(r,c);
+ td.textContent=m;
+ td.style.cssText=st;
+ td.className=cl;
+ td.classList.toggle('cur',aCell===r+'_'+c);
+ setTxt('#aSub',Object.keys(H).length+' ช่อง · '+aTot+' ตัวอย่าง');
+}
+const plot=$('#afrPlot');
+let plotKey='';
+function drawSlice(){
+ if(plot.hidden)return;
+ const col=aSel?.[1]??Number(aCell?.split('_')[1]||0);
+ const key=[col,aView,aTot,plot.clientWidth,plot.clientHeight].join('/');
+ if(key===plotKey)return;
+ plotKey=key;
+ const w=plot.width=plot.clientWidth*2,h=plot.height=plot.clientHeight*2;
+ const ctx=plot.getContext('2d');
+ const points=AR.map((rpm,r)=>H[r+'_'+col]).map(e=>e?aVal(e):null);
+ const top=aView==='n'?Math.max(1,...points):21,base=aView==='n'?0:9;
+ ctx.font='22px sans-serif';ctx.fillStyle='#cfe4ff';
+ ctx.fillText('TPS '+AT[col]+'%  ·  '+$('#aView').selectedOptions[0].text,12,26);
+ ctx.fillText('800',12,h-6);ctx.fillText('15,000 RPM',w-132,h-6);
+ ctx.strokeStyle='#34465e';
+ for(const y of [base,(top+base)/2,top]){
+  const py=h-34-(h-76)*(y-base)/(top-base);
+  ctx.fillText(String(y),8,py+6);ctx.beginPath();ctx.moveTo(84,py);ctx.lineTo(w-14,py);ctx.stroke();
+ }
+ ctx.fillStyle='#64e5fc';
+ points.forEach((v,i)=>{
+  if(v==null)return;
+  const x=84+(w-100)*(AR[i]-800)/14200,y=h-34-(h-76)*(v-base)/(top-base);
+  ctx.fillRect(x-4,y-4,8,8);
+ });
+}
+$('#aGraph').onclick=()=>{
+ plot.hidden=!plot.hidden;plotKey='';
+ $('#aGraph').classList.toggle('on',!plot.hidden);
+ $('#aGraph').setAttribute('aria-pressed',String(!plot.hidden));
+ drawSlice();
+};
+window.addEventListener('resize',drawSlice);
+window.addEventListener('pagehide',()=>{if(cap)aSave();});
 function aDraw(){
  const gw2=$('#agw');let h='<table class="g ah"><thead><tr><th class="cn">RPM<br>TPS%</th>',cells=0;
  AT.forEach((t,c)=>h+=`<th data-c="${c}">${t}</th>`);h+='</tr></thead><tbody>';
  AR.forEach((rp,r)=>{h+=`<tr><th data-r="${r}">${rp}</th>`;
-  AT.forEach((t,c)=>{const e=H[r+'_'+c];let m='',st='',cl='emp';
-   if(e&&e.n){cells++;const v=aVal(e);cl='';
-    if(aView==='n'){m=e.n;st=`background-color:rgba(232,32,44,${Math.min(.85,.15+Math.log10(e.n+1)/3).toFixed(2)})`;}
-    else{m=v.toFixed(2);if(v>=19.5)cl='peg';else{const[R,G,B]=afrRgb(v);st=`background-color:rgb(${R},${G},${B})`+(R*.299+G*.587+B*.114>150?';color:#111;text-shadow:none':'');}}}
-   if(aSel&&aSel[0]===r&&aSel[1]===c)cl+=' sel';
+  AT.forEach((t,c)=>{const {m,st,cl}=cellStyle(r,c);
+   if(H[r+'_'+c])cells++;
    h+=`<td data-r="${r}" data-c="${c}"${cl.trim()?` class="${cl.trim()}"`:''}${st?` style="${st}"`:''}>${m}</td>`;});
   h+='</tr>';});
  const sx=gw2.scrollLeft,sy=gw2.scrollTop;gw2.innerHTML=h+'</tbody></table>';gw2.scrollLeft=sx;gw2.scrollTop=sy;
@@ -2116,10 +2201,17 @@ function aLive(force){
  const on=L.link==='o'&&L.rpm!=null&&L.tps!=null,k=on?nearest(AR,L.rpm)+'_'+nearest(AT,L.tps):null;
  if(force||k!==aCell){
   if(aCell){const[r,c]=aCell.split('_');const o=aTd[r]&&aTd[r][c];if(o)o.classList.remove('cur');}
+  $('#agw').querySelectorAll('th.activeAxis').forEach(th=>th.classList.remove('activeAxis'));
+  if(k){
+   const [row,col]=k.split('_');
+   $('#agw th[data-r="'+row+'"]').classList.add('activeAxis');
+   $('#agw th[data-c="'+col+'"]').classList.add('activeAxis');
+  }
   aCell=k;if(k){const[r,c]=k.split('_').map(Number),td=aTd[r]&&aTd[r][c];if(td){td.classList.add('cur');if(aFollow)td.scrollIntoView({block:'nearest',inline:'nearest'});}}}
  aInfo();
 }
 function aInfo(){
+ drawSlice();
  const p=aSel||(aCell&&aCell.split('_').map(Number));let d='';
  if(p){const e=H[p[0]+'_'+p[1]];
   d=`<span class="${aSel?'':'cy'}">${aSel?'ช่องที่เลือก':'ช่องที่รถอยู่'} <b>${AR[p[0]]} rpm × ${AT[p[1]]}%</b></span>`+
@@ -2133,14 +2225,34 @@ $('#agw').onclick=e=>{const td=e.target.closest('td');if(!td)return;const p=[+td
  aSel=aSel&&aSel[0]===p[0]&&aSel[1]===p[1]?null:p;if(aSel)td.classList.add('sel');aInfo();};
 $('#aView').value=aView;$('#aView').onchange=e=>{aView=e.target.value;store('aView',aView);aDraw();};
 $('#aLive').onclick=()=>{aFollow=!aFollow;$('#aLive').classList.toggle('on',aFollow);tMsg(aFollow?'เรียลไทม์: ตารางเลื่อนตามช่องที่รถอยู่ (กรอบฟ้า)':'');aLive(true);};
-// the gauge's own เก็บ MAP table (RPM 500 x TPS 5% cells) -> nearest cells here
 $('#aPull').onclick=async()=>{
- tMsg('กำลังดึงตารางเก็บ MAP จากเกจ...');
- try{const j=await getJ('/api/map?k=1');let k=0;
-  for(let r=0;r<j.r;r++)for(let c=0;c<j.c;c++){const i=r*j.c+c,n=j.n[i],v=j.v[i]/j.m;if(!n||!(v>=9&&v<=20.5))continue;
-   addS(nearest(AR,r*j.rs),nearest(AT,c*j.ts),Math.round(v*100)/100,n);k++;}
-  aSave();aDraw();tMsg(k?'ดึงจากเกจแล้ว '+k+' ช่อง ✓':'ตารางเก็บ MAP บนเกจยังว่าง — เปิดเมนู เก็บ MAP บนเกจแล้วขี่ก่อน',k?'ok':'warn');
- }catch(e){tMsg('ดึงจากเกจไม่ได้','err');}
+ if(cap){tMsg('หยุดเก็บก่อนดึงจากเกจ','warn');return;}
+ const modern=parseFloat(cfg.fw)>=6.5;
+ if(modern&&aTot&&!confirm('แทนที่ตารางในเว็บด้วยข้อมูลเกจ? ดาวน์โหลด CSV ก่อนหากต้องการเก็บตารางเดิม'))return;
+ const buttons=['#aPull','#aClr','#capBtn'].map(id=>$(id));
+ buttons.forEach(b=>b.disabled=true);
+ try{
+  if(modern){
+   const snapshot={};
+   for(let page=0;page<8;page++){
+    const data=await getJ('/api/map?k='+(10+page));
+    for(const [r,c,n,sum,last,low,high] of data.cells){
+     snapshot[r+'_'+c]={n,s:sum/100,l:last/100,mn:low/100,mx:high/100};
+    }
+   }
+   if(!Object.keys(snapshot).length){tMsg('เกจยังไม่มีข้อมูล AFR','warn');return;}
+   H=snapshot;aCount();
+  }else{
+   const j=await getJ('/api/map?k=1');
+   for(let r=0;r<j.r;r++)for(let c=0;c<j.c;c++){
+    const i=r*j.c+c,n=j.n[i],v=j.v[i]/j.m;
+    if(n&&v>=9&&v<=20.5)addS(nearest(AR,r*j.rs),nearest(AT,c*j.ts),v,n);
+   }
+  }
+  plotKey='';aSave();aDraw();
+  tMsg(modern?'ดึงตารางจากเกจแล้ว':'นำเข้าค่าเฉลี่ยจากเกจรุ่นก่อนแล้ว','ok');
+ }catch(e){tMsg('ดึงตารางไม่สำเร็จ','err');}
+ finally{buttons.forEach(b=>b.disabled=false);}
 };
 $('#aClr').onclick=()=>{if(!confirm('ล้างข้อมูล AFR ที่เก็บไว้ทั้งหมด?'))return;H={};aTot=0;aSel=null;aSave();aDraw();tMsg('ล้างแล้ว','ok');};
 $('#aCsv').onclick=()=>{
