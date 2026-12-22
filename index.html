@@ -725,6 +725,68 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 #afrPlot{width:100%;height:120px;flex:none;background:#101b2b;border-radius:10px}
 @media(max-width:640px){#afr .tname{flex:1 1 100%;height:26px}#afr .tb{font-size:12px}#afr .tbar{gap:4px}#afr .tb .lb{display:none}#afrPlot{height:80px}}
 </style>
+<style>
+header{background:#10131a;backdrop-filter:none;-webkit-backdrop-filter:none;padding-block:10px;flex-wrap:nowrap}
+header .brand{cursor:pointer}header .st{margin-left:auto}
+header .navrow,#dock{display:none}
+#home{padding-bottom:22px}
+#backHome{display:none}
+@media(max-width:1049px){
+ body:not(.atHome) #backHome{display:block;flex:none;background:#242d3a;border:0;color:white;border-radius:8px;width:31px;height:31px;font:24px/1 sans-serif;cursor:pointer}
+}
+@media(max-width:395px){body:not(.atHome) header .brand b{display:none}}
+.garage,.workTitle{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.garage{background:linear-gradient(115deg,#181c25 48%,transparent),repeating-linear-gradient(115deg,#5c202b 0 10px,#451821 10px 22px);padding:clamp(18px,3vw,34px);border:1px solid #52313c;border-radius:20px}
+.garage small,.workTitle small{color:#ff8188;letter-spacing:2px;font:700 12px var(--num)}
+.garage h1,.workTitle h1{font-size:clamp(23px,3vw,34px);margin:5px 0;line-height:1.3}
+#vehicleMeta{color:#c4cdda;font-size:13px;overflow-wrap:anywhere}
+#vehicleAction,.workTitle button{background:#e42a3a;color:white;border:none;border-radius:10px;padding:11px 17px;cursor:pointer;font-weight:700}
+#home h2{font-size:17px;margin:24px 0 11px}
+.launchGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}
+.launchGrid button{position:relative;display:grid;justify-items:start;text-align:left;padding:18px;gap:4px;background:linear-gradient(135deg,#1a2432,#121923);border:1px solid #303b4a;border-radius:15px;color:white;cursor:pointer;font:inherit}
+.launchGrid button::after{content:'↗';position:absolute;right:15px;top:12px;color:#899bae}
+.launchGrid button:hover,#ecu .etl button:hover{border-color:#ff6672;background:#222633}
+.launchGrid small{color:#adbbcd;font-size:12px}
+.launchGrid svg,#dock svg,#nav svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;width:21px;height:21px;flex:none}
+.launchGrid svg{width:28px;height:28px;margin-bottom:12px;color:#64d5ff}
+.launchGrid:nth-of-type(3) svg{color:#ff6471}
+.launchGrid:nth-of-type(4) svg{color:#a69aff}
+.workTitle{max-width:1060px;margin:0 auto 16px}
+.workTitle button{background:#232e40}
+#ecu .ep{clip-path:none;border-radius:16px;background:#141c28;border:1px solid #2d3b50;padding:17px}
+#ecu .ep:before,#ecu .ep:after{display:none}
+#ecu #eH{background:linear-gradient(130deg,#18293c,#111823)}
+#ecu .ep h3{color:#f2f6fc;font-size:17px;letter-spacing:0;margin-bottom:12px}
+#ecu .erd{border-radius:12px;overflow:hidden}
+#ecu .erd>div,#ecu .etl button{background:#0e1520;border-radius:9px}
+#ecu .etl button{padding:13px;border-color:#304056}
+#ecu .ego{border-radius:10px}
+#ecu .ew{gap:16px}
+#ecu #eRq{margin-top:10px}
+#ecu .ew>div{gap:16px}
+#ecu .ew>div:last-child .ep:first-child{border-top:3px solid #f04452}
+@media(min-width:1050px){
+ body:not(.full){padding-left:205px}
+ body:not(.full) header .navrow{display:block;position:fixed;inset:0 auto 0 0;width:205px;padding:15px 10px;background:#10151e;border-right:1px solid var(--line);overflow:auto}
+ header #msw{display:none}
+ header #nav{display:flex;flex-direction:column;gap:4px}
+ body header #nav button[data-t]{display:flex;align-items:center;gap:12px;text-align:left;min-height:42px;font-size:14px;position:relative}
+ #nav button[data-t=home],#nav button[data-t=set]{margin-bottom:13px}
+ #nav button.on{box-shadow:inset 3px 0 #ff5262}
+}
+@media(max-width:1049px){
+ html:not(.lock) body:not(.full) #dock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset:auto 0 0;z-index:21;background:#101722;border-top:1px solid #304056;padding:5px 4px max(6px,env(safe-area-inset-bottom))}
+ #dock button{font-weight:600;font-size:12px;color:#acbacc;background:none;border:none;display:grid;justify-items:center;gap:3px;padding:5px;cursor:pointer}
+ #dock button.on{color:#ff6570}
+ header .brand span{display:none}
+ header .brand b{font-size:14px}
+ header .st{font-size:11px;padding:4px 7px}
+ header{gap:6px}
+ header .brand{gap:6px}
+ main:not(.wide){padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+}
+@media(max-width:700px){.launchGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.launchGrid button{padding:14px}.garage{padding:16px}#ecu .ep{padding:12px}}
+</style>
 </head><body>
 <div id="spl" aria-hidden="true"><div class="sp-in">
 <svg class="sp-g" viewBox="0 0 120 120"><defs><linearGradient id="spG" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#e8202c"/><stop offset="1" stop-color="#ff7a40"/></linearGradient></defs>
@@ -742,16 +804,38 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <script>(function(){var s=document.getElementById('spl'),a=location.protocol==='https:'||/[?&]pwa(&|$)/.test(location.search),r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.getElementById('splS').textContent=a?'FR TUNE · แอปจูนเครื่อง':'ระบบสำรอง · หน้าเว็บในเกจ';
 setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},450);},r?900:2000);})();</script>
-<header><div class="brand"><i></i><b>FEEL <em>RACING</em></b><span>Race Telemetry</span></div>
+<header><button id="backHome" data-open="home" aria-label="กลับหน้าหลัก">‹</button><div class="brand"><i></i><b>FEEL <em>RACING</em></b><span>Race Telemetry</span></div>
 <div class="navrow"><div class="msw" id="msw" role="tablist" aria-label="ใช้งาน หรือ ชุมชน"><button data-m="tool" class="on">🛠 ใช้งาน</button><button data-m="com">👥 ชุมชน<i class="hide" id="comBd"></i></button></div>
-<nav id="nav">
-<button data-t="dash" class="on">เกจ</button><button data-t="tune">ห้องจูน</button><button data-t="ecu">อัดไฟล์ ECU<span class="rd hide" id="ecuDot"></span></button><button data-t="afr">เก็บ AFR<span class="rd hide" id="capDot"></span></button><button data-t="graph">กราฟ</button><button data-t="dtc">รหัสเสีย<span class="bd hide" id="dtcBd"></span></button><button data-t="set">ตั้งค่า</button>
-<button data-t="news" class="cmb">ประกาศ<span class="rd hide" id="newsBd"></span></button><button data-t="group" class="cmb">แชทกลุ่ม<span class="bd hide" id="grpBd"></span></button><button data-t="shop" class="cmb">แชทกับร้าน<span class="bd hide" id="shopBd"></span></button><button data-t="lib" class="cmb">คลังไฟล์</button><button data-t="contact" class="cmb">ติดต่อร้าน</button><button data-t="me" class="cmb">บัญชี</button>
+<nav id="nav"><button data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/></svg>หน้าหลัก</button>
+<button data-t="dash" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0H3M12 15l5-6"/></svg>เกจ</button><button data-t="tune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h5m4 0h9M8 4v4h4V4zM14 10v4h4v-4zM8 16v4h4v-4z"/></svg>ห้องจูน</button><button data-t="ecu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg>อัดไฟล์ ECU<span class="rd hide" id="ecuDot"></span></button><button data-t="afr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 10h18M3 15h18M9 4v16M15 4v16"/></svg>เก็บ AFR<span class="rd hide" id="capDot"></span></button><button data-t="graph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M5 15l5-6 4 3 7-8"/></svg>กราฟ</button><button data-t="dtc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20zM12 10v4m0 3v1"/></svg>รหัสเสีย<span class="bd hide" id="dtcBd"></span></button><button data-t="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8m-4-4v4M6 13l4-5 4 4 3-3"/></svg>ตั้งค่า</button>
+<button data-t="news" class="cmb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h5l12-5v16L8 15H3zM6 15l2 6h3l-2-6"/></svg>ประกาศ<span class="rd hide" id="newsBd"></span></button><button data-t="group" class="cmb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h16v12H8l-5 4zM6 9h8m-8 3h5"/></svg>แชทกลุ่ม<span class="bd hide" id="grpBd"></span></button><button data-t="shop" class="cmb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v6h-4v-6h4M3 11h4v6H3zM19 17v3h-7"/></svg>แชทกับร้าน<span class="bd hide" id="shopBd"></span></button><button data-t="lib" class="cmb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6V4h8l3 3h9v13H2zM2 10h20"/></svg>คลังไฟล์</button><button data-t="contact" class="cmb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 5l9 8 9-8"/></svg>ติดต่อร้าน</button><button data-t="me" class="cmb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 1 0 .01 0M4 21a8 8 0 0 1 16 0z"/></svg>บัญชี</button>
 </nav></div>
-<div class="st"><span class="dot" id="dot"></span><span id="stt">กำลังเชื่อมต่อ</span></div><button class="hb" id="chatB" title="แชทกับร้าน" aria-label="แชทกับร้าน">💬<i class="hide" id="chatBd"></i></button></header>
+<div class="st"><span class="dot" id="dot"></span><span id="stt">กำลังเชื่อมต่อ</span></div><button class="hb" id="chatB" title="แชทกับร้าน" aria-label="แชทกับร้าน">💬<i class="hide" id="chatBd"></i></button></header><div id="dock"><button data-open="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/></svg>หน้าหลัก</button><button data-open="dash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0H3M12 15l5-6"/></svg>เกจ</button><button data-open="tune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h5m4 0h9M8 4v4h4V4zM14 10v4h4v-4zM8 16v4h4v-4z"/></svg>จูน</button><button data-open="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v6h-4v-6h4M3 11h4v6H3zM19 17v3h-7"/></svg>แชท</button><button data-open="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 1 0 .01 0M4 21a8 8 0 0 1 16 0z"/></svg>บัญชี</button></div>
 <main id="main">
 <div class="nolink hide" id="noLink"><span class="grow">ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง</span><button class="b s" id="noLinkB">วิธีเชื่อมต่อ</button></div>
-<div id="newsTop"></div>
+<div id="newsTop"></div><section id="home">
+<div class="garage"><div><small>SMART GAUGE</small><h1 id="vehicleName">รถของฉัน</h1>
+<div id="vehicleMeta"></div></div><button id="vehicleAction"></button></div>
+<h2>ข้อมูลรถและการวิเคราะห์</h2><div class="launchGrid">
+<button data-open="dash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0H3M12 15l5-6"/></svg><b>เกจสด</b><small>รอบเครื่องและเซนเซอร์</small></button>
+<button data-open="graph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M5 15l5-6 4 3 7-8"/></svg><b>กราฟสด</b><small>เปรียบเทียบค่าสด</small></button>
+<button data-open="afr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 10h18M3 15h18M9 4v16M15 4v16"/></svg><b>เก็บ AFR</b><small>ตาราง RPM × TPS</small></button>
+<button data-open="dtc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20zM12 10v4m0 3v1"/></svg><b>รหัสเสีย</b><small>ตรวจและล้าง DTC</small></button>
+</div>
+<h2>จูนและจัดการเกจ</h2><div class="launchGrid">
+<button data-open="tune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h5m4 0h9M8 4v4h4V4zM14 10v4h4v-4zM8 16v4h4v-4z"/></svg><b>ห้องจูน</b><small>แก้ไข BIN และ XDF</small></button>
+<button data-open="ecu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg><b>อัดไฟล์ ECU</b><small>ไฟล์และเครื่องมือกล่อง</small></button>
+<button data-open="lib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6V4h8l3 3h9v13H2zM2 10h20"/></svg><b>คลังไฟล์</b><small>ค้นหาไฟล์ตามรุ่นรถ</small></button>
+<button data-open="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8m-4-4v4M6 13l4-5 4 4 3-3"/></svg><b>ตั้งค่าเกจ</b><small>Wi-Fi โลโก้และอัปเดต</small></button>
+</div>
+<h2>ชุมชนและบัญชี</h2><div class="launchGrid">
+<button data-open="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h5l12-5v16L8 15H3zM6 15l2 6h3l-2-6"/></svg><b>ประกาศ</b><small>ข่าวสารจากร้าน</small></button>
+<button data-open="group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h16v12H8l-5 4zM6 9h8m-8 3h5"/></svg><b>แชทกลุ่ม</b><small>พูดคุยกับสมาชิก</small></button>
+<button data-open="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v6h-4v-6h4M3 11h4v6H3zM19 17v3h-7"/></svg><b>แชทกับร้าน</b><small>สอบถามและส่งไฟล์</small></button>
+<button data-open="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 1 0 .01 0M4 21a8 8 0 0 1 16 0z"/></svg><b>บัญชีของฉัน</b><small>โปรไฟล์และสิทธิ์เกจ</small></button>
+</div>
+<button class="b o" data-open="contact">ช่องทางติดต่อร้าน</button></section>
+
 
 <!-- ================= GAUGE ================= -->
 <section id="dash" class="on">
@@ -785,7 +869,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 </section>
 
 <!-- ================= ECU FILE: everything about the ECU + flashing (the gauge tab shows live values only) ================= -->
-<section id="ecu"><div class="ew"><div>
+<section id="ecu"><div class="workTitle"><div><small>ECU SERVICE</small><h1>อัดไฟล์และจัดการ ECU</h1></div><button data-open="home">← หน้าหลัก</button></div><div class="ew"><div>
  <div class="ep eh wait" id="eH">
   <div class="ehs" aria-live="polite"><i></i><b id="eSt"></b><button class="b s hide" id="eBtn"></button></div>
   <div class="ehm">
@@ -796,9 +880,9 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
   <div class="erd" id="eRd"></div>
  </div>
  <div id="eAl"></div>
- <div class="ep"><h3>เครื่องมือกล่อง <small id="eTm"></small></h3><div class="etl" id="eTl"></div></div>
+ <div class="ep"><h3>ตรวจสอบและรีเซ็ต <small id="eTm"></small></h3><div class="etl" id="eTl"></div></div>
 </div><div>
- <div class="ep"><h3>ไฟล์ที่จะอัด</h3><div id="eF"></div></div>
+ <div class="ep"><h3>เลือกไฟล์และตรวจความพร้อม</h3><div id="eF"></div></div>
  <div class="ep"><h3>ประวัติการอัด <small>เกจจำไว้ 8 ครั้งล่าสุด</small></h3><div class="elg" id="eLg"></div></div>
 </div></div></section>
 <!-- ================= TUNE ROOM ================= -->
@@ -1210,7 +1294,8 @@ function fit(){const r=document.documentElement.style;r.setProperty('--hh',$('he
 function showTab(t){
  const cm=COM_TABS.includes(t);
  document.body.classList.toggle('cmode',cm);$$('#msw button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='com')===cm));if(cm)lastCom=t;else lastTool=t;
- tab=t;$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('section').forEach(s=>s.classList.toggle('on',s.id===t));
+ document.body.classList.toggle('atHome',t==='home');
+ tab=t;$$('#dock button').forEach(b=>b.classList.toggle('on',b.dataset.open===t));$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('section').forEach(s=>s.classList.toggle('on',s.id===t));
  $('#main').classList.toggle('wide',t==='tune'||t==='afr');document.documentElement.classList.toggle('lock',t==='tune'||t==='afr');scrollTo(0,0);fit();popOff();$('#kp').classList.remove('on');
  linkShow();if(t==='set')loadCfg();if(t==='tune'){tuneShow();requestAnimationFrame(()=>TZ.after());}if(t==='afr')aDraw();if(t==='ecu')ecuShow();if(t==='graph')gDraw();if(t==='dash')showLive();if(t==='dtc'||t==='dash')status();
  if(cm)comTab(t);
@@ -3708,6 +3793,20 @@ async function ecuGet(){
  const s=await getJ('/api/st');   // older gauge: what it can tell
  return{ok:true,old:1,fw:cfg.fw||'',link:L.link==='o'?1:0,ecm:s.ecm||'',rsc:0,cnt:-1,svc:'idle',op:'',sd:s.sd,free:cfg.free,batt:L.bat,rpm:L.rpm,ect:L.ect,dtc:s.dtc==='done'?(s.codes||[]).length:undefined,log:[]};}
 async function ecuPoll(){
+ if(tab==='home'&&LINK&&+cfg.fl>=2&&!FL.job&&!FL.on&&!document.hidden&&!eBusy&&!eRun){
+  if(Date.now()-(garageUpdate.last||0)<5000)return;
+  garageUpdate.last=Date.now();
+  const gauge=cfg.id;
+  eBusy=true;
+  try{
+   const info=await ecuGet();
+   if(LINK&&cfg.id===gauge&&info.ok){
+    E=info;garageUpdate();
+   }
+  }catch(e){garageUpdate.last=0;}
+  finally{eBusy=false;}
+  return;
+ }
  if(eBusy||eRun||tab!=='ecu'||!LINK||FL.job||FL.on||document.hidden)return;eBusy=true;
  try{const e=await ecuGet();if(!eRun)ecuTake(e);}catch(e){}
  eBusy=false;}
@@ -3717,7 +3816,7 @@ function ecuTake(e){
  if(e.link&&!was)eAuto=0;
  ecuDraw();
  // just connected: read the trouble codes once, so that the whole picture is there without a button
- if(e.link&&!e.old&&e.dtc===undefined&&!eAuto&&e.svc!=='busy'){eAuto=1;ecuDo('info');}
+ if(!eWz?.t&&e.link&&!e.old&&e.dtc===undefined&&!eAuto&&e.svc!=='busy'){eAuto=1;ecuDo('info');}
  ecuWzTick();}
 function ecuKeep(){const n=Date.now();eLast={at:n,e:E};if(n-(ecuKeep.t||0)>8000){ecuKeep.t=n;store('ecuLast',eLast);}}
 function ecuGone(){if(E&&E.link&&E.ecm){ecuKeep.t=0;ecuKeep();}E=null;ecuDraw();ecuWzTick();}   // the gauge is out of reach
@@ -3859,21 +3958,23 @@ function ecuToolDraw(){
  else{const on=!!(eWz&&eWz.t),
    reb=on&&LINK&&E&&E.up!=null&&E.up*1000<Date.now()-eWz.t+1500,     // เกจ reboot หลังกดเริ่มแล้ว (ปิด-เปิดกุญแจมาแล้ว)
    fcr=E&&E.fcr!=null?E.fcr:(eLast&&eLast.e?eLast.e.fcr:null),
-   done=on&&LINK&&fcr===1,fail=on&&LINK&&fcr===2,
+   sameGauge=!eWz?.id||cfg.id===eWz.id,
+   done=on&&LINK&&sameGauge&&E?.fcr===1&&E.cnt===0,
+   fail=on&&LINK&&E&&(!sameGauge||fcr===2||fcr===-1||(fcr===1&&E.cnt!==0)),
    c=(n,a,s)=>'<div class="'+s+'"><i>'+(s==='dn'?'✓':n)+'</i><span>'+a+'</span></div>',
    cnt=E&&E.cnt>=0?E.cnt:eLast&&eLast.e&&eLast.e.cnt>=0?eLast.e.cnt:'-';
   if(done)h='<div class="eto">✓</div><h4>ลบจำนวนการอัดแล้ว</h4><div class="big">'+cnt+'<small>ครั้ง</small></div><p>จำนวนที่กล่องตอบกลับมาหลังลบ</p><button class="b r" data-te="xok">เสร็จสิ้น</button>';
-  else if(fail)h='<div class="eto r">!</div><h4>ยังไม่สำเร็จ</h4><p>กล่องไม่ยอมลบจำนวน ลองปิด-เปิดกุญแจแล้วทำซ้ำอีกครั้ง กล่องบางรุ่นล็อกจำนวนไว้</p><div class="fla"><button class="b" data-te="x">ปิด</button><button class="b r" data-te="again">ลองใหม่</button></div>';
+  else if(fail)h='<div class="eto r">!</div><h4>ยังไม่สำเร็จ</h4><p>'+(!sameGauge?'เชื่อมต่อเกจคนละเครื่อง':E.cnt>0?'ECU ยังรายงาน '+Number(E.cnt)+' ครั้ง':'ยังยืนยันค่า 0 จาก ECU ไม่ได้ กรุณาอ่านข้อมูลใหม่')+'</p><div class="fla"><button class="b" data-te="x">ปิด</button><button class="b r" data-te="again">ลองใหม่</button></div>';
   else h='<h4>ลบจำนวนการอัด</h4><div class="big">'+cnt+'<small>ครั้ง</small></div><div class="ets">'+
-   c(1,'กดเริ่ม เพื่อสั่งเกจเตรียมลบ (กดได้แม้เครื่องติดอยู่)',on?'dn':'on')+
+   c(1,'ดับเครื่อง เปิดกุญแจไว้ แล้วกดเริ่ม',on?'dn':'on')+
    c(2,'ปิดกุญแจรถ 5 วินาที เกจจะดับไปด้วย ไม่ต้องปิดหน้านี้',!on?'':reb?'dn':'on')+
-   c(3,'เปิดกุญแจ รอเกจติด เกจจะลบจำนวนให้เองทันที',!on?'':reb?'on':'')+'</div>'+
+   c(3,'เปิดกุญแจโดยไม่สตาร์ต รอเกจตรวจจำนวนจาก ECU',!on?'':reb?'on':'')+'</div>'+
    (!on?'<button class="b r" data-te="wz" style="width:100%;padding:14px">เริ่ม</button>'+x
       :'<div class="etr" style="margin:8px auto"></div><p>'+(reb?'เกจกำลังลบจำนวน... รอสักครู่':LINK?'ปิดกุญแจรถได้เลย (ค้างไว้ ~5 วิ) แล้วเปิดใหม่':'รอเกจกลับมา... ถ้ามือถือสลับ Wi-Fi อื่น ให้ต่อ Wi-Fi เกจอีกครั้ง')+'</p><button class="lnk" data-te="x">ปิดหน้านี้ไว้ก่อน (เกจจะลบให้เองหลังเปิดกุญแจ)</button>');}
  if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h;const k=$('#eHd');if(k)holdBtn(k,ecuToolGo,ecuToolHold);}}
 async function ecuToolGo(){
- const op=eTool.op,c0=E?E.cnt:-1;eTool.st='run';ecuToolDraw();const r=await ecuDo(op);
- eTool.st=!r.ok?ECU_WHY[r.msg]||ECU_WHY.net:op==='fcnt'&&E.cnt>0&&E.cnt>=c0?'กล่องยังตอบว่าอัดมาแล้ว '+E.cnt+' ครั้ง ลองปิด-เปิดกุญแจแล้วทำซ้ำ กล่องบางรุ่นไม่ยอมให้ลบ':'ok';
+ const op=eTool.op;eTool.st='run';ecuToolDraw();const r=await ecuDo(op);
+ eTool.st=!r.ok?ECU_WHY[r.msg]||ECU_WHY.net:op==='fcnt'&&E.cnt!==0?'กล่องยังตอบว่าอัดมาแล้ว '+E.cnt+' ครั้ง ลองปิด-เปิดกุญแจแล้วทำซ้ำ กล่องบางรุ่นไม่ยอมให้ลบ':'ok';
  if(eTool.st==='ok'&&op==='fcnt'){eWz=null;store('ecuWz',null);}
  ecuToolDraw();}
 function ecuWzTick(){if($('#mTool').classList.contains('on')&&!eTool.st)ecuToolDraw();}
@@ -3881,11 +3982,12 @@ function ecuWzTick(){if($('#mTool').classList.contains('on')&&!eTool.st)ecuToolD
 // เกจจะดับแล้วบูตใหม่ แล้วส่งคำสั่งลบ "ก่อนเปิดเซสชันใด ๆ" (กล่องถึงจะยอมลบ) แอปอ่านผล fcr กลับมา
 async function armFcnt(){
  if(!LINK||!E||!E.link){tMsg('ต่อเกจและเปิดกุญแจให้กล่องตอบก่อน','err');return;}
+ if(E.rpm==null||E.rpm>=300){tMsg('ดับเครื่องและรอเกจอ่านรอบเครื่องก่อน','err');return;}
  const btn=$('#eTw [data-te="wz"]');if(btn)btn.disabled=true;
  const n=Math.floor(Math.random()*2e9)+1;let r=null;
  try{r=await postJ('/api/ecu',{a:'fcntarm',n});}catch(e){}
  if(!r||!r.ok){tMsg((r&&ECU_WHY[r.msg])||ECU_WHY.net,'err');if(btn)btn.disabled=false;return;}
- E=r;eWz={t:Date.now()};store('ecuWz',eWz);ecuToolDraw();}
+ E=r;eWz={t:Date.now(),id:cfg.id};store('ecuWz',eWz);ecuToolDraw();}
 $('#mTool').addEventListener('click',e=>{const b=e.target.closest('[data-te]');if(!b)return;const a=b.dataset.te;
  if(a==='x')mod('#mTool',false);                                 // ปิดเฉย ๆ: fcnt ที่ตั้งธงไว้ยังทำต่อ แล้วหน้านี้เปิดกลับมาเองได้
  else if(a==='xok'){mod('#mTool',false);eWz=null;store('ecuWz',null);}   // กดเสร็จสิ้นหลังลบสำเร็จ
@@ -4082,7 +4184,8 @@ function unlink(){
  sdOn=[];sdX=[];linkShow();sdShowGo();showLive();sdShow();tMsg('หลุดจากเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง','warn');flLink();ecuGone();
 }
 function linkShow(){
- $('#noLink').classList.toggle('hide',LINK||tab==='tune'||tab==='ecu');
+ garageUpdate();
+ $('#noLink').classList.toggle('hide',LINK||tab==='home'||tab==='tune'||tab==='ecu');
  const at=load('linkedAt',0),cert=load('certAt',0),d=at?new Date(at):null,
   row=(ok,a,b)=>'<div class="'+(ok?'ok':'no')+'">'+(ok?'✓ '+a:'• '+b)+'</div>';
  $('#lkInfo').innerHTML=row(isInst(),'ติดตั้งแอปแล้ว','ยังไม่ได้ติดตั้งแอป (เปิดอยู่ในเบราว์เซอร์)')+
@@ -4168,11 +4271,27 @@ setInterval(()=>{if(tab==='graph')gDraw();},250);
 addEventListener('beforeunload',aSave);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)aSave();});
 ['afrS','afrRound','afrTgt','tView'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
+function garageUpdate(){
+ const model=LINK&&E?.link&&E.veh?(E.veh+(E.vex===0?' · รุ่นใกล้เคียง':'')):'';
+ setTxt('#vehicleName',model|| (LINK?'Smart Gauge':'รถของฉัน'));
+ const info=LINK?['เชื่อมต่อเกจแล้ว',cfg.fw?'FW '+cfg.fw:'',(E?.ecm||cfg.ecm)?'ECM '+(E?.ecm||cfg.ecm):''].filter(Boolean).join('  ·  '):'ยังไม่ได้เชื่อมต่อเกจ';
+ setTxt('#vehicleMeta',info);
+ setTxt('#vehicleAction',LINK?'เปิดเกจสด':'เชื่อมต่อเกจ');
+}
+$('#vehicleAction').onclick=()=>LINK?showTab('dash'):linkWin();
+$$('[data-open]').forEach(b=>b.onclick=()=>showTab(b.dataset.open));
+const brandHome=$('header .brand');
+brandHome.setAttribute('role','button');
+brandHome.setAttribute('aria-label','กลับหน้าหลัก');
+brandHome.tabIndex=0;
+brandHome.onclick=()=>showTab('home');
+brandHome.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();brandHome.click();}};
 aCount();modeShow();
 appInit();
 restoreXdf();
+showTab(eWz?.t?'ecu':'home');
 // open the tab named in the link (#tune ...) without the browser jumping to the section
 if(/^#\w+$/.test(location.hash)){const t=location.hash.slice(1);if($('#nav button[data-t='+t+']'))showTab(t);addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),50));}
 fit();lDraw();tuneShow();capShow();listTables();
-{showTab('tune');const b=load('appBin','');if(b)loadBinSd(b);}
+{const b=load('appBin','');if(b)loadBinSd(b);}
 </script></body></html>
