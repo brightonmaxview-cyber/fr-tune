@@ -697,6 +697,20 @@ canvas.emp{display:block;width:100%;background:#08080a;border:1px solid var(--li
 @media(orientation:landscape) and (max-height:520px) and (min-width:640px){.ew{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:8px}.ew>div{gap:8px}.ehm svg{width:84px;height:84px}.eby span{font-size:18px;padding:4px 0}.ep{padding:11px}.flmap{height:92px!important;margin:6px 0}}
 @media(max-width:360px){.ehm svg{width:86px;height:86px}.erd b{font-size:18px}.etl{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ecf,.ego::after,.ehs i,.etl .sp svg{animation:none!important}}
+#bikePanel{padding:0;overflow:hidden}
+#bikePanel summary{display:flex;align-items:center;gap:10px;cursor:pointer;padding:15px;list-style:none}
+#bikePanel summary::-webkit-details-marker{display:none}
+#bikePanel summary:after{content:"›";font:24px/1 var(--num);color:var(--dim)}
+#bikePanel[open] summary:after{transform:rotate(90deg)}
+#bikeValue{margin-left:auto;color:var(--cy);font-weight:700;text-align:right;font-size:14px}
+#bikePanel .bikeBody{padding:0 14px 14px}
+#bikeList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+#bikeList button{border:1px solid var(--line2);background:#0b1320;border-radius:10px;min-height:47px;display:flex;align-items:center;gap:8px;padding:6px 10px;font:inherit;font-weight:700;font-size:clamp(13px,3.5vw,15px);color:inherit;cursor:pointer}
+#bikeList button:before{content:"";width:11px;height:11px;border-radius:50%;border:2px solid var(--dim);flex:none}
+#bikeList button[aria-pressed=true]{border-color:var(--red);background:#391923;color:#fff}
+#bikeList button[aria-pressed=true]:before{background:#fff;border:4px solid var(--red);box-sizing:border-box;width:15px;height:15px}
+#bikeList button:disabled{opacity:.6}
+#bikeSave{width:100%;min-height:43px}
 #set [hidden]{display:none!important}
 .setWrap{max-width:720px;margin:auto}
 #setNav{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
@@ -1061,6 +1075,15 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <button data-pane="wifi" aria-pressed="false">Wi-Fi</button>
 <button data-pane="system" aria-pressed="false">อัปเดต</button>
 </div>
+<details class="card" id="bikePanel">
+<summary><b>รุ่นรถ Honda</b><span id="bikeValue">เชื่อมต่อเกจ</span></summary>
+<div class="bikeBody">
+<div id="bikeHint" class="dim"></div>
+<div id="bikeList" role="group" aria-label="รุ่นรถ Honda"></div>
+<div class="dim" id="bikeNote" style="margin-bottom:10px"></div>
+<button class="b r" id="bikeSave" disabled>บันทึกรุ่นรถ</button>
+<div class="msg" id="bikeMsg" role="status"></div>
+</div></details>
 <div class="card" data-settings="display alerts">
 <div data-settings="display"><h2>หน้าปัดและจอแสดงผล</h2><div class="kv">
 <span class="l">แบบหน้าเกจ</span><select id="sStyle"><option value="0">RING</option><option value="1">ARC</option><option value="2">BAR</option><option value="3">DIGIT</option><option value="4">TWIN</option><option value="5">CLEAN</option><option value="6">GRID</option><option value="7">SHIFT</option><option value="8">AFR</option><option value="9">ENGINE</option><option value="10">BLAZE</option><option value="11">TRACK</option><option value="12">CLUSTER</option><option value="13">NITRO</option><option value="14">STEALTH</option><option value="15">SPRINT</option><option value="16">DUAL</option><option value="17">TOWER</option><option value="18">TRIPLE</option><option value="19">PIT</option><option value="20">21 · Data Live</option></select>
@@ -1071,7 +1094,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <div data-settings="alerts" hidden><h2>แจ้งเตือนเครื่องยนต์</h2><div class="kv">
 <span class="l">รอบเตือน (RPM)</span><input id="sShift" type="number" step="250" min="3000" max="16000" style="width:110px">
 <span class="l">ขอบจอกะพริบเมื่อถึงรอบเตือน</span><input id="sFl" type="checkbox">
-<span class="l">เตือนน้ำหล่อเย็นร้อน °C</span><input id="sEct" type="number" step="1" min="80" max="130" style="width:110px">
+<span class="l" id="sEctLabel">เตือนน้ำหล่อเย็นร้อน °C</span><input id="sEct" type="number" step="1" min="80" max="130" style="width:110px">
 <span class="l">เตือนแบตต่ำ V</span><input id="sBat" type="number" step="0.1" min="10" max="13" style="width:110px">
 </div></div>
 <div class="dim" style="margin-top:16px">บันทึกค่าหน้าปัดและการแจ้งเตือนพร้อมกัน</div>
@@ -1446,12 +1469,19 @@ addEventListener('resize',()=>{fit();if(tab==='graph')gDraw();
 // defaults until /cfg answers (also used if it never does)
 let L={link:'x'},cfg={shift:8500,scale:10000,ectHot:105,battLow:11.8,battHigh:15,flash:1};
 function num(s){return s===''||s==null?null:+s}
-function parseD(t){const a=t.trim().split(',');return{link:a[0],rpm:num(a[1]),spd:num(a[2]),afr:num(a[3]),ect:num(a[4]),ign:num(a[5]),tps:num(a[6]),bat:num(a[7]),inj:num(a[8]),pk:num(a[9]),afrAt:num(a[10]),mainAt:num(a[11]),t:performance.now()};}
+function parseD(t){const a=t.trim().split(',');return{link:a[0],rpm:num(a[1]),spd:num(a[2]),afr:num(a[3]),ect:num(a[4]),ign:num(a[5]),tps:num(a[6]),bat:num(a[7]),inj:num(a[8]),pk:num(a[9]),afrAt:num(a[10]),mainAt:num(a[11]),bike:num(a[12]),bikeDetected:num(a[13]),t:performance.now()};}
 function fmt(v,d){return v==null?'--':v.toFixed(d)}
 let pollBusy=false,pollFail=0;
 async function poll(){
  if(fwActive||pollBusy||!LINK||FL.job)return;pollBusy=true;
  try{const r=await gFetch('/d',null,5000);if(!r.ok)throw new Error('HTTP '+r.status);L=parseD(await r.text());pollFail=0;rxN++;const n=performance.now();if(n-rxAt>=2000){rxRate=rxN*1000/(n-rxAt);rxN=0;rxAt=n;}
+  if(validBike(L.bike)&&validBike(L.bikeDetected)&&!bikeSaving&&(L.bike!==cfg.bike||L.bikeDetected!==cfg.bikeDetected)){
+   const changed=L.bike!==cfg.bike;
+   cfg.bike=L.bike;cfg.bikeDetected=L.bikeDetected;
+   if(changed||!bikeConfig)syncBike({...cfg});
+   else {bikeConfig.bikeDetected=L.bikeDetected;drawBikes();}
+   garageUpdate();
+  }
   capSample(L);gPush(L);showLive();if(tab==='tune')markLive();if(tab==='afr')aLive();}catch(e){L={link:'x'};captureStatus('รอ ECU');showLive();if(tab==='afr')aLive();if(++pollFail>=3)unlink();}
  pollBusy=false;
 }
@@ -4577,13 +4607,68 @@ addEventListener('resize',()=>{const c=$('#eMp');if(tab==='ecu'&&c&&eF&&eF.i)ecu
 setInterval(()=>{ecuPoll();if(!LINK)ecuWzTick();},1000);
 
 /* ================= settings ================= */
+const bikes=['อัตโนมัติ','Click 160','PCX 160','ADV 160','Lead 125','Giorno 125','Wave 110i','Wave 125i'];
+let bikeConfig=null,bikeDraft=0,bikeSaving=false;
+function validBike(i){return Number.isInteger(i)&&i>=0&&i<bikes.length;}
+function drawBikes(){
+ const c=LINK?bikeConfig:null,ok=c&&validBike(c.bike),d=ok&&validBike(c.bikeDetected)?c.bikeDetected:0;
+ const active=ok?(c.bike||d):0;
+ setTxt('#bikeValue',ok?(c.bike?bikes[c.bike]:d?'อัตโนมัติ · '+bikes[d]:bikes[0]):c?'ต้องใช้ FW 6.11 ขึ้นไป':'เชื่อมต่อเกจ');
+ setTxt('#bikeHint',!c?'เชื่อมต่อ Wi-Fi ของเกจเพื่อบันทึก':!ok?'อัปเดตเกจก่อนเลือกรุ่นรถ':d?'ตรวจพบ Honda '+bikes[d]+' จาก ECM ID':'ยังระบุรุ่นจาก ECM ID ไม่ได้');
+ const mismatch=d&&bikeDraft&&d!==bikeDraft;
+ setTxt('#bikeNote',mismatch?'รุ่นที่เลือกไม่ตรงกับกล่องที่ตรวจพบ โปรดตรวจสอบอีกครั้ง':
+  (bikeDraft||d)>=6?'Wave ใช้อุณหภูมิน้ำมันเครื่อง (EOT) แทนน้ำหล่อเย็น':'ใช้สำหรับอ่านค่าสดเท่านั้น ไม่มีการเขียนข้อมูลลง ECU');
+ $('#bikeNote').style.color=mismatch?'#ffba54':'';
+ $$('#bikeList button').forEach((b,i)=>{b.disabled=!ok||bikeSaving;b.setAttribute('aria-pressed',String(i===bikeDraft));});
+ $('#bikeSave').disabled=!ok||bikeSaving||bikeDraft===c.bike;
+ if(ok)bikeTemp(active);
+}
+function bikeTemp(i){
+ setTxt('#tEct .mh b',i>=6?'EOT':'ECT');
+ setTxt('#tEct .mh span',i>=6?'น้ำมันเครื่อง':'น้ำหล่อเย็น');
+ setTxt('#sEctLabel',i>=6?'เตือนน้ำมันเครื่องร้อน °C':'เตือนน้ำหล่อเย็นร้อน °C');
+}
+function syncBike(c){
+ bikeConfig=c;
+ bikeDraft=validBike(c?.bike)?c.bike:0;
+ drawBikes();
+}
+bikes.forEach((name,i)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=name;
+ b.onclick=()=>{bikeDraft=i;say('#bikeMsg','');drawBikes();};
+ $('#bikeList').appendChild(b);
+});
+$('#bikePanel').ontoggle=()=>{if($('#bikePanel').open){say('#bikeMsg','');refreshBike();}};
+async function refreshBike(){
+ syncBike(null);
+ if(!LINK)return;
+ try{const c=await getJ('/cfg');if(LINK&&c.id===cfg.id){Object.assign(cfg,c);syncBike(c);garageUpdate();}}
+ catch(e){say('#bikeMsg','อ่านรุ่นรถไม่ได้ ลองเปิดอีกครั้ง','err');}
+}
+$('#bikeSave').onclick=async()=>{
+ const prev=bikeConfig,id=bikeDraft;
+ if(!LINK||bikeSaving||!prev||!validBike(prev.bike)||!validBike(id)||prev.id!==cfg.id)return;
+ if(id&&prev.bikeDetected&&id!==prev.bikeDetected&&!confirm('ECU ตอบเป็น '+bikes[prev.bikeDetected]+' ต้องการใช้ชุดอ่านค่า '+bikes[id]+' หรือไม่?'))return;
+ bikeSaving=true;drawBikes();
+ try{
+  const j=await postJ('/set',{bike:id,bikeGauge:prev.id});
+  const c=await getJ('/cfg');
+  if(!LINK||c.id!==prev.id||!j.ok||c.bike!==id)throw Error();
+  Object.assign(cfg,c);syncBike(c);garageUpdate();
+  say('#bikeMsg','บันทึกแล้ว · '+bikes[id],'ok');
+ }catch(e){say('#bikeMsg','ยืนยันการบันทึกไม่ได้ โปรดตรวจการเชื่อมต่อแล้วเปิดเมนูอีกครั้ง','err');}
+ finally{bikeSaving=false;drawBikes();}
+};
 function setPane(key){
+ $('#bikePanel').hidden=key!=='display';
+ if(key!=='display')$('#bikePanel').open=false;
  $$('#setNav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pane===key)));
  $$('#set [data-settings]').forEach(el=>el.hidden=!el.dataset.settings.split(' ').includes(key));
 }
 $('#setNav').onclick=e=>{const b=e.target.closest('[data-pane]');if(b)setPane(b.dataset.pane);};
 async function loadCfg(){
- try{const c=await getJ('/cfg');cfg={...cfg,...c};
+ syncBike(null);
+ try{const c=await getJ('/cfg');cfg={...cfg,...c};syncBike(c);
   $('#wS').value=c.ssid||'';$('#wP').value=c.pass||'';$('#sShift').value=c.shift;$('#sScale').value=c.scale;$('#sBri').value=c.bright;$('#sEct').value=c.ectHot;$('#sBat').value=c.battLow;
   $('#sFl').checked=!!c.flash;$('#sFlip').checked=!!c.flip;for(const o of $('#sStyle').options)o.hidden=o.disabled=+o.value===20?!fwNewer(c.fw,"6.8"):+o.value>9&&!(parseFloat(c.fw)>=6);$('#sStyle').value=c.style;
   $('#info').innerHTML=`เฟิร์มแวร์ ${esc(c.fw||'-')} · ${esc(c.model||'')}<br>SD การ์ด: ${c.sd?'พร้อม · ว่าง '+kb(c.free*1024):'ไม่พบ'}<br>ECM ID: ${esc(c.ecm||'-')}`;
@@ -4732,7 +4817,7 @@ function appInit(){
 let linkBusy=false;
 async function linkTry(){
  if(fwActive||LINK||linkBusy||document.hidden)return;linkBusy=true;
- try{const r=await gFetch('/cfg',null,4000,true);if(r.ok){const c=await r.json();cfg={...cfg,fl:0,flr:0,...c};linkUp(c);}}catch(e){}
+ try{const r=await gFetch('/cfg',null,4000,true);if(r.ok){const c=await r.json();cfg={...cfg,fl:0,flr:0,bike:null,bikeDetected:null,...c};linkUp(c);}}catch(e){}
  linkBusy=false;if(!LINK&&wzOn()){wzTry++;wzDraw();}
 }
 function linkUp(c){
@@ -4752,6 +4837,7 @@ function unlink(){
  sdOn=[];sdX=[];linkShow();sdShowGo();showLive();sdShow();tMsg('หลุดจากเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง','warn');flLink();ecuGone();
 }
 function linkShow(){
+ if(!LINK)syncBike(null);
  garageUpdate();
  $('#noLink').classList.toggle('hide',LINK||tab==='home'||tab==='tune'||tab==='ecu');
  const at=load('linkedAt',0),cert=load('certAt',0),d=at?new Date(at):null,
@@ -4840,7 +4926,10 @@ addEventListener('beforeunload',aSave);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)aSave();});
 ['afrS','afrRound','afrTgt','tView'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
 function garageUpdate(){
- const model=LINK&&E?.link&&E.veh?(E.veh+(E.vex===0?' · รุ่นใกล้เคียง':'')):'';
+ const id=LINK&&validBike(cfg.bike)?cfg.bike:0;
+ bikeTemp(id||(LINK&&validBike(cfg.bikeDetected)?cfg.bikeDetected:0));
+ const detected=LINK&&validBike(cfg.bikeDetected)?cfg.bikeDetected:0;
+ const model=id?'Honda '+bikes[id]:detected?'Honda '+bikes[detected]:LINK&&E?.link&&E.veh?(E.veh+(E.vex===0?' · รุ่นใกล้เคียง':'')):'';
  setTxt('#vehicleName',model|| (LINK?'Smart Gauge':'รถของฉัน'));
  const info=LINK?['เชื่อมต่อเกจแล้ว',cfg.fw?'FW '+cfg.fw:'',(E?.ecm||cfg.ecm)?'ECM '+(E?.ecm||cfg.ecm):''].filter(Boolean).join('  ·  '):'ยังไม่ได้เชื่อมต่อเกจ';
  setTxt('#vehicleMeta',info);
