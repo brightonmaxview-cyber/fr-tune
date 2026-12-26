@@ -1113,7 +1113,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <div class="row" style="margin-top:10px"><button class="b r" id="wSave">บันทึก Wi-Fi</button></div><div class="msg" id="wMsg"></div></div>
 <div class="card"><h2>เชื่อมต่อแอป FR TUNE</h2>
 <div class="dim" style="line-height:1.6">แอปเดียวใช้ได้ทั้งตอนไม่มีเกจ (จูนไฟล์ในมือถือ) และตอนต่อเกจ (ค่าสด · ไฟล์ใน SD · รหัสเสีย · ตั้งค่า) · ครั้งแรกต้องติดตั้งใบรับรองของเกจในมือถือ 1 ครั้ง</div>
-<div class="row" style="margin-top:8px"><button class="b r s" id="lkOpen">📋 คู่มือตั้งค่า / เชื่อมต่อเกจ</button><a class="b s" id="caGet" href="http://192.168.4.1/ca.crt" target="_blank">ติดตั้งใบรับรองเกจ</a></div>
+<div class="row" style="margin-top:8px"><button class="b r s" id="lkOpen">📋 คู่มือตั้งค่า / เชื่อมต่อเกจ</button><button class="b s" id="caGet">ติดตั้งใบรับรองเกจ</button></div>
 <div class="setst" id="lkInfo"></div></div>
 </div>
 <div data-settings="system" hidden>
@@ -1371,9 +1371,9 @@ const API=load('gaugeApi','https://192.168.4.1');
 let LINK=false;                                   // the gauge answers right now
 let gTail=Promise.resolve(),fwActive=false;
 function gq(fn){const r=gTail.then(fn,fn);gTail=r.catch(()=>{});return r;}
-function gFetch(u,opt,ms,probe){
+function gFetch(u,opt,ms,probe,controller){
  if(!LINK&&!probe)return Promise.reject(new Error('ยังไม่ได้ต่อเกจ'));
- return gq(async()=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||10000);
+ return gq(async()=>{const c=controller||new AbortController(),t=setTimeout(()=>c.abort(),ms||10000);
   // the gauge holds one connection; when the browser opens a spare one the gauge drops the other, and a request sent on
   // that dead one fails at once: send it again (every command of the gauge may be repeated). The whole answer is read here,
   // inside the queue: a next request while a body is still coming is what makes the browser open the spare one
@@ -4814,11 +4814,14 @@ function appInit(){
  if((location.protocol==='https:'||location.hostname==='localhost')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 // app ⇄ gauge over https: found by itself every 3 s; 3 missed live values in a row = gone
-let linkBusy=false;
+let linkBusy=false, discovery=null;
+const installingCa=()=>wzI===2&&wzOn();
 async function linkTry(){
- if(fwActive||LINK||linkBusy||document.hidden)return;linkBusy=true;
- try{const r=await gFetch('/cfg',null,4000,true);if(r.ok){const c=await r.json();cfg={...cfg,fl:0,flr:0,bike:null,bikeDetected:null,...c};linkUp(c);}}catch(e){}
- linkBusy=false;if(!LINK&&wzOn()){wzTry++;wzDraw();}
+ if(fwActive||LINK||linkBusy||document.hidden||installingCa())return;
+ linkBusy=true;discovery=new AbortController();
+ try{const r=await gFetch('/cfg',null,4000,true,discovery);if(r.ok){const c=await r.json();if(discovery.signal.aborted||installingCa())return;cfg={...cfg,fl:0,flr:0,bike:null,bikeDetected:null,...c};linkUp(c);}}catch(e){}
+ finally{linkBusy=false;discovery=null;}
+ if(!LINK&&wzOn()&&!installingCa()){wzTry++;wzDraw();}
 }
 function linkUp(c){
  lastAfrAt=null;prevS=null;
@@ -4843,7 +4846,7 @@ function linkShow(){
  const at=load('linkedAt',0),cert=load('certAt',0),d=at?new Date(at):null,
   row=(ok,a,b)=>'<div class="'+(ok?'ok':'no')+'">'+(ok?'✓ '+a:'• '+b)+'</div>';
  $('#lkInfo').innerHTML=row(isInst(),'ติดตั้งแอปแล้ว','ยังไม่ได้ติดตั้งแอป (เปิดอยู่ในเบราว์เซอร์)')+
-  row(at,'ใบรับรองเกจใช้ได้แล้ว',cert?'กดโหลดใบรับรองแล้ว แต่ยังต่อเกจไม่สำเร็จ':'ยังไม่ได้ติดตั้งใบรับรองเกจ')+
+  row(LINK,'ใบรับรองเกจใช้ได้แล้ว',at?'เคยเชื่อมต่อแล้ว รอตรวจเกจปัจจุบัน':cert?'กดโหลดใบรับรองแล้ว แต่ยังต่อเกจไม่สำเร็จ':'ยังไม่ได้ติดตั้งใบรับรองเกจ')+
   row(LINK,'ต่อเกจอยู่ตอนนี้','ยังไม่ได้ต่อเกจ'+(d?' · ต่อสำเร็จล่าสุด '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' '+d.toTimeString().slice(0,5):''));
  wzDraw();
 }
@@ -4855,28 +4858,55 @@ let wzI=0,wzTry=0,instEv=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;wzDraw();});
 addEventListener('appinstalled',()=>{instEv=null;linkShow();});
 const wzOn=()=>$('#mLink').classList.contains('on');
-function wzDone(i){const ever=!!load('linkedAt',0);return i===0?isInst():i===1?LINK||ever:i===2?ever:LINK;}
+function wzDone(i){const ever=!!load('linkedAt',0);return i===0?isInst():i===1?LINK||ever:LINK;}
 function wzFirst(){if(load('linkedAt',0))return LINK?3:1;for(let i=0;i<4;i++)if(!wzDone(i))return i;return 3;}
 function wzOpen(i){wzI=i==null?wzFirst():i;wzTry=0;mod('#mLink',true);wzDraw();}
+const caURL=GAUGE+'/ca.crt';
+let caTimer;
+function caNote(text){
+ const note=$('#caNote');
+ if(note)note.textContent=text;
+}
+async function copyCa(){
+ try{
+  await navigator.clipboard.writeText(caURL);
+  caNote('คัดลอกแล้ว เปิด Safari แล้ววางในแถบที่อยู่');
+ }catch(e){
+  const field=$('#caURL');
+  if(field){field.focus();field.select();field.setSelectionRange(0,caURL.length);}
+  caNote('แตะค้างที่ลิงก์ด้านบนแล้วเลือกคัดลอก');
+ }
+}
+function caStarted(){
+ store('certAt',Date.now());
+ caNote('ตรวจในแอปการตั้งค่าว่ามี “ดาวน์โหลดโปรไฟล์แล้ว” หรือยัง');
+ clearTimeout(caTimer);
+ caTimer=setTimeout(()=>caNote('ถ้ายังไม่มีโปรไฟล์ ให้ตรวจ Wi-Fi ตามชื่อบนจอเกจ แล้วคัดลอกลิงก์ไปเปิดใน Safari ถ้าเจอคำเตือนให้หยุด'),6000);
+}
 function wzInit(){
+ $('#caGet').onclick=()=>wzOpen(2);
  $('#wzP').onclick=()=>{if(wzI>0){wzI--;wzDraw();}};
  $('#wzN').onclick=()=>{if(wzI<3){wzI++;wzTry=0;wzDraw();if(wzI===3)linkTry();}else if(LINK)mod('#mLink',false);else{wzTry=0;linkTry();wzDraw();}};
  $('#wzSkip').onclick=e=>{e.preventDefault();store('setupSkip',1);mod('#mLink',false);};
  $('#wzS').onclick=e=>{const b=e.target.closest('button');if(b){wzI=+b.dataset.i;wzDraw();if(wzI===3)linkTry();}};
  $('#wzB').addEventListener('click',e=>{
-  if(e.target.closest('#wzCa')){store('certAt',Date.now());setTimeout(linkShow,500);}
+  if(e.target.closest('#wzCa'))caStarted();
+  if(e.target.closest('#caCopy'))copyCa();
   if(e.target.closest('#wzInst')&&instEv){instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;linkShow();});}
  });
  // first time: the sign-in steps decide (step ②: does the account have a gauge?); signed in from before: acAutoSetup
 }
 function wzDraw(){
  if(!$('#wzS')||!wzOn())return;
+ if(wzI===2)discovery?.abort();
+ else clearTimeout(caTimer);
  const N=['แอป','Wi-Fi เกจ','ใบรับรอง','ทดสอบ'],ios=OS==='ios',and=OS==='and';
  $('#wzS').innerHTML=N.map((n,i)=>'<button data-i="'+i+'" class="'+(i===wzI?'on ':'')+(wzDone(i)?'ok':'')+'"><b>'+(wzDone(i)?'✓':i+1)+'</b>'+n+'</button>').join('');
  const li=a=>'<ol class="wzl">'+a.map(x=>'<li>'+x+'</li>').join('')+'</ol>',box=(c,t)=>'<div class="wzx '+c+'">'+t+'</div>';
  let h='';
  if(wzI===0){
   h='<div class="wzh">① ติดตั้งแอปลงมือถือ</div>';
+  h+=box('info','ขั้นนี้ใช้อินเทอร์เน็ต เมื่อเปิดแอปได้แล้วจึงสลับไปใช้ Wi-Fi ของเกจในขั้นที่ ②');
   if(isInst())h+=box('ok','✓ ติดตั้งแอปแล้ว — ครั้งต่อไปเปิดจากไอคอน <b>FR TUNE</b> ได้เลย ไม่ต้องมีเน็ต');
   else{
    h+=box('info','ตอนนี้เปิดอยู่ในเบราว์เซอร์ · ติดตั้งครั้งเดียว ใช้ได้แม้ไม่มีเน็ต');
@@ -4889,21 +4919,26 @@ function wzDraw(){
   h='<div class="wzh">② ต่อ Wi-Fi ของเกจ</div>';
   if(LINK)h+=box('ok','✓ ต่อเกจอยู่ตอนนี้');
   h+=li(['เปิดกุญแจรถ ให้เกจติด','ที่เกจ: เมนู › <b>เชื่อมต่อมือถือ</b> › เปิดสวิตช์ Wi-Fi',
-   'ที่มือถือ: ตั้งค่า › Wi-Fi › เลือก <span class="wzc">FeelRacing</span><br>รหัส <span class="wzc">12345678</span> <span class="dim">(ดูได้ที่จอเกจ)</span>',
+   'ที่มือถือ เปิดการตั้งค่า › Wi-Fi เลือกชื่อและใส่รหัสตามจอเกจของคุณ',
    ios?'ถ้าขึ้น <i>ไม่มีการเชื่อมต่ออินเทอร์เน็ต</i> — ไม่เป็นไร ใช้ต่อได้':and?'ถ้าขึ้น <i>Wi-Fi นี้ไม่มีอินเทอร์เน็ต</i> — กด <b>เชื่อมต่อต่อไป / ใช่</b>':'ถ้าขึ้น ไม่มีอินเทอร์เน็ต — ไม่เป็นไร ใช้ต่อได้']);
  }else if(wzI===2){
   h='<div class="wzh">③ ติดตั้งใบรับรองของเกจ <span class="dim">(ครั้งเดียว)</span></div>';
-  if(wzDone(2))h+=box('ok','✓ ใบรับรองใช้ได้แล้ว ไม่ต้องทำซ้ำ (เปลี่ยนเกจตัวใหม่ค่อยทำอีกครั้ง)');
-  else h+=box('info','ต้องต่อ Wi-Fi ของเกจอยู่ก่อน แล้วกดปุ่มนี้'+(load('certAt',0)?' · <b>กดไปแล้ว</b> — ทำตามข้อด้านล่างให้ครบ':''));
-  h+='<div class="wzb"><a class="b r" id="wzCa" href="'+GAUGE+'/ca.crt" target="_blank" rel="noopener">⬇ โหลดใบรับรองจากเกจ</a></div>';
-  h+=ios?li(['กด <b>อนุญาต</b> › ปิด','เปิด <b>ตั้งค่า</b> › แตะ <b>ดาวน์โหลดโปรไฟล์แล้ว</b> (บนสุด) › <b>ติดตั้ง</b> › ใส่รหัสเครื่อง › ติดตั้ง','ตั้งค่า › ทั่วไป › เกี่ยวกับ › <b>การตั้งค่าความเชื่อถือใบรับรอง</b> (ล่างสุด) › เปิดสวิตช์ <b>FEEL RACING</b>','กลับมาที่แอป แล้วกด ถัดไป'])
+  if(LINK)h+=box('ok','✓ เกจเชื่อมต่อแล้ว ไม่ต้องติดตั้งซ้ำ');
+  else h+=box('info','ต่อ <b>Wi-Fi ตามชื่อบนจอ SmartGauge</b> ค้างไว้ ขั้นนี้ไม่ต้องใช้อินเทอร์เน็ต');
+  if(!LINK){
+   const direct='<a class="b '+(ios?'s':'r')+'" id="wzCa" href="'+caURL+'" referrerpolicy="no-referrer">โหลดใบรับรองจากเกจ</a>';
+   const copy='<button class="b '+(ios?'r':'s')+'" id="caCopy">คัดลอกลิงก์'+(ios?' ไปเปิดใน Safari':'')+'</button>';
+   h+='<div class="wzb"><input readonly aria-label="ลิงก์ใบรับรองเกจ" id="caURL" value="'+caURL+'" style="width:100%;font-size:16px;user-select:text;-webkit-user-select:text;margin-bottom:8px">'+
+    (ios?copy+direct:direct+copy)+'<div class="dim" role="status" id="caNote" style="margin-top:8px">'+(ios?'เปิด Safari แล้ววางลิงก์ในแถบที่อยู่ หากจอขาวให้กลับมาตรวจในแอปการตั้งค่า':'')+'</div></div>';
+   h+=box('warn','หากขึ้นคำเตือนเว็บไซต์ปลอมให้หยุด ก่อนติดตั้งตรวจชื่อ FEEL RACING Smart Gauge CA และค่า SHA-256 กับเกจ หากจอเกจไม่แสดงรหัส ให้ตรวจสอบกับร้านก่อนติดตั้ง');
+   h+=ios?li(['เมื่อ Safari ถามว่าจะดาวน์โหลดโปรไฟล์หรือไม่ ให้กด <b>อนุญาต</b>','เปิด <b>การตั้งค่า › ดาวน์โหลดโปรไฟล์แล้ว</b> ตรวจรายละเอียดใบรับรองก่อนกดติดตั้ง','เมื่อยืนยันว่าตรงกันแล้ว ไปที่ ทั่วไป › เกี่ยวกับ › <b>การตั้งค่าความเชื่อถือใบรับรอง</b> เปิดเฉพาะใบรับรองเกจที่ตรวจแล้ว','กลับมา FR TUNE กด <b>ถัดไป</b> เพื่อทดสอบ'])
    :and?li(['ไฟล์ <b>FeelRacingGauge.crt</b> จะถูกโหลดลงเครื่อง','เปิด <b>ตั้งค่า</b> › ค้นหาคำว่า <b>ใบรับรอง CA</b><br><span class="dim">(หรือ ความปลอดภัย › การเข้ารหัสและข้อมูลเข้าสู่ระบบ › ติดตั้งใบรับรอง › ใบรับรอง CA)</span>','กด <b>ติดตั้งต่อไป</b> › เลือกไฟล์ FeelRacingGauge.crt','กลับมาที่แอป แล้วกด ถัดไป'])
    :li(['เปิดไฟล์ที่โหลดมา › <b>Install Certificate</b>','เลือกเก็บใน <b>Trusted Root Certification Authorities</b>','กลับมาที่แอป แล้วกด ถัดไป']);
-  h+='<div class="dim" style="font-size:13px">ใบรับรองนี้ใช้ได้กับเกจ (192.168.4.1) เท่านั้น ไม่มีผลกับเว็บอื่น · ถ้าปุ่มไม่โหลด เปิด Safari / Chrome แล้วพิมพ์ <b>192.168.4.1/ca.crt</b></div>';
+  }
  }else{
   h='<div class="wzh">④ ทดสอบการเชื่อมต่อ</div>';
   if(LINK)h+=box('ok','<b style="font-size:17px">✓ ต่อเกจสำเร็จ พร้อมใช้งาน</b><br>ครั้งต่อไป: แค่ต่อ Wi-Fi ของเกจ แล้วเปิดแอป — แอปต่อให้เอง');
-  else h+=box('warn','กำลังค้นหาเกจ...'+(wzTry?' (ลองแล้ว '+wzTry+' ครั้ง)':''))+(wzTry>=2?'<div class="dim" style="margin:0 0 6px">ยังไม่เจอ ลองเช็ค:</div>'+li(['มือถือต่อ Wi-Fi <b>FeelRacing</b> อยู่ (ขั้นที่ ②)','ติดตั้งใบรับรอง และเปิดความเชื่อถือแล้ว (ขั้นที่ ③)','ถ้ามือถือถามขอเข้าถึง <i>อุปกรณ์ในเครือข่าย</i> — กด <b>อนุญาต</b>','ลองเปิด <a href="https://192.168.4.1/" target="_blank" rel="noopener">https://192.168.4.1</a> ถ้าขึ้น ✓ แปลว่าใบรับรองใช้ได้']):'');
+  else h+=box('warn','กำลังค้นหาเกจ...'+(wzTry?' (ลองแล้ว '+wzTry+' ครั้ง)':''))+(wzTry>=2?'<div class="dim" style="margin:0 0 6px">ยังไม่เจอ ลองเช็ค:</div>'+li(['มือถือต่อ Wi-Fi ตามชื่อบนจอเกจอยู่ (ขั้นที่ ②)','ติดตั้งใบรับรอง และเปิดความเชื่อถือแล้ว (ขั้นที่ ③)','ถ้ามือถือถามขอเข้าถึง <i>อุปกรณ์ในเครือข่าย</i> — กด <b>อนุญาต</b>','หาก Safari เตือนว่าเว็บไซต์อาจปลอม ให้หยุดและตรวจสอบใบรับรองกับร้าน']):'');
  }
  $('#wzB').innerHTML=h;
  $('#wzP').disabled=wzI===0;
