@@ -1120,11 +1120,11 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <div class="card"><h2>ข้อมูลเกจ</h2><div class="dim" id="info">-</div></div>
 <div class="card" id="fwCard"><h2>อัปเดตเกจ</h2>
 <div class="dim" id="fwInfo">กำลังดูเวอร์ชันล่าสุด...</div>
-<div class="dim" id="fwFile" style="margin-top:4px"></div>
-<div class="row" style="margin-top:8px"><button class="b r" id="fwWifi">📶 อัปเดตผ่าน Wi-Fi</button><button class="b s" id="fwDl">⬇ โหลดไฟล์อัปเดต</button><button class="b s" id="fwGo">🔌 ผ่านสาย USB (คอม)</button></div>
-<div class="dim" style="font-size:12px;margin-top:6px">Wi-Fi · ลองใหม่ได้อัตโนมัติ 2 ครั้ง เกจที่รองรับจะส่งต่อจากข้อมูลที่บันทึกใน SD</div>
-<div class="bar" id="fwBar"><i></i></div><div class="msg" id="fwMsg"></div>
-<div class="dim" style="font-size:12px;margin-top:6px;line-height:1.6">ผ่าน Wi-Fi: ① ตอนมีเน็ต แอปโหลดไฟล์เก็บไว้ในมือถือ ② ต่อ Wi-Fi เกจ แล้วกด “อัปเดตผ่าน Wi-Fi” (ต้องมีการ์ด SD ในเกจ) · ระหว่างอัปเดตห้ามปิดกุญแจรถ — ถ้าไฟดับกลางทาง เปิดกุญแจใหม่ เกจจะอัปเดตต่อเอง<br>ผ่านสาย USB: ใช้คอมพิวเตอร์ เปิดแอปด้วย Chrome หรือ Edge แล้วเสียบสายเข้าเกจ</div></div>
+<div class="dim" id="fwNotes" style="margin-top:4px"></div>
+<div id="fwFile" role="status" style="margin:12px 0;font-size:14px;color:var(--cy)">กำลังเตรียมอัปเดตอัตโนมัติ…</div>
+<button class="b r" id="fwWifi" style="width:100%" disabled>อัปเดตผ่าน Wi-Fi</button>
+<div class="bar" id="fwBar"><i></i></div><div class="msg" role="status" id="fwMsg"></div>
+<div class="dim" style="font-size:12px;margin-top:8px;line-height:1.6">แอปเตรียมไฟล์เองเมื่อมีอินเทอร์เน็ต พอขึ้นว่าพร้อม ให้ต่อ Wi-Fi ของเกจแล้วกดอัปเดต<br>ต้องมีการ์ด SD ในเกจ เปิดแอปค้างไว้ ห้ามปิดกุญแจหรือถอดการ์ดระหว่างอัปเดต</div></div>
 </div>
 </div>
 </section>
@@ -2915,9 +2915,28 @@ function licShow(c){
  licCheck(c).then(n=>{if(c.id&&n>0){acGauge(c,n);licInstall(c);}const e=$('#info');if(!e||n<0)return;
   e.insertAdjacentHTML('beforeend',n>0?`<br><b style="color:#34dc76">✓ เกจแท้ FEEL RACING</b> · เครื่องหมายเลข ${n}`:'<br><b style="color:#ff686e">⚠ เกจนี้ตรวจสอบไม่ผ่าน — ไม่ใช่เกจแท้</b>');});
 }
-let fwMeta=null;
-// the update for this app: made in the admin web (Firebase releases: for everybody / for me / for my gauge only)
-async function fwLoad(){
+let fwMeta=null,fwTask=null,fwReady='',fwStatus='',fwRetry=0;
+const FW_KEY='_fw/update.frup';
+const fwVerOf=b=>new TextDecoder().decode(b.slice(32,48)).replace(/\0[\s\S]*$/,'');
+const fwTarget=b=>Array.from(b.subarray(84,90),x=>x.toString(16).padStart(2,'0')).join('').replace(/^000000000000$/,'');
+const fwId=()=>String((LINK&&cfg.id)||acGaugeLocal()?.id||'').replace(/[:-]/g,'').toLowerCase();
+const fwFits=m=>!m.chip||String(m.chip).toLowerCase()===fwId();
+async function fwCheckFile(b,m){
+ if(!fwValid(b)||!m||fwVerOf(b)!==String(m.ver)||fwTarget(b)!==String(m.chip||'').toLowerCase()||(m.size&&b.length!==Number(m.size)))return false;
+ if(m.sha256){
+  const hash=await crypto.subtle.digest('SHA-256',b);
+  if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')!==m.sha256.toLowerCase())return false;
+ }
+ return true;
+}
+async function fwCached(){
+ try{
+  const d=await LIB.get(FW_KEY);if(!d)return null;
+  const b=new Uint8Array(d),m=fwMeta;
+  return m&&fwFits(m)&&await fwCheckFile(b,m)&&m===fwMeta?b:null;
+ }catch(e){return null;}
+}
+async function fwAdmin(){
  let m=null;
  try{const {fs,db}=await fbInit();const g=acGaugeLocal(),R=fs.collection(db,'releases');
   const qs=[fs.getDocs(fs.query(R,fs.where('audience','array-contains','all')))];
@@ -2925,54 +2944,90 @@ async function fwLoad(){
   const all=[];(await Promise.all(qs)).forEach(q=>q.forEach(d=>all.push({id:d.id,...d.data()})));
   const t=r=>r.createdAt&&r.createdAt.toMillis?r.createdAt.toMillis():0;
   const fit=all.filter(r=>r.active!==false&&r.file&&(!r.chip||(g&&r.chip===g.id))).sort((a,b)=>t(b)-t(a));
-  if(fit.length){const r=fit[0];m={ver:r.ver,file:r.file,notes:r.notes||'',mine:(r.audience||[]).indexOf('all')<0,date:t(r)?new Date(t(r)).toLocaleDateString('th-TH'):''};}
+  if(fit.length){const r=fit[0];m={ver:String(r.ver),chip:r.chip||'',file:r.file,notes:r.notes||'',mine:(r.audience||[]).indexOf('all')<0,date:t(r)?new Date(t(r)).toLocaleDateString('th-TH'):''};}
  }catch(e){}
- // the newest program on this website (fw.json) is offered too when it is newer than the admin's release
- try{const r=await fetch('fw.json',{cache:'no-store'});if(r.ok){const j=await r.json();
-  if(j&&j.ver&&(!m||fwNewer(j.ver,m.ver)))m={ver:j.ver,file:j.file,date:j.date||'',notes:j.name||''};}}catch(e){}
- if(m)fwMeta=m;fwShow();}
-// "6.3" > "6.2" > "5.6h" > "5.6"
+
+ return m;
+}
+async function fwPublic(){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),10000);
+ try{
+  const r=await fetch('fw.json',{cache:'no-store',signal:c.signal});
+  if(!r.ok)return null;
+  const j=await r.json();
+  if(j?.ver&&j.file)return {ver:String(j.ver),file:j.file,date:j.date||'',notes:j.name||'',size:j.size,sha256:j.sha256};
+ }catch(e){}finally{clearTimeout(timer);}
+ return null;
+}
 function fwNewer(a,b){const p=v=>String(v||'').split('.').map(x=>{const m=/^(\d*)(.*)$/.exec(x);return[parseInt(m[1])||0,m[2]||''];});
  const x=p(a),y=p(b);for(let i=0;i<Math.max(x.length,y.length);i++){const s=x[i]||[0,''],t=y[i]||[0,''];if(s[0]!==t[0])return s[0]>t[0];if(s[1]!==t[1])return s[1]>t[1];}return false;}
+
 function fwShow(){
- const g=acGaugeLocal(),cur=cfg.fw||(g&&g.fw)||'';
- if(fwMeta)$('#fwInfo').innerHTML=(fwMeta.mine?'<b style="color:#ffb020">★ อัปเดตสำหรับเกจของคุณ</b><br>':'')+'เวอร์ชันล่าสุด FW '+esc(fwMeta.ver)+(fwMeta.date?' ('+esc(fwMeta.date)+')':'')+
-  (cur?' · ในเกจตอนนี้ FW '+esc(cur)+(cur===fwMeta.ver?' ✓':''):'')+(fwMeta.notes?'<br>'+esc(fwMeta.notes):'');
- $('#fwGo').classList.toggle('hide',!('serial' in navigator));
- fwCached().then(b=>{const v=b?fwVerOf(b):'';$('#fwFile').innerHTML=v?'ไฟล์ในมือถือ: <b>FW '+esc(v)+'</b> ✓ พร้อมอัปเดตผ่าน Wi-Fi':'ยังไม่มีไฟล์อัปเดตในมือถือ — ต่ออินเทอร์เน็ตแล้วกด “โหลดไฟล์อัปเดต”';
-  // online, not on the gauge Wi-Fi, the gauge is older: keep the new file ready in the phone
-  if(fwMeta&&v!==fwMeta.ver&&cur&&cur!==fwMeta.ver&&navigator.onLine&&!LINK&&!fwShow.dl){fwShow.dl=1;
-   $('#fwFile').innerHTML='กำลังดาวน์โหลดไฟล์อัปเดต FW '+esc(fwMeta.ver)+' อัตโนมัติ...';
-   fwFetch(p=>{if(p>=0)$('#fwFile').innerHTML='กำลังดาวน์โหลดไฟล์อัปเดต FW '+esc(fwMeta.ver)+' '+p+'%';}).then(()=>fwShow()).catch(()=>{fwShow.dl=0;fwShow();});}});}
-/* ---- update over Wi-Fi (gauge FW 5.8+): ① online: the file is kept in the phone ② on the gauge Wi-Fi: file -> gauge SD
-   (/api/put /FWUP/NEW.FRP), /api/fwgo -> the gauge's update mode checks + writes it (recovery/), answer in /cfg "fwr" */
-const FW_KEY='_fw/update.frup';
-async function fwCached(){try{const d=await LIB.get(FW_KEY);if(!d)return null;const b=new Uint8Array(d);return fwValid(b)?b:null;}catch(e){return null;}}
-const fwVerOf=b=>new TextDecoder().decode(b.slice(32,48)).replace(/\0[\s\S]*$/,'');
-async function fwFetch(onProg){
- if(!fwMeta)await fwLoad();if(!fwMeta)throw new Error('ยังไม่มีข้อมูลอัปเดต — ต้องต่ออินเทอร์เน็ต');
- const c=await fwCached();if(c&&fwVerOf(c)===fwMeta.ver)return c;
- const r=await fetch(fwMeta.file||'fw.frup',{cache:'no-store'});if(!r.ok)throw new Error('โหลดไฟล์อัปเดตไม่ได้ — ต้องต่ออินเทอร์เน็ต');
- // read the body as a stream so the page can show "กำลังดาวน์โหลด N%" instead of freezing
- const total=+(r.headers.get('content-length')||0);let b;
- if(onProg&&r.body&&r.body.getReader){const rd=r.body.getReader(),parts=[];let got=0;
-  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;onProg(total?Math.min(99,Math.round(got*100/total)):-1,got);}
-  b=new Uint8Array(got);let o=0;for(const p of parts){b.set(p,o);o+=p.length;}}
- else b=new Uint8Array(await r.arrayBuffer());
- if(onProg)onProg(100,b.length);
- if(!fwValid(b)||fwVerOf(b)!==String(fwMeta.ver))throw new Error('ไฟล์อัปเดตเสีย — ลองใหม่');
- await LIB.put(FW_KEY,b.buffer);fwShow();return b;}
-const FWERR={mem:'หน่วยความจำเกจไม่พอ กรุณาเริ่มเกจใหม่',ram:'เกจเปิดไฟล์บน SD ไม่ได้ กรุณาตรวจสอบการ์ด',sd:'ไม่พบการ์ด SD ในเกจ — อัปเดตผ่าน Wi-Fi ต้องมีการ์ด SD',file:'ไฟล์อัปเดตไม่ถูกต้อง — กดโหลดไฟล์อัปเดตใหม่',chip:'ไฟล์นี้ทำไว้สำหรับเกจเครื่องอื่น',busy:'เกจกำลังอัดไฟล์ ECU อยู่ — รอให้เสร็จก่อน',
+ const m=fwMeta,cur=LINK?cfg.fw:acGaugeLocal()?.fw,btn=$('#fwWifi');
+ const ready=m&&fwReady===m.ver&&fwFits(m);
+ const current=LINK&&cur&&m&&!fwNewer(m.ver,cur);
+ $('#fwInfo').textContent=[m?(m.mine?'รุ่นสำหรับเกจนี้ ':'รุ่นล่าสุด ')+'FW '+m.ver:'',cur?(LINK?'ในเกจ ':'เชื่อมต่อล่าสุด ')+'FW '+cur:''].filter(Boolean).join('  ·  ')||'กำลังตรวจรุ่นล่าสุด…';
+ $('#fwNotes').textContent=m?.notes||'';
+ $('#fwFile').textContent=current?'เกจเป็นรุ่นล่าสุดแล้ว':ready?(LINK?'พร้อมอัปเดตผ่าน Wi-Fi':'พร้อมแล้ว • ต่อ Wi-Fi ของเกจเพื่ออัปเดต'):fwStatus||'เปิดแอปขณะมีอินเทอร์เน็ตเพื่อเตรียมอัปเดตอัตโนมัติ';
+ btn.disabled=!!(fwActive||!LINK||!ready||current);
+ btn.textContent=fwActive?'กำลังอัปเดต…':current?'อัปเดตแล้ว':'อัปเดตผ่าน Wi-Fi'+(ready?' • '+m.ver:'');
+}
+async function fwFetch(m){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),120000);
+ try{
+ const url=m.file==='fw.frup'?'fw.frup?v='+encodeURIComponent(m.ver):m.file;
+ const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok)throw Error();
+ const total=Number(m.size||r.headers.get('content-length'));let b;
+ if(r.body?.getReader){
+  const rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;got+=value.length;
+   if(got>4194304)throw Error();
+   parts.push(value);fwStatus='กำลังเตรียม FW '+m.ver+' อัตโนมัติ '+(total?Math.min(99,Math.round(got*100/total))+'%':'');fwShow();}
+  b=new Uint8Array(got);let o=0;for(const part of parts){b.set(part,o);o+=part.length;}
+ }else b=new Uint8Array(await r.arrayBuffer());
+ if(!fwFits(m)||!await fwCheckFile(b,m))throw Error();
+ try{await LIB.put(FW_KEY,b.buffer);}catch(e){throw Error('storage');}
+ }finally{clearTimeout(timer);}
+}
+async function fwRefresh(){
+ const prev=load('fwLatest',null);
+ if(!fwMeta&&prev?.ver&&fwFits(prev))fwMeta=prev;
+ if(fwMeta&&!fwFits(fwMeta)){fwMeta=null;fwReady='';}
+ if(fwMeta&&!fwReady&&await fwCached())fwReady=fwMeta.ver;
+ fwShow();
+ if(navigator.onLine===false||fwActive||document.hidden)return;
+ let timer;
+ const [pub,admin]=await Promise.all([fwPublic(),Promise.race([fwAdmin(),new Promise(r=>timer=setTimeout(()=>r(null),4500))])]);
+ clearTimeout(timer);
+ if(fwActive)return;
+ let m=admin&&fwFits(admin)?admin:null;
+ if(pub&&(!m||fwNewer(pub.ver,m.ver)||(pub.ver===m.ver&&!m.chip&&!m.mine)))m=pub;
+ if(!m){if(!fwReady)throw Error();return;}
+ if(fwMeta&&!fwMeta.mine&&!fwMeta.chip&&fwNewer(fwMeta.ver,m.ver))m=fwMeta;
+ if(!fwMeta||['ver','file','chip','sha256'].some(k=>fwMeta[k]!==m[k]))fwReady='';
+ fwMeta=m;store('fwLatest',m);
+ if(!fwReady){
+  fwStatus='กำลังเตรียม FW '+m.ver+' อัตโนมัติ…';fwShow();
+  if(!await fwCached())await fwFetch(m);
+  fwReady=m.ver;
+ }
+ fwStatus='';
+}
+function fwLoad(){
+ if(fwTask||fwActive||FL.job)return fwTask;
+ clearTimeout(fwRetry);
+ fwTask=fwRefresh().catch(e=>{
+  fwStatus=e.message==='storage'?'พื้นที่จัดเก็บไม่พอ กรุณาเพิ่มพื้นที่ แอปจะลองใหม่เอง':'รออินเทอร์เน็ต • แอปจะเตรียมไฟล์ให้อัตโนมัติ';
+  fwRetry=setTimeout(fwLoad,45000);
+ }).finally(()=>{fwTask=null;fwShow();});
+ return fwTask;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)fwLoad();});
+window.addEventListener('online',fwLoad);
+setInterval(()=>{if(!document.hidden&&!fwActive)fwLoad();},300000);
+const FWERR={mem:'หน่วยความจำเกจไม่พอ กรุณาเริ่มเกจใหม่',ram:'เกจเปิดไฟล์บน SD ไม่ได้ กรุณาตรวจสอบการ์ด',sd:'ไม่พบการ์ด SD ในเกจ — อัปเดตผ่าน Wi-Fi ต้องมีการ์ด SD',file:'ไฟล์อัปเดตไม่ถูกต้อง โปรดเชื่อมต่ออินเทอร์เน็ตเพื่อตรวจรุ่นอีกครั้ง',chip:'ไฟล์นี้ทำไว้สำหรับเกจเครื่องอื่น',busy:'เกจกำลังอัดไฟล์ ECU อยู่ — รอให้เสร็จก่อน',
  nofile:'ไม่พบไฟล์ในเกจ — ส่งใหม่อีกครั้ง',norec:'เกจนี้ยังไม่มีโหมดอัปเดต — ต้องลงที่ร้าน',write:'เขียนลงการ์ด SD ไม่ได้ (การ์ดเต็ม?)',path:'เกจนี้ยังอัปเดตผ่าน Wi-Fi ไม่ได้'};
-function fwBusy(on){$('#fwWifi').disabled=on;$('#fwGo').disabled=on;$('#fwDl').disabled=on;}
-$('#fwDl').onclick=async()=>{
- if(LINK){say('#fwMsg','ตอนนี้ต่อ Wi-Fi เกจอยู่ (ไม่มีเน็ต) — สลับไปใช้เน็ตมือถือก่อน แล้วกดโหลด','err');return;}
- fwBusy(true);bar('#fwBar',0);say('#fwMsg','กำลังเริ่มดาวน์โหลด...');
- try{const b=await fwFetch((p,got)=>{bar('#fwBar',p<0?null:p);say('#fwMsg',p<0?'กำลังดาวน์โหลด... '+Math.round(got/1024)+' KB':'กำลังดาวน์โหลดไฟล์อัปเดต '+p+'%');});
-  bar('#fwBar',null);say('#fwMsg','โหลดเก็บไว้แล้ว ✓ FW '+fwVerOf(b)+' — ต่อ Wi-Fi เกจ แล้วกด “อัปเดตผ่าน Wi-Fi”','ok');}
- catch(e){bar('#fwBar',null);say('#fwMsg',e.message||'โหลดไม่ได้','err');}fwBusy(false);};
-// The gauge accepts a complete file into UPLOAD.TMP and renames it only on success.
-// Its older firmware has no offset API. Never append to an interrupted transfer.
+function fwBusy(on){$('#fwWifi').disabled=on;fwShow();}
 let fwScreen=null,fwRequesting=false;
 async function fwKeepScreen(){
  if(!fwActive||document.hidden||!navigator.wakeLock||fwScreen||fwRequesting)return;
@@ -3066,6 +3121,7 @@ async function fwSend(b,id){
   }
   try{
    const c=await fwCheckGauge(id);
+   if(!c.fw||!fwNewer(fwVerOf(b),c.fw))throw Error('เกจมีรุ่นนี้หรือใหม่กว่าแล้ว');
    const offset=c.fwtag===tag&&Number.isInteger(c.fwpart)&&c.fwpart>=224&&c.fwpart<blob.size?c.fwpart:0;
    const suffix=offset?'&offset='+offset+'&tag='+tag+'&sum='+flHex(b):'';
    if(!i&&c.free!=null&&c.free*1024<blob.size-offset+262144)throw new Error('พื้นที่การ์ด SD ไม่พอ กรุณาตรวจสอบการ์ด');
@@ -3096,10 +3152,10 @@ $('#fwWifi').onclick=async()=>{
  if(!cfg.sd){say('#fwMsg',FWERR.sd,'err');return;}
  const id=cfg.id,f=await fwCached();
  if(fwActive||!LINK||cfg.id!==id)return;
- if(!f){say('#fwMsg','ยังไม่มีไฟล์อัปเดตในมือถือ — ต่ออินเทอร์เน็ตก่อน แล้วกด “โหลดไฟล์อัปเดต”','err');return;}
+ if(!f){fwReady='';fwShow();fwLoad();say('#fwMsg','กรุณาต่ออินเทอร์เน็ตเพื่อให้แอปเตรียมไฟล์อีกครั้ง','err');return;}
  const ver=fwVerOf(f);
-
- if(!confirm((ver===cfg.fw?'เกจเป็น FW '+ver+' อยู่แล้ว — อัปเดตซ้ำ?':'อัปเดตเกจจาก FW '+(cfg.fw||'?')+' เป็น FW '+ver+' ?')+'\n\nอาจใช้เวลาหลายนาที เปิดแอปค้างไว้และอยู่ใกล้เกจ\nห้ามปิดกุญแจรถ หรือถอดการ์ด SD ระหว่างนี้'))return;
+ if(!cfg.fw){say('#fwMsg','ยังอ่านรุ่นเฟิร์มแวร์ไม่ได้ กรุณาต่อเกจใหม่','err');return;}
+ if(!fwNewer(ver,cfg.fw)||FL.job||FL.on||!cfg.sd||!cfg.fwup){fwShow();return;}
  fwActive=true;fwBusy(true);fwKeepScreen();
  try{
   bar('#fwBar',0);say('#fwMsg','กำลังตรวจเกจก่อนส่งไฟล์…');
@@ -3134,57 +3190,6 @@ function fwWait(id,ver,previous){
  setTimeout(tick,4000);}
 const FWCRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
 function fwCrc(b,c=0xFFFFFFFF){for(let i=0;i<b.length;i++)c=FWCRC[(c^b[i])&255]^(c>>>8);return c>>>0;}
-// A5 5A type len16 payload crc32(type+len+payload)  - the gauge's update mode (recovery/src/main.cpp)
-function fwFrame(type,d){const f=new Uint8Array(9+d.length);f[0]=0xA5;f[1]=0x5A;f[2]=type;f[3]=d.length&255;f[4]=d.length>>8;f.set(d,5);
- new DataView(f.buffer).setUint32(5+d.length,(~fwCrc(f.subarray(2,5+d.length)))>>>0,true);return f;}
-class SerLink{
- constructor(p){this.p=p;this.lines=[];this.on=false;}
- async open(baud){await this.p.open({baudRate:baud,bufferSize:16384});this.on=true;
-  try{await this.p.setSignals({dataTerminalReady:false,requestToSend:false});}catch(e){}
-  this.w=this.p.writable.getWriter();this.r=this.p.readable.getReader();this.lines=[];this.dead=false;this.pumping=this.pump();}
- async pump(){const dec=new TextDecoder();let buf='';
-  try{for(;;){const {value,done}=await this.r.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
-   while((i=buf.indexOf('\n'))>=0){this.lines.push(buf.slice(0,i).trim());buf=buf.slice(i+1);if(this.lines.length>300)this.lines.shift();}}}catch(e){}
-  this.dead=true;}
- async wait(pre,ms){const t=Date.now()+ms;for(;;){const i=this.lines.findIndex(l=>pre.some(p=>l.startsWith(p)));
-  if(i>=0){const l=this.lines[i];this.lines.splice(0,i+1);return l;}if(Date.now()>t||this.dead)return null;await zz(8);}}
- async send(d){await this.w.write(typeof d==='string'?new TextEncoder().encode(d):d);}
- async close(){if(!this.on)return;this.on=false;
-  try{await this.r.cancel();}catch(e){}try{await this.pumping;}catch(e){}try{this.r.releaseLock();}catch(e){}
-  try{await this.w.close();}catch(e){}try{this.w.releaseLock();}catch(e){}try{await this.p.close();}catch(e){}}
-}
-async function fwUpdate(){
- if(!('serial' in navigator)){say('#fwMsg','เครื่องนี้เสียบสายกับเกจไม่ได้ — ใช้คอมพิวเตอร์ เปิดแอปด้วย Chrome หรือ Edge','err');return;}
- let file;
- try{say('#fwMsg','กำลังโหลดไฟล์อัปเดต...');if(!fwMeta)await fwLoad();
-  const r=await fetch((fwMeta&&fwMeta.file)||'fw.frup',{cache:'no-store'});if(!r.ok)throw 0;file=new Uint8Array(await r.arrayBuffer());
- }catch(e){say('#fwMsg','โหลดไฟล์อัปเดตไม่ได้ — ต้องต่ออินเทอร์เน็ต','err');return;}
- if(file.length<1024||String.fromCharCode(...file.slice(0,4))!=='FRUP'){say('#fwMsg','ไฟล์อัปเดตเสีย — ลองใหม่อีกครั้ง','err');return;}
- let port;try{port=await navigator.serial.requestPort();}catch(e){say('#fwMsg','ยังไม่ได้เลือกพอร์ต — เลือก USB-SERIAL CH340','err');return;}
- const btn=$('#fwGo');btn.disabled=true;const L=new SerLink(port);
- try{
-  await L.open(115200);say('#fwMsg','กำลังติดต่อเกจ...');
-  let id=null;for(let i=0;i<4&&!id;i++){await L.send('\nfrid\n');id=await L.wait(['FRID'],1500);}
-  if(id){say('#fwMsg','เกจ FW '+id.split(' ')[2]+' — กำลังเข้าโหมดอัปเดต...');await L.send('\nfwup\n');const a=await L.wait(['FWUP'],3000);
-   if(!a||!a.includes('OK'))throw new Error(a&&a.includes('NOREC')?'เกจนี้ยังไม่มีโหมดอัปเดต — ต้องลงที่ร้าน':'เกจไม่ตอบ');}
-  await L.close();await zz(400);
-  await L.open(921600);
-  if(!await L.wait(['FRREC'],10000))throw new Error('เกจไม่เข้าโหมดอัปเดต — ถอดสายเสียบใหม่ แล้วกดอีกครั้ง');
-  L.lines.length=0;
-  await L.send(fwFrame(1,file.subarray(0,224)));
-  let a=await L.wait(['ACK','NAK'],15000);if(!a||a[0]==='N')throw new Error('เกจไม่รับไฟล์ ('+(a||'ไม่ตอบ')+')');
-  const n=file.length-224;bar('#fwBar',0);
-  for(let p=224;p<file.length;){const k=Math.min(4096,file.length-p);await L.send(fwFrame(2,file.subarray(p,p+k)));
-   a=await L.wait(['ACK','NAK'],8000);if(!a||a[0]==='N')throw new Error('ส่งไม่สำเร็จ ('+(a||'สายหลุด')+')');
-   p+=k;const pc=Math.floor((p-224)*100/n);bar('#fwBar',pc);say('#fwMsg','กำลังอัปเดต '+pc+'% — ห้ามถอดสาย');}
-  say('#fwMsg','กำลังตรวจลายเซ็น...');await L.send(fwFrame(3,new Uint8Array(0)));
-  a=await L.wait(['DONE','NAK'],20000);if(!a||a[0]==='N')throw new Error('เกจไม่รับไฟล์ ('+(a||'ไม่ตอบ')+')');
-  bar('#fwBar',100);say('#fwMsg','อัปเดตเสร็จ ✓ เกจกำลังเริ่มใหม่ — FW '+a.split(' ')[1],'ok');
- }catch(e){bar('#fwBar',null);say('#fwMsg',(e&&e.message||'ผิดพลาด')+' · ถ้าจอเกจขึ้น UPDATE MODE ให้กดอัปเดตอีกครั้ง','err');}
- finally{await L.close();btn.disabled=false;}
-}
-$('#fwGo').onclick=fwUpdate;
-
 /* ================= บัญชีลูกค้า (Firebase) — admin: github.io/fr-admin =================
    first open of the app: sign-in steps (#gate) ① account ② my gauge ③ start.
    "my gauge" comes from the account (users/{uid}/gauges, linkedAt): after a new phone / a new install
@@ -3401,7 +3406,7 @@ async function acPing(force,isNew,prof){
  try{await fs.setDoc(fs.doc(db,'users',fbUser.uid),d,{merge:true});if(link)localStorage.setItem('linkSent',fbUser.uid);}catch(e){}}
 setInterval(()=>acPing(false),30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){acPing(false);if(FB&&fbUser&&navigator.onLine){newsLoad();acSync();}}});
-window.addEventListener('online',()=>{if(FB){acPing(true);acSync();acLic();newsLoad();ctLoad();}else{fbInit().catch(()=>{});fwLoad();}if(gateOn()&&['hi','verify'].includes(gate.step))gtDraw(gate.step);});
+window.addEventListener('online',()=>{if(FB){acPing(true);acSync();acLic();newsLoad();ctLoad();}else{fbInit().catch(()=>{});}if(gateOn()&&['hi','verify'].includes(gate.step))gtDraw(gate.step);});
 window.addEventListener('offline',()=>{if(gateOn()&&['hi','verify'].includes(gate.step))gtDraw(gate.step);});
 // what the account knows: profile + its gauges (a gauge in the account = set up before, also after a new install / phone)
 async function acRestore(){
@@ -4045,7 +4050,7 @@ setInterval(flPoll,700);flPill();
 /* ---- start: the gate decides at once from what this phone remembers; Firebase loads right away */
 acShow();newsShow();ctShow();gateSync();
 fbInit().catch(()=>{fbFail=true;gateSync();});
-setTimeout(fwLoad,1500);
+setTimeout(fwLoad,100);
 /* ================= อัดไฟล์ ECU tab (gauge FW 6.2: GET/POST /api/ecu) =================
    Same information and commands as the shop's Honda flash program: ECM ID, part number, flash count, line state, where the
    file is written, checksum; clear codes, reset ECM, clear the flash count. The gauge tab shows live values only. */
@@ -4660,6 +4665,7 @@ $('#bikeSave').onclick=async()=>{
  finally{bikeSaving=false;drawBikes();}
 };
 function setPane(key){
+ if(key==='system'){fwShow();fwLoad();}
  $('#bikePanel').hidden=key!=='display';
  if(key!=='display')$('#bikePanel').open=false;
  $$('#setNav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pane===key)));
@@ -4826,7 +4832,7 @@ async function linkTry(){
 function linkUp(c){
  lastAfrAt=null;prevS=null;
  LINK=true;pollFail=0;document.body.classList.add('linked');store('gaugeCa',c.ca||'');store('linkedAt',Date.now());store('acHasGauge',1);acPing(true);if(wzOn())wzI=3;
- linkShow();sdShowGo();showLive();tMsg('ต่อเกจแล้ว ✓','ok');
+ fwShow();linkShow();sdShowGo();showLive();tMsg('ต่อเกจแล้ว ✓','ok');
  ecmSeen(c.ecm);if(c.flr){flLink(c);if(c.lic!==undefined)linkCfg(c);return;}   // it is flashing (or just ended): show that first
  if(c.lic!==undefined)linkCfg(c);   // my gauge: genuine? (step ② of the gate) + a feature unlock waiting for it
  postJ('/api/time',{t:Math.floor(Date.now()/1000)}).catch(()=>{});   // keeps the gauge's certificate young
@@ -4837,7 +4843,7 @@ function linkUp(c){
 function unlink(){
  if(!LINK)return;LINK=false;document.body.classList.remove('linked');L={link:'x'};
  rides.finish();captureStatus('รอ ECU');aSave();if(tab==='afr')aLive();
- sdOn=[];sdX=[];linkShow();sdShowGo();showLive();sdShow();tMsg('หลุดจากเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง','warn');flLink();ecuGone();
+ sdOn=[];sdX=[];fwShow();linkShow();sdShowGo();showLive();sdShow();tMsg('หลุดจากเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง','warn');flLink();ecuGone();
 }
 function linkShow(){
  if(!LINK)syncBike(null);
