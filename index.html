@@ -1402,7 +1402,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 </div></details>
 <div class="card" data-settings="display alerts">
 <div data-settings="display"><h2>หน้าปัดและจอแสดงผล</h2><div class="kv">
-<span class="l">แบบหน้าเกจ</span><select id="sStyle"><option value="0">RING</option><option value="1">ARC</option><option value="2">BAR</option><option value="3">DIGIT</option><option value="4">TWIN</option><option value="5">CLEAN</option><option value="6">GRID</option><option value="7">SHIFT</option><option value="8">AFR</option><option value="9">ENGINE</option><option value="10">BLAZE</option><option value="11">TRACK</option><option value="12">CLUSTER</option><option value="13">NITRO</option><option value="14">STEALTH</option><option value="15">SPRINT</option><option value="16">DUAL</option><option value="17">TOWER</option><option value="18">TRIPLE</option><option value="19">PIT</option><option value="20">21 · Data Live</option></select>
+<span class="l">แบบหน้าเกจ</span><select id="sStyle"><option value="0">RING</option><option value="1">ARC</option><option value="2">BAR</option><option value="3">DIGIT</option><option value="4">TWIN</option><option value="5">CLEAN</option><option value="6">GRID</option><option value="7">SHIFT</option><option value="8">AFR</option><option value="9">ENGINE</option><option value="10">BLAZE</option><option value="11">TRACK</option><option value="12">CLUSTER</option><option value="13">NITRO</option><option value="14">STEALTH</option><option value="15">SPRINT</option><option value="16">DUAL</option><option value="17">TOWER</option><option value="18">TRIPLE</option><option value="19">PIT</option><option value="20">21 · Data Live</option><option value="21">22 · VELOCITY</option><option value="22">23 · APEX</option><option value="23">24 · HORIZON</option><option value="24">25 · VECTOR</option><option value="25">26 · NIGHT</option></select>
 <span class="l">รอบสูงสุดของหน้าปัด</span><input id="sScale" type="number" step="1000" min="6000" max="16000" style="width:110px">
 <span class="l">ความสว่างหน้าจอ (1–10)</span><input id="sBri" type="number" step="1" min="1" max="10" style="width:110px">
 <span class="l">กลับหัวจอ 180°</span><input id="sFlip" type="checkbox">
@@ -4998,7 +4998,7 @@ async function loadCfg(){
  syncBike(null);
  try{const c=await getJ('/cfg');cfg={...cfg,...c};syncBike(c);
   $('#wS').value=c.ssid||'';$('#wP').value=c.pass||'';$('#sShift').value=c.shift;$('#sScale').value=c.scale;$('#sBri').value=c.bright;$('#sEct').value=c.ectHot;$('#sBat').value=c.battLow;
-  $('#sFl').checked=!!c.flash;$('#sFlip').checked=!!c.flip;for(const o of $('#sStyle').options)o.hidden=o.disabled=+o.value===20?!fwNewer(c.fw,"6.8"):+o.value>9&&!(parseFloat(c.fw)>=6);$('#sStyle').value=c.style;
+  $('#sFl').checked=!!c.flash;$('#sFlip').checked=!!c.flip;for(const o of $('#sStyle').options)o.hidden=o.disabled=+o.value>20?!fwNewer(c.fw,"6.12"):+o.value===20?!fwNewer(c.fw,"6.8"):+o.value>9&&!(parseFloat(c.fw)>=6);$('#sStyle').value=c.style;
   $('#info').innerHTML=`เฟิร์มแวร์ ${esc(c.fw||'-')} · ${esc(c.model||'')}<br>SD การ์ด: ${c.sd?'พร้อม · ว่าง '+kb(c.free*1024):'ไม่พบ'}<br>ECM ID: ${esc(c.ecm||'-')}`;
   licShow(c);
  }catch(e){$('#info').textContent=!LINK?'ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจก่อน แล้วค่าจะขึ้นเอง':'ติดต่อเกจไม่ได้';}
@@ -5350,7 +5350,7 @@ function quick(entries){return '<div class="shortcuts">'+entries.map(([id,k,t,c]
 function home(){return '<div class="hero hhome">'+floor(248,178)+'<svg class="lines" viewBox="0 0 390 248" preserveAspectRatio="none">'+many(14,i=>'<path d="M90 '+(170+i*4)+'L390 '+(12+i*9)+'" stroke="#ff2745" opacity="'+(.08+.14*(i%4))+'" stroke-width="'+(i%4===1?2:.55)+'" class="trail" stroke-dasharray="'+(30+i*5)+' 120"/>')+'</svg>'+tap('bike','<small id="nMake"></small><span id="nBike" class="num"></span><span class="sub" id="nLink"></span><span class="id" id="nId"></span>','bike')+device()+'<div class="deviceId"><div class="cap">SMARTGAUGE</div><div class="num" id="nVersion"></div></div></div>'+
  tap('update',tile('update',R)+'<span class="grow"><b id="nTitle"></b><small style="display:block" id="nNote"></small></span>'+I('next'),'banner flex')+
  h('เครื่องมือด่วน','menu')+quick([['graph','graph','กราฟสด',T],['afr','afr','เก็บ AFR',B],['dtc','dtc','รหัสเสีย',A],['lib','lib','คลังไฟล์',V]])+
- h('เกจของฉัน','set','ตั้งค่า')+group(row('display','display','หน้าปัด','21 แบบ • Data Live',R),row('ecu','ecu','เครื่องมือ ECU','อ่านข้อมูลและจัดการกล่อง',T),row('shop','shop','แชทกับร้าน','สอบถามหรือส่งไฟล์',V))}
+ h('เกจของฉัน','set','ตั้งค่า')+group(row('display','display','หน้าปัด','26 แบบ • Data Live + Speed',R),row('ecu','ecu','เครื่องมือ ECU','อ่านข้อมูลและจัดการกล่อง',T),row('shop','shop','แชทกับร้าน','สอบถามหรือส่งไฟล์',V))}
 const variants=['RING','TRACK','TWIN','GRID']
 function pref(k,x){try{return localStorage.getItem('neon3.'+k)||x}catch{return x}}
 function remember(k,x){try{localStorage.setItem('neon3.'+k,x)}catch{}}
