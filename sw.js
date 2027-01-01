@@ -1,7 +1,8 @@
-const V='fr-tune-03b0bcc808e6',LIB='fr-lib-10.12.2';
+const V='fr-tune-20002f18712b',LIB='fr-lib-10.12.2';
 const FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==LIB).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!==LIB&&!k.startsWith('fr-faces-')).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+// fr-faces-*: the gauge faces the app keeps for the gauge Wi-Fi (no internet there); kept across app versions
 // everything is served from the copy kept on the phone; the page is refreshed in the background when online
 self.addEventListener('fetch',e=>{
  const r=e.request,u=new URL(r.url);
