@@ -583,6 +583,14 @@ body.cmode #newsTop,body.cmode #noLink{display:none!important}
 .fcg button i{position:absolute;top:6px;left:6px;min-width:26px;height:26px;border-radius:13px;background:var(--red);color:#fff;font:800 15px/26px var(--num);font-style:normal;display:none;box-shadow:0 0 0 2px #0b0b10}
 .fcg button.on i{display:block}.fcg button.main i{background:var(--warn);color:#000}
 #engine{max-width:1400px;margin:auto}.launchGrid button[data-open=engine]{grid-column:1/-1}#engBox iframe{display:block;width:100%;height:70vh;border:0;background:transparent;color-scheme:dark}
+.rtm{flex:none;display:flex}.rtm .seg2{flex:1;max-width:420px}.rtm .seg2 button{flex:1}
+#tune.rtset>.tbar,#tune.rtset>.tbody,#tune.rtset>.fbar{display:none}
+#rtSet{overflow:auto;flex:1;min-height:0;max-width:720px}.rts{display:flex;align-items:center;gap:12px;margin:0 0 10px}.rts>i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#381925;color:#ff7485;font-style:normal;font-weight:700}.rts>div{flex:1;min-width:0}.rts small{display:block;color:var(--dim);line-height:1.45;overflow-wrap:anywhere}.rts small.ok{color:#55f3dc}.rts small.err{color:#ff7485}.rts .b{flex:none;max-width:42%;white-space:normal}
+.rta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#rtSet p{margin:4px 2px 12px;line-height:1.55}
+.rtbar{flex:none;background:#12141c;border:1px solid var(--line2);border-radius:12px;padding:6px 8px}.rtv{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:11px;color:var(--dim)}.rtv b{display:block;color:#fff;font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums}
+.rtx{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:5px}.rtx em{flex:1 1 100%;font-style:normal;font-size:12px;color:var(--dim)}.rtx em.ok{color:#55f3dc}.rtx em.warn{color:#ffbe82}.rtx em.err{color:#ff7485}.rtx .tb{height:38px;padding:0 9px;font-size:12px;flex:1 1 auto}
+@media(min-width:900px){.rtbar{display:flex;align-items:center;gap:16px}.rtbar.hide{display:none}.rtv{flex:0 1 460px}.rtx{flex:1;margin:0}.rtx em{flex:1 1 150px}.rtx .tb{flex:none}}
+@media(max-height:490px){.rtbar{display:flex;gap:8px;align-items:center;padding:3px 8px}.rtbar.hide{display:none}.rtv{flex:1}.rtv b{font-size:15px}.rtx{margin:0;flex:1 1 auto;flex-wrap:nowrap}.rtx em{flex:1 1 60px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#tune.rt:not(.rtset) .rtm{display:none}#tune:not(.rt) .rtm .seg2{height:28px}}
 .fcbar{position:sticky;bottom:0;z-index:3;margin:12px -14px -14px;padding:8px 14px 10px;background:var(--card2);border-top:1px solid var(--line);border-radius:0 0 14px 14px}
 .fcbar .msg{margin:2px 0 0;min-height:0;font-size:13px;font-weight:500}
 @media(max-width:1049px){.fcbar{bottom:calc(61px + max(6px,env(safe-area-inset-bottom)))}}   /* above the dock */
@@ -1308,6 +1316,20 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 </div></div></section>
 <!-- ================= TUNE ROOM ================= -->
 <section id="tune">
+<div class="rtm"><div class="seg2" id="rtSeg" role="group" aria-label="โหมดจูน"><button class="on" data-m="std" aria-pressed="true">จูนปกติ</button><button data-m="rt" aria-pressed="false">⚡ เรียลไทม์ Standalone</button></div></div>
+<div class="rtbar hide" id="rtBar">
+ <div class="rtv"><span><b id="rtR">--</b>rpm</span><span><b id="rtT">--</b>% คันเร่ง</span><span><b id="rtQ">--</b>น้ำมัน</span><span><b id="rtI">--</b>° ไฟ</span><span><b id="rtA">--</b>AFR วัด</span></div>
+ <div class="rtx"><em id="rtS" role="status"></em><button class="tb r" id="rtSave">เซฟลงกล่อง</button><button class="tb" id="rtRev" title="กลับไปใช้ค่าจากไฟล์ที่อัด">คืนค่า</button><button class="tb" id="rtEr" title="ล้างค่าที่เซฟไว้ในกล่อง">ล้างที่เซฟ</button><button class="tb" id="rtStop">หยุด</button></div>
+</div>
+<div class="rtset hide" id="rtSet">
+ <p class="dim">แก้ค่าในตารางแล้วส่งเข้ากล่องทันทีขณะเครื่องติดอยู่ ใช้ได้กับ <b>Click 160 K2SF-T01</b> ที่อัดไฟล์ Standalone แล้ว</p>
+ <div class="card rts"><i>1</i><div><b>ไฟล์ของกล่อง</b><small id="rtF"></small></div><button class="b s" id="rtOpen">เลือกไฟล์</button></div>
+ <div class="card rts"><i>2</i><div><b>อัดไฟล์ Standalone (ครั้งแรกครั้งเดียว)</b><small>แอปสร้างจากไฟล์ข้อ 1 แล้วอัดผ่านเกจ ถ้าเคยอัดแล้วข้ามได้</small></div><button class="b s" id="rtMake">สร้างไฟล์ Standalone</button></div>
+ <div class="card rts"><i>3</i><div><b>ต่อกล่อง</b><small id="rtL"></small></div><button class="b r" id="rtGo">เริ่มจูนเรียลไทม์</button></div>
+ <div class="card hide" id="rtAsk"><b id="rtAskT"></b><div class="rta"><button class="b r" id="rtBox">ใช้ค่าที่อยู่ในกล่อง</button><button class="b s" id="rtMine">ส่งค่าจากไฟล์เข้ากล่อง</button><button class="b s" id="rtNo">ยกเลิก</button></div></div>
+ <div class="msg" id="rtMsg" role="status"></div>
+ <p class="dim">จูนทีละน้อย 1–2% พร้อมดู AFR จริง ค่าที่ส่งสดจะหายเมื่อปิดกุญแจ จนกว่าจะกด “เซฟลงกล่อง”</p>
+</div>
 <div class="tbar">
  <button class="tb" id="fileBtn" title="ไฟล์ BIN / XDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg><span class="lb">ไฟล์</span></button>
  <button class="tb" id="listBtn" title="รายการตาราง"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01" stroke-width="3"/></svg><span class="lb">ตาราง</span></button>
@@ -1954,7 +1976,7 @@ function decodeXdf(buf){
 }
 function tMsg(t,c){const e=$('#tMsg');say('#tMsg',t||'',c);e.classList.toggle('hide',!t);clearTimeout(tMsg.h);if(t)tMsg.h=setTimeout(()=>e.classList.add('hide'),6000);}
 function useXdf(text,name){
- X=parseXdf(text);$('#xdfName').textContent=name+' · '+X.tables.length+' ตาราง';
+ const nx=parseXdf(text);if(RT&&RT.on&&!RT.leave())return;X=nx;$('#xdfName').textContent=name+' · '+X.tables.length+' ตาราง';
  store('xdfName',name);try{localStorage.setItem('xdf',text);}catch(e){try{localStorage.removeItem('xdf');}catch(e2){}}
  $('#xdfForget').classList.remove('hide');
  items=[...X.tables,...X.consts,...X.flags];
@@ -1964,12 +1986,13 @@ function useXdf(text,name){
  ready();
 }
 function useBin(buf,name,fromSd){
+ if(RT&&RT.on){if(RT.busy){tMsg('กำลังเขียนลงกล่อง รอให้เสร็จก่อน','warn');return;}RT.stop();}
  BIN=new Uint8Array(buf);ORIG=BIN.slice();SAVED=BIN.slice();DV=new DataView(BIN.buffer);binName=name;binSd=fromSd?name:null;dirty=false;undoS=[];redoS=[];
  $('#saveDot').classList.add('hide');
  const sh=isSh(BIN);$('#binInfo').innerHTML=`<b style="color:#fff">${esc(name)}</b> · ${kb(BIN.length)} · `+(sh?'<span class="ok">Shindengen</span>':'<span class="warn">ไม่ใช่ Shindengen (เกจอัดไม่ได้)</span>');
  tMsg('เปิด '+name+' แล้ว'+(X?'':' — เลือก XDF ต่อ'),'ok');
  if(X)mod('#mFile',false);else fSeg('xdf');binList();
- ready();
+ ready();if(RT&&RT.on)RT.show();
 }
 async function loadBinSd(n){
  if(!n)return;tMsg('กำลังโหลด '+n+'...');
@@ -2185,6 +2208,7 @@ $('#prevBtn').onclick=()=>stepItem(-1);$('#nextBtn').onclick=()=>stepItem(1);
 function sub(t){const d=t.kind==='t'?t.z.d:t.d,u=t.kind==='t'?t.z.units:t.units;
  return (t.kind==='t'?d.rows+'×'+d.cols+' · ':'')+'0x'+d.addr.toString(16).toUpperCase()+' · '+d.bits+' bit'+(u?' · '+u:'');}
 function tuneShow(){
+ if(RT&&RT.on&&RT.st!=='go')return;
  const ok=!!(X&&BIN),has=ok&&!!cur,isT=has&&cur.kind==='t';
  $('#st1').classList.toggle('ok',!!BIN);$('#st2').classList.toggle('ok',!!X);$('#st3').classList.toggle('hide',!ok);
  $('#st1t').textContent=BIN?'✓ '+binName+' · '+kb(BIN.length):'แตะเพื่อเลือก';
@@ -2517,9 +2541,10 @@ function findRc(T){ // which axis is RPM / TPS (by units or by size of the numbe
 function nearest(v,x){let b=0;for(let i=1;i<v.length;i++)if(Math.abs(v[i]-x)<Math.abs(v[b]-x))b=i;return b;}
 function cellOf(rc,rpm,tps){const rv=rc.rpmAx==='y'?rc.ys:rc.xs,tv=rc.tpsAx==='y'?rc.ys:rc.xs;const ri=nearest(rv,rpm),ti=nearest(tv,tps);return rc.rpmAx==='y'?[ri,ti]:[ti,ri];}
 function markLive(force){
- const ok=cur&&cur.kind==='t'&&BIN&&AX&&AX.rc&&L.link==='o'&&L.rpm!=null&&L.tps!=null;
+ const rv=RT&&RT.live,fu=rv&&cur&&cur.z&&cur.z.d.bytes===2,lr=rv?fu?rv.rpmF:rv.rpm:L.rpm,lt=rv?(fu?rv.tpsF:rv.tps)*.0976:L.tps;
+ const ok=cur&&cur.kind==='t'&&BIN&&AX&&AX.rc&&(rv||L.link==='o')&&lr!=null&&lt!=null;
  if(!ok){if(liveCell){liveCell.classList.remove('cur');liveCell=null;}if(g3Live){g3Live=null;g3Req();}return;}
- const p=cellOf(AX.rc,L.rpm,L.tps),td=tdEls[p[0]]&&tdEls[p[0]][p[1]];
+ const p=cellOf(AX.rc,lr,lt),td=tdEls[p[0]]&&tdEls[p[0]][p[1]];
  if(!g3Live||g3Live[0]!==p[0]||g3Live[1]!==p[1]){g3Live=p;g3Req();}
  if(!force&&td===liveCell)return;if(liveCell)liveCell.classList.remove('cur');liveCell=td||null;if(!td)return;
  td.classList.add('cur');if(follow)td.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -2675,6 +2700,229 @@ $('#g3Btn').onclick=()=>{v3=!v3;store('t3d',v3);
  tuneShow();if(v3){g3Req();tMsg('3D: ลาก = หมุน · แตะ = เลือก · ▣ = คลุมดำเป็นกรอบ');}else TZ.after();};
 if(window.ResizeObserver)new ResizeObserver(()=>g3Req()).observe(g3w);else addEventListener('resize',g3Req);
 $('#liveBtn').onclick=()=>{follow=!follow;$('#liveBtn').classList.toggle('on',follow);tMsg(follow?'เรียลไทม์: ตารางเลื่อนตามช่องที่รถอยู่ (กรอบฟ้า)':'');markLive(true);};
+
+const LT=(()=>{
+const ROWS=35,COLS=29,END=0x23b7,CELLS=ROWS*COLS,RPM_AX=0x3b562,TPS_AX=0x3b528,CSUM=81900,SHA='fe7461ec214b0a26a6cfedd10ba57bb155fb2fb51635752d79505140203b0459',PATCH=[[77824,"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","1f9080ff5e014056e0fe205e544c6a5fc0736a07c2736a07c6733306c07f20ff1f72335f01002c0654415254ec599a151e72335f05002c06444f4e45ec599a0d335f090033670d002c60ec59aa050b704a77c5734a07c47380ff80004056e0fe6a6fc9733306807f20ff335f01002c064c535654ec59ea2d335f010033670d002c60ec59fa25335f0500336711002c60ec598a25335f0900336715002c60ec599a1d335f0500ed59b2050262951580ff580080ff26004056e0fe335f09000162ed59e20580ff9c004056e0fe03624a67c47312f88207a8352a060050e0fe2066b723206e05154086edff208eacff8a5f01000d70c572ce69cb694152508f00105f62eaf57f002a0600c000002b060050e0fe2066b7234086edff208eacff8a6f01004b6f0000508f00104152415aca76ff000e0604ffaa0544525f629af57f000730804600c0e811ea0540160100063600f00638e511b1058007c20f8007540f4086edff208eacff2a06169803002b060050e0fe2066ee078a6f01004b6f00004152415a5f629afd508f00102a0604a003002b06f057e0fe2066ee078a6f01004b6f00004152415a5f629afd508f00102a06b6c703002b06e05fe0fe2066ee078a6f01004b6f00004152415a5f629afd508f00102a06cbb503002b06d067e0fe2066f7038a6f01004b6f00004152415a5f629afd508f00102a06c2b903002b06c86be0fe2066f7038a6f01004b6f00004152415a5f629afd508f00102a0666c203002b06c06fe0fe2066f7038a6f01004b6f00004152415a5f629afd508f00104056e0fe4a07ee574a07ef574a07de5f4a07df5f4a07ce674a07cf674a07c76b4a07bf6f7f0002068effb2058107328b4056e0fe8a5f8f1f0b06b0ffba05800752000b06afffba058007e0000b06aeffba05800736010b06adffba0580077c010b06acffba058007f6010b06abffba05800708020b06aaffba058007fe018107e07802624a67a82081ffe6cc8107d28a4a5faa20aa678d1faa6f8f1f8a77911f4a6fac204a77ad20c86a0e695a62f7350c06f6ffcf350d70cc71207eb723ef71eb2d2a7e911f2a860050cd810d700c71ce760100ea0d8f8f0100af970100c8921289708f0000427a42825e62daf5950d8f8f0100508f0000417a41825f629afdea8fc373418ad18effffaa05018a6a8fc2734a07ab200632bf076aff018a4a8fab200632bf075eff4a5faa20aa678d1faa6f8f1f8a77911f4a6fac204a77ad20c86a0e696762baedaa67911f6062f2e50c06e4ffcfe50d70cc71207ed023ef71ebdd0c3606002a7eae202a860050cd81908f01004f8f0000417a41825f629afd4a07ab20bf07fefe4a5faa204a07ab20ea67c1734a67ad2088624a67ac2002624a67ae20ea67c3734a67b02088624a67af20206623004a67b1202066b7004a67b2208a67c5734a67b320aa67c5734a67b4200d32bf07aefe4a5faa204a07ab20ea673f0e4a67ad2088624a67ac20ea67ed184a67af2088624a67ae20ea67030e4a67b12088624a67b020ea67a9104a67b32088624a67b220ea670b0e4a67b52088624a67b420ea6759104a67b72088624a67b620aa6705194a67b820aa6723194a67b920aa67690f4a67ba208a67af104a67bb2020361400bf072afe4a5faa20bfffc0fc4056e0fe01626a67c2734a07ab200432bf070efe4a5faa20017aaa678d1f0c06f6fffa2d8a67911f0c065bffaa2daa978f1f6192b2056292ca25027aea673f0e6062fa1dea67030e6062ba1d0b98bfffe6fb4056e0fe037aaa5f911fc85a8a67931f0c59c85aaa67931f0c59c85a8a67951f0c59ed59da051306aaffb20d007a4a7fab20aa678f1f4a67ac200532bf0790fde00760012306f07fe0fe12e00dd82ad7c973508f0010bfff9073bfff2867bfff827060528a1d2606ff01000080ff640160529a153406004ae0fe2b0654415254745f01002036c07f013a80ff4c016052aa05b505bf07566920ce10002036fe0180ff30016052b2058007b0004086edff208eacff508f0010bfff08422b060040e0fe2a062437010020666c01ea6f01006b6f00004252425a5e629ffd508f00102b060040e0feebc760f90ac860cada3520ce20002a0600c00000005a406601004086edff208eacff2a6f0100cd59508f00104452ec519afd0b060010ea1d61e2ba1d2a0600c000002b060050e0fe2066b7238a6f01008b770100ed71ea0d508f00104152415aca76ff000e0604ffaa0544525f62faed00cabfff886f6052fa3560caba2561e29a253406004ae0fe2b064c535654745f010074d7050074df09002b58745f0d003a58745f11003b58745f15002036807f063a80ff3e006052d20520ce3000bf07b4ff3406004ae0fe2b06444f4e45745f010074cf05003958745f09002036c47f033a80ff0e00bf071e68005a013aa505015a1fc03406004ce0fe745f01002b06004ae0fe745f050074370900743f0c00015a745f1100740715001430bfff282e40be20004086edff208eacff508f0010345715006152fa05bfffe62e5fbabaf52056f00018f87f001fc03406004ce0fe1f5a745f0100745f0500745f0900745f0d00405edefe745f1100205e5000745f14001430bfff92d16052d20520ce3f008007b80040b6c1ff405e0004765f0101f65f0102cb060004eaf520ce400000321f421f4a80ffb6008a4d20ce500006321f421f4a80ffa6008a4520ce600001320642024a80ff96008a3d61e2da3520ce700035060050e0fe80b600c020eeb7232b06004ae0fe2066fc00206eff0060ead205956f010041aa5fea4b6f0000415a5f62caf52b06004ae0fe20663f002076c0ff2b6f0100ad71445a5f62bafd6b77010002321640014a80ff3200ea0536b6000160eaead500ca405ea1ffeb6785006062a205850540b6c1ff2b0600040004765f0101195018f87f001fb8743701002b06004ae0fe745f050074470900744f0c000b5a745f11001430bfff3ed2405e8000745f19004086edff208eacff508f0010345711006152aa0d345f19005f5a745f190082d5bfff3ee6e5edcac9605217f87f00"],[82072,"82ffe425","bfff68ef"],[82196,"e5110730c1cd","bf072cf00000"],[101970,"b6c70300","e05fe0fe"],[105762,"16980300","0050e0fe"],[105784,"04a00300","f057e0fe"],[105808,"16980300","0050e0fe"],[138960,"c2b90300","c86be0fe"],[138980,"cbb50300","d067e0fe"],[142358,"66c20300","c06fe0fe"],[174998,"02068effea070512","be07d08600000000"]];
+const T=[
+ {id:'fuel1',name:'น้ำมัน A',flash:0x39816,off:0x0000,w:2,k:.001,dp:3,unit:'mm³/st',lo:.5,hi:1.6},
+ {id:'fuel2',name:'น้ำมัน B',flash:0x3a004,off:0x07f0,w:2,k:.001,dp:3,unit:'mm³/st',lo:.5,hi:1.6},
+ {id:'fuel3',name:'น้ำมันรอง',flash:0x3c7b6,off:0x0fe0,w:2,k:.001,dp:3,unit:'mm³/st',lo:.5,hi:1.6},
+ {id:'ign1',name:'ไฟ 1',flash:0x3b5cb,off:0x17d0,w:1,k:.2,dp:1,unit:'°',span:50},
+ {id:'ign2',name:'ไฟ 2',flash:0x3b9c2,off:0x1bc8,w:1,k:.2,dp:1,unit:'°',span:50},
+ {id:'afr',name:'แลมบ์ดา',flash:0x3c266,off:0x1fc0,w:1,k:.0078125,dp:3,unit:'λ',lo:.75,hi:1.15}];
+const u16=(b,a)=>b[a]|b[a+1]<<8;
+const sum32=b=>{const d=new DataView(b.buffer,b.byteOffset,b.length);let s=0;for(let i=0;i<b.length;i+=4)s=(s+d.getUint32(i,true))>>>0;return s};
+const readTable=(b,t,base=t.flash)=>{const o=new Uint16Array(CELLS);for(let i=0;i<CELLS;i++)o[i]=t.w===2?u16(b,base+2*i):b[base+i];return o};
+// Allowed raw range for a cell, relative to the factory value (protects the engine from typos)
+const limits=(t,f)=>{let lo,hi;if(t.span){lo=f-t.span;hi=f+t.span}else if(t.id==='afr'){lo=128*t.lo;hi=128*t.hi}else{lo=f*t.lo;hi=f*t.hi}return[Math.max(0,Math.ceil(lo)),Math.min(t.w===2?65535:255,Math.floor(hi))]};
+const clamp=(t,f,v)=>{const[l,h]=limits(t,f);return Math.min(h,Math.max(l,Math.round(v)))};
+async function sha(b){const h=await crypto.subtle.digest('SHA-256',b);return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+// kind: 'orig' untouched map layout, 'live' has our patch
+function identify(b){if(b.length!==0x40000)return null;const same=(live)=>PATCH.every(([a,o,n])=>{const h=live?n:o;for(let i=0;i<h.length/2;i++)if(b[a+i]!==parseInt(h.substr(2*i,2),16))return false;return true});if(sum32(b)!==0)return null;return same(true)?'live':same(false)?'orig':null}
+function makeBin(src,tables,live){const b=Uint8Array.from(src);if(!identify(b))throw new Error('ไฟล์นี้ไม่ใช่ K2SF-T01 หรือ checksum ไม่ถูกต้อง');
+ for(const[a,o,n]of PATCH){const h=live?n:o;for(let i=0;i<h.length/2;i++)b[a+i]=parseInt(h.substr(2*i,2),16)}
+ if(tables)for(const t of T){const v=tables[t.id];if(v)for(let i=0;i<CELLS;i++){if(t.w===2){b[t.flash+2*i]=v[i]&255;b[t.flash+2*i+1]=v[i]>>8}else b[t.flash+i]=v[i]}}
+ const d=new DataView(b.buffer);d.setUint32(CSUM,0xffffffff,true);d.setUint32(CSUM,(0xffffffff-sum32(b))>>>0,true);
+ if(sum32(b)!==0)throw new Error('checksum');return b}
+// same hash as the firmware: tables at their RAM offsets, padding zero
+const hash=tb=>{const b=new Uint8Array(END);for(const t of T)for(let i=0;i<CELLS;i++){const v=tb[t.id][i];if(t.w===2){b[t.off+2*i]=v&255;b[t.off+2*i+1]=v>>8}else b[t.off+i]=v}let h=5381;for(const x of b)h=(Math.imul(h,33)+x)>>>0;return h};
+const REFUSE={1:'กล่องไม่รู้จักคำสั่งนี้',2:'เครื่องยนต์ยังหมุนอยู่ ต้องดับเครื่อง กุญแจ ON ก่อน',3:'ค่าในกล่องไม่ตรงกับในคอม'};
+const resultText=c=>{const x='0x'+c.toString(16);if(c===0xff)return'กล่องยังไม่มีบันทึกผลการเซฟ';if(c===0xfe)return'การเซฟครั้งก่อนไม่จบ (ไฟขาดกลางทาง)';const s=c&0xf0;if(c===0x43)return'กล่องนี้ไม่ยอมเปิดโหมดเขียนแฟลช ('+x+') เซฟในกล่องไม่ได้ ให้ใช้ไฟล์ .bin แฟลชแทน';if((c&15)===5)return'แฟลชส่วนนี้ถูกล็อกไว้ ('+x+') เซฟในกล่องไม่ได้ ให้ใช้ไฟล์ .bin แฟลชแทน';return'เขียนไม่สำเร็จ รหัส '+x+({0x10:' (ลบเครื่องหมาย)',0x30:' (เตรียมเขียน)',0x40:' (เตรียมเขียน)',0x50:' (ปลดล็อก)',0x60:' (ลบ)',0x70:' (เขียน)',0x20:' (อ่านทวน)'}[s]||'')+' กล่องใช้แมพจากไฟล์ที่แฟลชแทน'};
+const frame=(...a)=>{const f=[a[0],a.length+2,...a.slice(1)];f.push(-f.reduce((x,y)=>x+y,0)&255);return f};
+const hex=a=>[...a].map(x=>x.toString(16).padStart(2,'0')).join(' ');
+// link = {send(bytes), wake(), recv(timeoutMs)->byte|null, flush()}
+class Ecu{
+ constructor(link,log=()=>{}){this.l=link;this.log=log;this.busy=Promise.resolve();this.errors=0}
+ lock(fn){const p=this.busy.then(fn,fn);this.busy=p.catch(()=>{});return p}
+ async one(f,ms){this.l.flush();await this.l.send(f);const buf=[];const end=Date.now()+ms;
+  while(Date.now()<end){const c=await this.l.recv(Math.max(1,end-Date.now()));if(c===null)break;buf.push(c);
+   // drop K-line echo of our own frame
+   if(buf.length>=f.length&&f.every((x,i)=>buf[i]===x))buf.splice(0,f.length);
+   else if(buf.length<=f.length&&buf.every((x,i)=>x===f[i]))continue;
+   while(buf.length>=2&&(!(buf[0]===2||buf[0]===0x0e)||buf[1]<4||buf[1]>38))buf.shift();
+   if(buf.length>=2&&buf.length>=buf[1]){const r=buf.slice(0,buf[1]);if((r.reduce((a,b)=>a+b,0)&255)===0)return r;buf.shift()}}
+  return null}
+ async req(f,check,tries=3,ms=250){return this.lock(async()=>{for(let i=0;i<tries;i++){const r=await this.one(f,ms);if(r&&check(r))return r;this.errors++;this.log('ไม่ตอบ/ผิด: '+hex(f)+(r?' → '+hex(r):''))}throw new Error('กล่องไม่ตอบ')})}
+ async connect(){let ok=false;const rx0=this.l.rx;for(let i=0;i<4&&!ok;i++){await this.l.wake();const r=await this.lock(()=>this.one([0xfe,4,0x72,0x8c],300));ok=!!r&&r[0]===0x0e&&r[2]===0x72}
+  if(!ok)throw new Error(this.l.rx===undefined?'ปลุกกล่องไม่สำเร็จ ตรวจสาย K-Line / กุญแจ ON':this.l.rx===rx0?'เปิดพอร์ตได้ แต่ไม่มีสัญญาณกลับมาเลย สายนี้อาจไม่ใช่สาย K-Line หรือยังไม่มีไฟ 12V ที่ปลั๊ก':'สายทำงาน (ได้ยินสัญญาณตัวเอง) แต่กล่องไม่ตอบ ตรวจสาย K ที่ปลั๊ก กราวด์ และกุญแจ ON');
+  await this.req(frame(0x72,0,0xf0),r=>r[2]===0);
+  let r;try{r=await this.req(frame(0x72,0x52),r=>r[2]===0x52&&(r.length===12||r.length===14))}catch(e){throw new Error('สายใช้ได้ กล่องตอบแล้ว แต่ยังไม่ได้แฟลชไฟล์ LIVETUNE')}
+  if(r[4]!==0x4c||r[5]!==0x54||r[6]!==2||r.length!==14||(r[9]<<8|r[10])!==END)throw new Error('เฟิร์มแวร์ LIVETUNE ในกล่องเป็นคนละเวอร์ชัน ให้แฟลชไฟล์ LIVETUNE ล่าสุดก่อน');return{writes:r[7]<<8|r[8],source:r[11],result:r[12]}}
+ async read(off,n){const r=await this.req(frame(0x72,0x51,off>>8,off&255,n),r=>r[2]===0x51&&r.length===7+n&&r[3]===0&&(r[4]<<8|r[5])===off);return r.slice(6,6+n)}
+ async readTable(t,prog=()=>{}){const len=CELLS*t.w,b=new Uint8Array(len);for(let a=0;a<len;a+=28){const n=Math.min(28,len-a);b.set(await this.read(t.off+a,n),a);prog(a/len)}return readTable(b,t,0)}
+ // write then read back; throws unless the ECU really holds the value
+ async write(off,d){for(let i=0;i<3;i++){await this.req(frame(0x72,0x50,off>>8,off&255,...d),r=>r[2]===0x50&&r[3]===0&&(r[4]<<8|r[5])===off);const v=await this.read(off,d.length);if(v.every((x,i)=>x===d[i]))return}throw new Error('เขียนแล้วอ่านกลับไม่ตรง')}
+ async writeCells(t,cells){ // Map idx->raw ; merges neighbours into one frame
+  const ix=[...cells.keys()].sort((a,b)=>a-b),max=t.w===2?5:10;for(let i=0;i<ix.length;){let j=i+1;while(j<ix.length&&ix[j]===ix[j-1]+1&&j-i<max)j++;const d=[];for(let k=i;k<j;k++){const v=cells.get(ix[k]);d.push(v&255);if(t.w===2)d.push(v>>8)}await this.write(t.off+ix[i]*t.w,d);i=j}}
+ async live(){const r=await this.req(frame(0x72,0x53),r=>r[2]===0x53&&r.length===21,2);const w=i=>r[i]<<8|r[i+1];return{rpm:w(4),tps:w(6),rpmF:w(8),tpsF:w(10),fuel:w(12),fuel2:w(14),ign:r[16],lam:r[17],fault:r[18],dual:r[19]}}
+ async revert(){await this.req(frame(0x72,0x54),r=>r[2]===0x54&&r[3]===0)}
+ // op 1: store the maps now in ECU RAM permanently. op 2: erase the stored maps. tables = what the PC believes is in the ECU.
+ // The ECU restarts by itself; success is only reported after reconnecting and checking what it started with.
+ async commit(op,tables,prog=()=>{}){const h=hash(tables),f=c=>frame(0x72,c,op,0xa5,h>>>24,h>>>16&255,h>>>8&255,h&255);
+  const c=await this.req(f(0x55),r=>r[2]===0x55&&r.length===6);if(c[3])throw Object.assign(new Error(REFUSE[c[3]]||'กล่องไม่รับคำสั่ง'),{refused:c[3]});
+  prog('กำลังเขียนลงกล่อง ห้ามปิดกุญแจ');const r=await this.lock(()=>this.one(f(0x56),400));if(r&&r[2]===0x56)throw Object.assign(new Error(REFUSE[r[3]]||'กล่องไม่รับคำสั่ง'),{refused:r[3]});
+  let i,err;for(let n=0;n<3&&!i;n++){prog('กล่องกำลังเริ่มใหม่ รอตรวจผล ห้ามปิดกุญแจ');try{i=await this.connect()}catch(e){err=e}}
+  if(!i)throw new Error('ส่งคำสั่งแล้วแต่ต่อกล่องกลับไม่ได้ ปิดกุญแจ 10 วินาที เปิดใหม่ แล้วต่ออีกครั้งเพื่อดูผล ('+err.message+')');
+  if(i.writes!==0)throw new Error('กล่องไม่ได้รับคำสั่ง ค่าเดิมยังอยู่ครบ ลองใหม่อีกครั้ง');
+  if(i.result!==0)throw Object.assign(new Error(resultText(i.result)),{info:i});
+  if(op===1){if(i.source!==1)throw Object.assign(new Error('กล่องเริ่มใหม่แล้วแต่ไม่ได้ใช้ค่าที่เซฟ'),{info:i});const v=await this.req(f(0x55),r=>r[2]===0x55&&r.length===6);if(v[3])throw Object.assign(new Error('ค่าในกล่องหลังเซฟไม่ตรงกับในคอม'),{info:i})}
+  else if(i.source!==0)throw Object.assign(new Error('ยังล้างค่าที่เซฟไม่สำเร็จ'),{info:i});
+  return i}
+}
+return{ROWS,COLS,CELLS,END,T,RPM_AX,TPS_AX,SHA,PATCH,u16,sum32,readTable,limits,clamp,sha,identify,makeBin,frame,hex,hash,resultText,Ecu}})();
+/* ================= จูนเรียลไทม์ (Standalone) =================
+   Only for a Click 160 K2SF-T01 box that was flashed once with its Standalone file (made here from the user's own .bin).
+   That file keeps the six maps in the box's RAM and answers the frames 72 .. 50-56. The gauge carries the frames
+   (POST /api/live, src/ecu/ecu_link.cpp). The normal editor is used as it is: whatever differs between BIN and RT.ecu
+   (= what the box holds, always read back) is sent by RT.loop(). Base protocol: LT above. */
+class RtEcu extends LT.Ecu{
+ constructor(){super({});this.s=null;this.on=false;}
+ // up to 8 frames in one request → [answer bytes | null]. once: never repeated by the browser link (save command)
+ async frames(list,once){
+  const u='/api/live',o={method:'POST',body:new URLSearchParams({f:list.map(f=>f.map(x=>x.toString(16).padStart(2,'0')).join('')).join('.')})};
+  const r=await gFetch(u,o,9000,!!once);let j={};try{j=await r.json();}catch(e){}
+  if(!j.ok)throw Object.assign(new Error(j.msg==='busy'?'เกจกำลังทำงานอื่นอยู่':r.status===404?'เกจต้องอัปเดตเฟิร์มแวร์ก่อน':'เกจไม่รับคำสั่ง'),{busy:j.msg==='busy'});
+  this.on=!!j.on;if(j.on)this.now=j.s;
+  return j.r.map((h,i)=>{const b=(h.match(/../g)||[]).map(x=>parseInt(x,16));
+   return b.length>3&&b[1]===b.length&&(b.reduce((a,c)=>a+c,0)&255)===0&&b[2]===list[i][2]?b:null;});
+ }
+ async one(f){const save=f[2]===0x56;try{return(await this.frames([f],save))[0];}catch(e){if(save||!e.busy)return null;await rtWait(400);return null;}}
+ info(r){if(!r||r.length!==14)return null;
+  if(r[4]!==0x4c||r[5]!==0x54||r[6]!==2||(r[9]<<8|r[10])!==LT.END)throw new Error('ไฟล์ Standalone ในกล่องเป็นคนละรุ่นกับแอป — ทำข้อ 2 อีกครั้ง');
+  return{writes:r[7]<<8|r[8],source:r[11],result:r[12]};}
+ // first: give up soon with a clear reason; otherwise wait for the box to come back (it restarts after a save)
+ async connect(first){const end=Date.now()+(first?9000:40000);let silent=0,net=0;
+  for(;;){let r=null;
+   try{r=(await this.frames([RT_INFO]))[0];net=0;}catch(e){if(!e.busy&&!LINK&&first)throw e;if(/อัปเดต/.test(e.message))throw e;net++;}
+   const i=this.info(r);if(i){this.s=this.now;return i;}
+   if(!net&&this.on&&++silent>=3&&first)throw new Error('กล่องตอบแล้ว แต่ยังไม่ใช่ไฟล์ Standalone — ทำข้อ 2 ก่อน');
+   if(Date.now()>end)throw new Error(!LINK?'Wi-Fi ของเกจหลุด':'เกจยังไม่เจอกล่อง — เปิดกุญแจรถค้างไว้แล้วลองใหม่');
+   await rtWait(500);}
+ }
+ // the whole map area, 8 pieces per request
+ async readAll(prog){const out=new Uint8Array(LT.END),todo=[];for(let a=0;a<LT.END;a+=28)todo.push(a);const all=todo.length;let bad=0;
+  while(todo.length){const at=todo.splice(0,8);let r=[];try{r=await this.frames(at.map(a=>LT.frame(0x72,0x51,a>>8,a&255,Math.min(28,LT.END-a))));}catch(e){if(!e.busy&&!LINK)throw e;}
+   let miss=false;at.forEach((a,i)=>{const b=r[i],n=Math.min(28,LT.END-a);if(b&&b.length===7+n&&b[3]===0&&(b[4]<<8|b[5])===a)out.set(b.slice(6,6+n),a);else{todo.unshift(a);miss=true;}});
+   if(miss){if(++bad>25)throw new Error('อ่านค่าจากกล่องไม่ครบ — ตรวจสาย K-Line แล้วลองใหม่');await rtWait(200);}else bad=0;
+   if(prog)prog(Math.round((all-todo.length)*100/all));}
+  return Object.fromEntries(LT.T.map(t=>[t.id,LT.readTable(out,t,t.off)]));}
+}
+const rtWait=ms=>new Promise(r=>setTimeout(r,ms)),RT_INFO=LT.frame(0x72,0x52),RT_LIVE=LT.frame(0x72,0x53),RT_ECM='01046D0D01';
+const rtTables=b=>Object.fromEntries(LT.T.map(t=>[t.id,LT.readTable(b,t)]));
+var RT={on:false,run:0,st:'set',ecu:null,box:null,w:-1,live:null,keep:null,busy:false,sent:0,
+ kind(b){if(!b||b.length!==0x40000)return null;const same=k=>LT.PATCH.every(p=>{for(let i=0;i<p[k].length/2;i++)if(b[p[0]+i]!==parseInt(p[k].substr(2*i,2),16))return false;return true;});return same(2)?'live':same(1)?'orig':null;},
+ xdf(){const ax=(id,u,a,n,eq,d)=>`<XDFAXIS id="${id}"><EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="${a}" mmedelementsizebits="16" mmedrowcount="${n}"/><units>${u}</units><indexcount>${n}</indexcount><decimalpl>${d}</decimalpl><embedinfo type="1"/><MATH equation="${eq}"/></XDFAXIS>`;
+  const nm={fuel1:'น้ำมัน A',fuel2:'น้ำมัน B',fuel3:'น้ำมันรอง',ign1:'องศาไฟ 1',ign2:'องศาไฟ 2',afr:'แลมบ์ดา (เป้าหมาย)'},u={fuel1:'mm³/st',fuel2:'mm³/st',fuel3:'mm³/st',ign1:'°',ign2:'°',afr:'λ'};
+  return parseXdf('<XDFFORMAT version="1.60"><XDFHEADER><CATEGORY index="0x0" name="จูนเรียลไทม์"/></XDFHEADER>'+LT.T.map((t,i)=>`<XDFTABLE uniqueid="${i+1}"><title>${nm[t.id]}</title><CATEGORYMEM index="0" category="1"/>`+
+   ax('x','%',LT.TPS_AX,29,'X*0.0976',1)+ax('y','RPM',LT.RPM_AX,35,'X',0)+`<XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="${t.flash}" mmedelementsizebits="${t.w*8}" mmedrowcount="35" mmedcolcount="29"/><units>${u[t.id]}</units><decimalpl>${t.dp}</decimalpl><MATH equation="X*${t.k}"/></XDFAXIS></XDFTABLE>`).join('')+'</XDFFORMAT>');},
+ enter(){if(RT.on)return;RT.on=true;RT.keep={X,cur};X=RT.xdf();items=[...X.tables];cur=X.tables[0];undoS=[];redoS=[];RT.st='set';RT.msg('');RT.show();clearInterval(RT.tm);RT.tm=setInterval(RT.look,4000);RT.look();},
+ // waiting for the key: ask the gauge which box it sees
+ look(){if(RT.on&&RT.st==='set'&&LINK&&tab==='tune'&&!FL.job)getJ('/cfg').then(c=>{cfg={...cfg,...c};if(RT.on&&RT.st==='set')RT.show();}).catch(()=>{});},
+ leave(){if(!RT.on)return true;if(RT.busy){tMsg('กำลังเขียนลงกล่อง รอให้เสร็จก่อน','warn');return false;}
+  RT.stop();clearInterval(RT.tm);RT.on=false;const k=RT.keep;RT.keep=null;X=k.X;items=X?[...X.tables,...X.consts,...X.flags]:[];cur=items.includes(k.cur)?k.cur:null;undoS=[];redoS=[];RT.show();ready();return true;},
+ stop(){RT.run++;RT.st='set';RT.ecu=null;RT.box=null;RT.live=null;RT.show();},
+ msg(t,c){say('#rtMsg',t||'',c);},
+ // ---- what is on the screen
+ show(){const s=$('#tune'),set=RT.on&&RT.st!=='go';s.classList.toggle('rt',RT.on);s.classList.toggle('rtset',set);
+  $$('#rtSeg button').forEach(b=>{const on=(b.dataset.m==='rt')===RT.on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  $('#rtSet').classList.toggle('hide',!set);$('#rtBar').classList.toggle('hide',!RT.on||set);
+  if(!RT.on)return;
+  if(set){const k=RT.kind(BIN),ecm=LINK&&cfg.ecm||'';
+   $('#rtF').textContent=!BIN?'เปิดไฟล์ .bin ที่อ่านจากกล่องคันนี้':k?binName+(k==='live'?' · เป็นไฟล์ Standalone แล้ว ✓':' · ใช้ได้ ✓'):binName+' · ไม่ใช่ไฟล์ Click 160 K2SF-T01 ใช้โหมดนี้ไม่ได้';
+   $('#rtF').className=!BIN?'':k?'ok':'err';$('#rtMake').disabled=!k||RT.st!=='set';$('#rtGo').disabled=!k||RT.st!=='set';
+   $('#rtMake').textContent=k==='live'?'อัดไฟล์นี้ลงกล่อง':'สร้างไฟล์ Standalone';
+   $('#rtL').textContent=!LINK?'ยังไม่ได้ต่อเกจ':!cfg.lt?'เกจต้องอัปเดตเฟิร์มแวร์ก่อนถึงใช้โหมดนี้ได้':ecm&&ecm!==RT_ECM?'กล่องนี้คือ '+ecm+' ไม่ใช่ K2SF-T01':ecm?'เจอกล่อง K2SF-T01 แล้ว ✓':'ต่อเกจแล้ว — เปิดกุญแจรถ';
+   $('#rtL').className=LINK&&cfg.lt&&ecm===RT_ECM?'ok':'';$('#rtAsk').classList.toggle('hide',RT.st!=='ask');$('#rtGo').textContent=RT.st==='join'?'กำลังต่อกล่อง…':'เริ่มจูนเรียลไทม์';}
+  else{tuneShow();RT.bar();}
+ },
+ bar(){const v=RT.live,f=(x,d)=>v?x.toFixed(d):'--';
+  setTxt('#rtR',v?String(v.rpm):'--');setTxt('#rtT',f(v&&v.tps*.0976,1));setTxt('#rtQ',f(v&&v.fuel/1000,3));setTxt('#rtI',f(v&&v.ign*.2,1));setTxt('#rtA',L.link==='o'&&L.afr!=null?L.afr.toFixed(1):'--');
+  ['#rtSave','#rtRev','#rtEr','#rtStop'].forEach(i=>$(i).disabled=RT.busy);},
+ state(t,c){setTxt('#rtS',t);$('#rtS').className=c||'';},
+ // ---- one-time file
+ async make(){const k=RT.kind(BIN);if(!k)return;
+  if(LINK&&cfg.ecm&&cfg.ecm!==RT_ECM){RT.msg('กล่องที่ต่ออยู่ ('+cfg.ecm+') ไม่ใช่ K2SF-T01 — ห้ามอัดไฟล์นี้','err');return;}
+  if(k==='live'&&!dirty&&binSd){flOpen(binSd,'app',BIN.slice());return;}
+  if(!confirm('สร้างไฟล์ Standalone จาก '+binName+'\n\n• เก็บไฟล์เดิมของกล่องไว้ให้ดี ใช้กู้กล่องได้\n• ใช้กับ Click 160 K2SF-T01 เท่านั้น\n• ไฟล์เดิมในแอปไม่ถูกแก้'))return;
+  try{const src=BIN.slice();shChecksum(src);const d=LT.makeBin(src,null,true);await loadBins();
+   let n='';for(let i=1;i<10&&!n;i++)if(!sdBins.some(x=>x.n==='STD160_'+i+'.BIN'))n='STD160_'+i+'.BIN';if(!n)throw new Error('ไฟล์ STD160 ในแอปเต็ม — ลบไฟล์เก่าก่อน');
+   const j=await fsPut('/MAPS',n,new Blob([d]));if(!j.ok)throw new Error('เก็บไฟล์ในมือถือไม่สำเร็จ');
+   useBin(d.buffer,n,true);store('appBin',n);loadBins();RT.msg('สร้าง '+n+' แล้ว ✓ ต่อไปอัดลงกล่อง 1 ครั้ง','ok');RT.show();flOpen(n,'app',BIN.slice());
+  }catch(e){RT.msg(e.message,'err');}},
+ // ---- connect
+ async start(){if(RT.st!=='set'||!RT.kind(BIN))return;
+  if(!LINK){RT.msg('ต่อ Wi-Fi ของเกจก่อน','err');linkTry();return;}
+  const id=++RT.run,gone=()=>RT.run!==id;RT.st='join';RT.msg('กำลังต่อกล่อง…');RT.show();const e=new RtEcu();
+  try{const c=await getJ('/cfg');cfg={...cfg,...c};if(!cfg.lt)throw new Error('เกจต้องอัปเดตเฟิร์มแวร์ก่อน (ตอนนี้ '+(cfg.fw||'-')+')');
+   if(cfg.ecm&&cfg.ecm!==RT_ECM)throw new Error('กล่องที่ต่ออยู่ ('+cfg.ecm+') ไม่ใช่ K2SF-T01');
+   const i=await e.connect(true);if(gone())return;
+   const mine=rtTables(BIN),box=await RT.fetch(e,mine,p=>{if(!gone())RT.msg('กำลังอ่านค่าจากกล่อง '+p+'%');});if(gone())return;
+   RT.ecu=e;RT.box=box;RT.w=i.writes;const n=RT.diff(mine,box);
+   if(n){RT.st='ask';RT.msg('');$('#rtAskT').textContent='ค่าในกล่องไม่เหมือนไฟล์ที่เปิดอยู่ '+n+' ช่อง จะเริ่มจากค่าไหน?';RT.show();return;}
+   RT.go(i);
+  }catch(x){if(gone())return;RT.st='set';RT.msg(x.message,'err');RT.show();}},
+ // the maps of the box: a stopped engine answers "same as mine" with one frame, otherwise everything is read
+ async fetch(e,mine,prog){const h=LT.hash(mine),r=await e.one(LT.frame(0x72,0x55,1,0xa5,h>>>24,h>>>16&255,h>>>8&255,h&255));
+  if(r&&r.length===6&&r[3]===0)return Object.fromEntries(LT.T.map(t=>[t.id,mine[t.id].slice()]));return e.readAll(prog);},
+ diff(a,b){let n=0;for(const t of LT.T)for(let i=0;i<LT.CELLS;i++)if(a[t.id][i]!==b[t.id][i])n++;return n;},
+ // box values into the open file, as one undo step
+ adopt(box){const g=X.tables.map(t=>snap(t));for(const t of LT.T)for(let i=0;i<LT.CELLS;i++){const v=box[t.id][i];if(t.w===2)DV.setUint16(t.flash+2*i,v,true);else BIN[t.flash+i]=v;}
+  if(!g.every(same))pushU({group:g});if(cur&&cur.kind==='t')drawTable();updChg();listTables();},
+ go(i){RT.st='go';RT.sent=0;RT.msg('');RT.show();openItem(cur||X.tables[0]);
+  if(i&&i.result===0xfe&&i.source!==1)tMsg('การเซฟครั้งก่อนไม่จบ กล่องใช้ค่าจากไฟล์ที่อัด — กดเซฟลงกล่องอีกครั้ง','warn');else tMsg('ต่อแล้ว ✓ แก้ช่องไหน ส่งเข้ากล่องทันที','ok');
+  RT.loop(++RT.run);},
+ // ---- changed cells → frames. Out of range (against the file as it was opened) is pulled back to the limit
+ jobs(max){const J=[];let n=0,cut=0;if(g3D&&g3D.edit)return{J,n,cut};
+  for(const t of LT.T){const b=RT.box[t.id],o=t.w===2?i=>LT.u16(ORIG,t.flash+2*i):i=>ORIG[t.flash+i],g=t.w===2?i=>LT.u16(BIN,t.flash+2*i):i=>BIN[t.flash+i],m=t.w===2?5:10;
+   for(let i=0;i<LT.CELLS;i++){let v=g(i);if(v===b[i])continue;
+    const c=LT.clamp(t,o(i),v);if(c!==v){cut++;if(t.w===2)DV.setUint16(t.flash+2*i,c,true);else BIN[t.flash+i]=c;if(c===b[i])continue;v=c;}
+    n++;const q=J[J.length-1];if(q&&q.t===t&&q.i+q.v.length===i&&q.v.length<m)q.v.push(v);else if(J.length<max)J.push({t,i,v:[v]});}}
+  return{J,n,cut};},
+ async send(J){const F=[];for(const q of J){const a=q.t.off+q.i*q.t.w,d=q.v.flatMap(v=>q.t.w===2?[v&255,v>>8]:[v]);q.a=a;q.d=d;for(let i=0;i<q.v.length;i++)RT.box[q.t.id][q.i+i]=65535;   // unknown until it is read back
+   F.push(LT.frame(0x72,0x50,a>>8,a&255,...d),LT.frame(0x72,0x51,a>>8,a&255,d.length));}
+  const r=await RT.ecu.frames([...F,RT_INFO,RT_LIVE]);let ok=0;
+  J.forEach((q,k)=>{const b=r[2*k+1];if(b&&b[3]===0&&(b[4]<<8|b[5])===q.a&&b.length===7+q.d.length){q.v.forEach((_,i)=>RT.box[q.t.id][q.i+i]=q.t.w===2?b[6+2*i]|b[7+2*i]<<8:b[6+i]);if(q.d.every((x,i)=>x===b[6+i]))ok+=q.v.length;}});
+  RT.sent+=ok;return{info:r[F.length],live:r[F.length+1],ok};},
+ async loop(id){const gone=()=>RT.run!==id;let miss=0;
+  while(!gone()){
+   try{if(FL.job){RT.stop();RT.msg('หยุดจูนเรียลไทม์ เพราะกำลังอัดไฟล์');return;}
+    const q=RT.jobs(3);if(q.cut){if(cur&&cur.kind==='t')drawTable();updChg();tMsg(q.cut+' ช่องเกินช่วงปลอดภัย ปรับให้อยู่ที่ขอบแล้ว (น้ำมัน 50–160% · ไฟ ±10° · λ 0.75–1.15)','warn');}
+    const r=await RT.send(q.J);if(gone())return;
+    if(!r.live||!r.info||RT.ecu.now!==RT.ecu.s)throw new Error('link');
+    const i=RT.ecu.info(r.info);if(!i)throw new Error('link');RT.w=i.writes;miss=0;
+    const b=r.live,w=k=>b[k]<<8|b[k+1];if(b.length===21)RT.live={rpm:w(4),tps:w(6),rpmF:w(8),tpsF:w(10),fuel:w(12),ign:b[16],lam:b[17],at:performance.now()};
+    const left=q.n-r.ok;RT.state(left>0?'กำลังส่งเข้ากล่อง เหลือ '+left+' ช่อง':RT.sent?'ตรงกับกล่อง ✓ ส่งแล้ว '+RT.sent+' ช่อง':'ตรงกับกล่อง ✓',left>0?'warn':'ok');RT.bar();markLive();
+    await rtWait(left>0?0:220);
+   }catch(e){if(gone())return;RT.live=null;RT.bar();markLive();
+    if(e.message!=='link'&&!LINK&&++miss>60){RT.stop();RT.msg('Wi-Fi ของเกจหลุด — ต่อเกจแล้วกดเริ่มใหม่ ค่าที่จูนยังอยู่ในแอป','err');return;}
+    RT.state(LINK?'กล่องหลุด กำลังต่อใหม่…':'Wi-Fi หลุด รอต่อใหม่…','err');
+    try{await rtWait(500);if(gone())return;await RT.back(gone);}catch(x){if(gone())return;if(/Standalone/.test(x.message)){RT.stop();RT.msg(x.message,'err');return;}}
+   }}},
+ // the box came back. Same RAM as before (write counter) = carry on; restarted = find out what it holds, the loop then sends the rest
+ async back(gone){if(!LINK)return;const old=RT.w,i=await RT.ecu.connect();if(gone())return;
+  if(!(old>0&&i.writes>=old&&i.writes-old<8)){const box=await RT.fetch(RT.ecu,RT.box,p=>{if(!gone())RT.state('กล่องเปิดใหม่ กำลังเทียบค่า '+p+'%','warn');});if(gone())return;RT.box=box;}
+  RT.w=i.writes;},
+ // ---- permanent save (op 1), erase the saved maps (op 2), back to the flashed maps (op 0)
+ async act(op){if(RT.busy||RT.st!=='go')return;
+  if(op&&L.link==='o'&&L.rpm>0){tMsg('ดับเครื่องก่อน แล้วเปิดกุญแจค้างไว้','err');return;}
+  if(!confirm(op===1?'เซฟค่าที่จูนลงกล่องถาวร?\n\n• ดับเครื่อง เปิดกุญแจค้างไว้\n• แบตเตอรี่ต้องเต็ม\n• ห้ามปิดกุญแจจนกว่าจะขึ้นว่าเสร็จ':op===2?'ล้างค่าที่เซฟไว้ในกล่อง?\n\nกล่องจะกลับไปใช้ค่าจากไฟล์ที่อัด\nดับเครื่อง เปิดกุญแจค้างไว้จนเสร็จ':'ทิ้งค่าที่จูนสด แล้วกลับไปใช้ค่าจากไฟล์ที่อัดไว้?\n(ค่าที่เซฟถาวรแล้วไม่หาย)'))return;
+  const id=++RT.run,P=t=>RT.state(t,'warn');RT.busy=true;RT.bar();let done='',bad='';
+  try{
+   if(op===1){for(let k=0,q;(q=RT.jobs(3)).n;){P('กำลังส่งค่าที่ค้าง เหลือ '+q.n+' ช่อง');const r=await RT.send(q.J);if(!r.ok&&++k>10)throw new Error('ส่งค่าที่ค้างอยู่ไม่ได้');}}
+   if(op===0){await RT.ecu.revert();}
+   else{let i;try{i=await RT.ecu.commit(op,RT.box,P);}catch(e){if(e.refused!==3)throw e;RT.box=await RT.ecu.readAll(p=>P('กำลังตรวจค่าในกล่อง '+p+'%'));if(op===1&&RT.diff(rtTables(BIN),RT.box))throw new Error('ค่าในกล่องยังไม่ตรงกับแอป รอให้ส่งครบก่อนแล้วกดใหม่');i=await RT.ecu.commit(op,RT.box,P);}
+    RT.w=i.writes;}
+   if(op!==1){RT.box=await RT.ecu.readAll(p=>P('กำลังอ่านค่าใหม่จากกล่อง '+p+'%'));RT.adopt(RT.box);}
+   done=op===1?'เซฟลงกล่องถาวรแล้ว ✓ ตรวจหลังกล่องเริ่มใหม่ ค่าตรงกัน':op===2?'ล้างค่าที่เซฟแล้ว ✓ กล่องใช้ค่าจากไฟล์ที่อัด':'กลับไปใช้ค่าจากไฟล์ที่อัดแล้ว ✓';
+  }catch(e){bad=(op===1?'เซฟไม่สำเร็จ: ':'ทำไม่สำเร็จ: ')+e.message;RT.ecu.s=null;}
+  RT.busy=false;if(bad)alert(bad+(op?'\n\nถ้าการเซฟไม่จบ ให้กดเซฟอีกครั้งหรือกดล้างที่เซฟให้สำเร็จก่อน ห้ามอัดไฟล์เดิมโรงงานกลับทั้งที่ยังค้าง เพราะกล่องอาจไม่ติด':''));else tMsg(done,'ok');
+  if(RT.on&&RT.run===id)RT.loop(++RT.run);}
+};
+$('#rtSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m==='rt')RT.enter();else RT.leave();};
+$('#rtOpen').onclick=()=>fileWin('bin');$('#rtMake').onclick=()=>RT.make();$('#rtGo').onclick=()=>RT.start();
+$('#rtBox').onclick=()=>{RT.adopt(RT.box);RT.go();};$('#rtMine').onclick=()=>RT.go();$('#rtNo').onclick=()=>{RT.stop();RT.msg('');};
+$('#rtSave').onclick=()=>RT.act(1);$('#rtRev').onclick=()=>RT.act(0);$('#rtEr').onclick=()=>RT.act(2);
+$('#rtStop').onclick=()=>{RT.stop();RT.msg('หยุดแล้ว ค่าที่ยังไม่ได้เซฟลงกล่องจะหายเมื่อปิดกุญแจ — กดบันทึกไฟล์เก็บไว้ในแอปได้','warn');};
 
 /* ================= เก็บ AFR: history table TPS (%) x RPM ================= */
 const AR=[800,1000,1100,1200,1300,1400,1500,1600,1800,2000,2250,2500,2750,3000,3250,3500,3700,4000,4250,4500,5000,5500,6000,7000,8000,9000,10000,11000,12000,13000,14000,15000];
@@ -5342,7 +5590,7 @@ function unlink(){
  rides.finish();captureStatus('รอ ECU');aSave();if(tab==='afr')aLive();
  sdOn=[];sdX=[];fwShow();linkShow();sdShowGo();showLive();sdShow();tMsg('หลุดจากเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง','warn');flLink();ecuGone();
 }
-function linkShow(){
+function linkShow(){if(RT&&RT.on&&RT.st==="set")RT.show();
  if(!LINK)syncBike(null);
  garageUpdate();
  if(tab==='set')fcOpen();
