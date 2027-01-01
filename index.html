@@ -582,6 +582,7 @@ body.cmode #newsTop,body.cmode #noLink{display:none!important}
 .fcg button.on{border-color:var(--red)}.fcg button.main{border-color:var(--warn)}
 .fcg button i{position:absolute;top:6px;left:6px;min-width:26px;height:26px;border-radius:13px;background:var(--red);color:#fff;font:800 15px/26px var(--num);font-style:normal;display:none;box-shadow:0 0 0 2px #0b0b10}
 .fcg button.on i{display:block}.fcg button.main i{background:var(--warn);color:#000}
+#engine{max-width:1400px;margin:auto}.launchGrid button[data-open=engine]{grid-column:1/-1}#engBox iframe{display:block;width:100%;height:70vh;border:0;background:transparent;color-scheme:dark}
 .fcbar{position:sticky;bottom:0;z-index:3;margin:12px -14px -14px;padding:8px 14px 10px;background:var(--card2);border-top:1px solid var(--line);border-radius:0 0 14px 14px}
 .fcbar .msg{margin:2px 0 0;min-height:0;font-size:13px;font-weight:500}
 @media(max-width:1049px){.fcbar{bottom:calc(61px + max(6px,env(safe-area-inset-bottom)))}}   /* above the dock */
@@ -1237,6 +1238,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <button data-open="graph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M5 15l5-6 4 3 7-8"/></svg><b>กราฟสด</b><small>เปรียบเทียบค่าสด</small></button>
 <button data-open="afr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 10h18M3 15h18M9 4v16M15 4v16"/></svg><b>เก็บ AFR</b><small>ตาราง RPM × TPS</small></button>
 <button data-open="dtc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20zM12 10v4m0 3v1"/></svg><b>รหัสเสีย</b><small>ตรวจและล้าง DTC</small></button>
+<button data-open="engine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v9H6zM6 6h12M12 9v7M12 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><b>จำลองเครื่องยนต์</b><small>คำนวณ CC และกำลังอัด 3 มิติ</small></button>
 </div>
 <h2>จูนและจัดการเกจ</h2><div class="launchGrid">
 <button data-open="tune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h5m4 0h9M8 4v4h4V4zM14 10v4h4v-4zM8 16v4h4v-4z"/></svg><b>ห้องจูน</b><small>แก้ไข BIN และ XDF</small></button>
@@ -1287,6 +1289,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 </details></section>
 
 <!-- ================= ECU FILE: everything about the ECU + flashing (the gauge tab shows live values only) ================= -->
+<section id="engine"><div class="workTitle"><div><small>ENGINE LAB</small><h1>ระบบจำลองเครื่องยนต์</h1></div><button data-open="home">← หน้าหลัก</button></div><div id="engBox"></div></section>
 <section id="ecu"><div class="workTitle"><div><small>ECU SERVICE</small><h1>อัดไฟล์และจัดการ ECU</h1></div><button data-open="home">← หน้าหลัก</button></div><div class="ew"><div>
  <div class="ep eh wait" id="eH">
   <div class="ehs" aria-live="polite"><i></i><b id="eSt"></b><button class="b s hide" id="eBtn"></button></div>
@@ -1776,7 +1779,7 @@ function showTab(t){
  document.body.classList.toggle('atHome',t==='home');
  tab=t;$$('#dock button').forEach(b=>b.classList.toggle('on',b.dataset.open===t));$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('section').forEach(s=>s.classList.toggle('on',s.id===t));
  $('#main').classList.toggle('wide',t==='tune'||t==='afr');document.documentElement.classList.toggle('lock',t==='tune'||t==='afr');scrollTo(0,0);fit();popOff();$('#kp').classList.remove('on');
- linkShow();if(t==='set')loadCfg();if(t==='tune'){tuneShow();requestAnimationFrame(()=>TZ.after());}if(t==='afr')aDraw();if(t==='ecu')ecuShow();if(t==='graph')gDraw();if(t==='dash')showLive();if(t==='dtc'||t==='dash')status();
+ linkShow();engShow(t==='engine');if(t==='set')loadCfg();if(t==='tune'){tuneShow();requestAnimationFrame(()=>TZ.after());}if(t==='afr')aDraw();if(t==='ecu')ecuShow();if(t==='graph')gDraw();if(t==='dash')showLive();if(t==='dtc'||t==='dash')status();
  if(cm)comTab(t);
 }
 $$('#nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
@@ -5343,7 +5346,7 @@ function linkShow(){
  if(!LINK)syncBike(null);
  garageUpdate();
  if(tab==='set')fcOpen();
- $('#noLink').classList.toggle('hide',LINK||tab==='home'||tab==='tune'||tab==='ecu');
+ $('#noLink').classList.toggle('hide',LINK||tab==='home'||tab==='tune'||tab==='ecu'||tab==='engine');
  const at=load('linkedAt',0),cert=load('certAt',0),d=at?new Date(at):null,
   row=(ok,a,b)=>'<div class="'+(ok?'ok':'no')+'">'+(ok?'✓ '+a:'• '+b)+'</div>';
  $('#lkInfo').innerHTML=row(isInst(),'ติดตั้งแอปแล้ว','ยังไม่ได้ติดตั้งแอป (เปิดอยู่ในเบราว์เซอร์)')+
@@ -5351,6 +5354,31 @@ function linkShow(){
   row(LINK,'ต่อเกจอยู่ตอนนี้','ยังไม่ได้ต่อเกจ'+(d?' · ต่อสำเร็จล่าสุด '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})+' '+d.toTimeString().slice(0,5):''));
  wzDraw();
 }
+/* engine simulator (web/engine.html): its own page in a frame, made when it is opened and removed on leaving (no 3D, sound or
+   memory kept). Page and three.js are read through the service worker and put in as text: also works on the gauge Wi-Fi. */
+const ENG3={url:'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',sum:'sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu'};
+let engRun=0;
+async function engShow(on){
+ const box=$('#engBox');if(!on){if(box.firstChild){engRun++;box.textContent='';}return;}
+ if(box.firstChild)return;const run=++engRun;
+ box.innerHTML='<div class="card dim">กำลังเปิดเครื่องยนต์…</div>';
+ try{
+  const text=async(u,o)=>{const r=await fetch(u,o);if(!r.ok)throw Error();return r.text();};
+  const [page,lib]=await Promise.all([text('engine.html'),text(ENG3.url,{integrity:ENG3.sum,mode:'cors',credentials:'omit'})]);
+  if(run!==engRun)return;
+  const fonts=[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules];}catch(e){return [];}}).filter(r=>r.type===CSSRule.FONT_FACE_RULE).map(r=>r.cssText).join('');
+  const f=document.createElement('iframe');f.title='ระบบจำลองเครื่องยนต์';f.allow='autoplay';
+  f.srcdoc=page.replace(/<script src="https:[^>]*><\/script>/,()=>'<script>'+lib+'<\/script>').replace('</head>',()=>'<style>'+fonts+'</style></head>');
+  f.onload=()=>{const d=f.contentDocument;engFit();new f.contentWindow.ResizeObserver(engFit).observe(d.body);};
+  box.replaceChildren(f);engFit();
+ }catch(e){if(run===engRun){box.innerHTML='<div class="card">เปิดไม่สำเร็จ — ครั้งแรกต้องมีอินเทอร์เน็ต<div class="row" style="margin-top:10px"><button class="b s">ลองใหม่</button></div></div>';$('#engBox button').onclick=()=>{box.textContent='';engShow(true);};}}
+}
+function engFit(){                                                     // the frame is as tall as its page: one scroll only
+ const f=$('#engBox iframe'),d=f&&f.contentDocument;if(!d||!d.body)return;
+ d.documentElement.style.setProperty('--sh',Math.round(innerWidth<1050?Math.max(400,Math.min(innerHeight*.62,640)):Math.max(480,Math.min(innerHeight-150,820)))+'px');
+ f.style.height=Math.max(400,d.body.scrollHeight)+'px';
+}
+addEventListener('resize',engFit);
 function linkWin(){wzOpen();linkTry();}
 /* ---- setup guide (app): ① install app ② gauge Wi-Fi ③ certificate ④ test — what is done is remembered */
 const UA=navigator.userAgent,OS=/iPhone|iPad|iPod/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(UA)?'and':'pc';
@@ -5490,6 +5518,7 @@ download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',trash:'M3 6h18M6 6l1 15h10l1-15M9 
 home:'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
 dash:'M3 18a10 10 0 1 1 18 0H3ZM12 15l5-6M5 13h1m6-8v2M7 8l1 1',
 tune:'M4 3v10m0 4v4M12 3v4m0 4v10M20 3v10m0 4v4M2 13h4v4H2ZM10 7h4v4h-4ZM18 13h4v4h-4Z',
+engine:'M6 3h12v9H6ZM6 6h12M12 9v7M12 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
 ecu:'M5 5h14v14H5ZM9 9h6v6H9ZM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3',
 menu:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
 wifi:'M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0M8 16a6 6 0 0 1 8 0M12 20h.1',
@@ -5522,7 +5551,7 @@ function quick(entries){return '<div class="shortcuts">'+entries.map(([id,k,t,c]
 function home(){return '<div class="hero hhome">'+floor(248,178)+'<svg class="lines" viewBox="0 0 390 248" preserveAspectRatio="none">'+many(14,i=>'<path d="M90 '+(170+i*4)+'L390 '+(12+i*9)+'" stroke="#ff2745" opacity="'+(.08+.14*(i%4))+'" stroke-width="'+(i%4===1?2:.55)+'" class="trail" stroke-dasharray="'+(30+i*5)+' 120"/>')+'</svg>'+tap('bike','<small id="nMake"></small><span id="nBike" class="num"></span><span class="sub" id="nLink"></span><span class="id" id="nId"></span>','bike')+device()+'<div class="deviceId"><div class="cap">SMARTGAUGE</div><div class="num" id="nVersion"></div></div></div>'+
  tap('update',tile('update',R)+'<span class="grow"><b id="nTitle"></b><small style="display:block" id="nNote"></small></span>'+I('next'),'banner flex')+
  h('เครื่องมือด่วน','menu')+quick([['graph','graph','กราฟสด',T],['afr','afr','เก็บ AFR',B],['dtc','dtc','รหัสเสีย',A],['lib','lib','คลังไฟล์',V]])+
- h('เกจของฉัน','set','ตั้งค่า')+group(row('display','display','หน้าปัด','26 แบบ • Data Live + Speed',R),row('ecu','ecu','เครื่องมือ ECU','อ่านข้อมูลและจัดการกล่อง',T),row('shop','shop','แชทกับร้าน','สอบถามหรือส่งไฟล์',V))}
+ h('เกจของฉัน','set','ตั้งค่า')+group(row('display','display','หน้าปัด','26 แบบ • Data Live + Speed',R),row('engine','engine','จำลองเครื่องยนต์','คำนวณ CC และกำลังอัด แบบ 3 มิติ',A),row('ecu','ecu','เครื่องมือ ECU','อ่านข้อมูลและจัดการกล่อง',T),row('shop','shop','แชทกับร้าน','สอบถามหรือส่งไฟล์',V))}
 const variants=['RING','TRACK','TWIN','GRID']
 function pref(k,x){try{return localStorage.getItem('neon3.'+k)||x}catch{return x}}
 function remember(k,x){try{localStorage.setItem('neon3.'+k,x)}catch{}}
