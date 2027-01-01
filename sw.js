@@ -1,4 +1,4 @@
-const V='fr-tune-de45d083f800',LIB='fr-lib-10.12.2',T3='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+const V='fr-tune-a2ef3c9ac6e1',LIB='fr-lib-10.12.2',T3='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
 const FILES=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','engine.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));
  caches.open(LIB).then(c=>c.match(T3).then(m=>m||c.add(T3))).catch(()=>{});});   // 3D library of the engine simulator: fetched once, never blocks the app
