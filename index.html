@@ -575,14 +575,16 @@ body.cmode #newsTop,body.cmode #noLink{display:none!important}
 .flq{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#0c0c0f;overflow:hidden;margin:10px 0}
 .flq div{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:10px;padding:11px 13px;border-top:1px solid #17171c;font-size:14.5px}
 .flq div:first-child{border-top:0}
-.fcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
-.fcg button{position:relative;padding:0;border:2px solid #25252d;border-radius:10px;background:#0b0b10;overflow:hidden;cursor:pointer;color:var(--dim);font:700 10px var(--num);text-align:center}
-.fcg button img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#05060c}
-.fcg button span{display:block;padding:3px 2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fcg button.on{border-color:var(--red);color:#fff}.fcg button.main{border-color:var(--warn)}
-.fcg button i{position:absolute;top:4px;left:4px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:800 11px/18px var(--num);font-style:normal;display:none}
+.fcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
+.fcg button{position:relative;padding:0;border:2px solid #2b2b35;border-radius:12px;background:#0b0b10;overflow:hidden;cursor:pointer;color:var(--txt);font:700 12px var(--num);text-align:center;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.fcg button img{display:block;width:100%;aspect-ratio:4/3;background:#05060c;pointer-events:none}
+.fcg button span{display:block;padding:5px 2px 6px}
+.fcg button.on{border-color:var(--red)}.fcg button.main{border-color:var(--warn)}
+.fcg button i{position:absolute;top:6px;left:6px;min-width:26px;height:26px;border-radius:13px;background:var(--red);color:#fff;font:800 15px/26px var(--num);font-style:normal;display:none;box-shadow:0 0 0 2px #0b0b10}
 .fcg button.on i{display:block}.fcg button.main i{background:var(--warn);color:#000}
-.fcg button[aria-disabled]{opacity:.35}.fcg button,.fcg img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.fcg img{pointer-events:none}
+.fcbar{position:sticky;bottom:0;z-index:3;margin:12px -14px -14px;padding:8px 14px 10px;background:var(--card2);border-top:1px solid var(--line);border-radius:0 0 14px 14px}
+.fcbar .msg{margin:2px 0 0;min-height:0;font-size:13px;font-weight:500}
+@media(max-width:1049px){.fcbar{bottom:calc(61px + max(6px,env(safe-area-inset-bottom)))}}   /* above the dock */
 .flq i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--num);font-style:normal;background:#17171c;color:var(--dim)}
 .flq .k i{background:#123a22;color:var(--ok)}.flq .y i{background:#3a2c0c;color:var(--warn)}.flq .r i{background:#3d0f14;color:var(--red2)}
 .flq small{color:var(--dim);font-size:13px;text-align:right}.flq .y small{color:#ffcf7a}.flq .r small{color:#ff8a92}
@@ -1408,28 +1410,23 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <button class="b r" id="bikeSave" disabled>บันทึกรุ่นรถ</button>
 <div class="msg" id="bikeMsg" role="status"></div>
 </div></details>
-<div class="card" data-settings="display alerts">
-<div data-settings="display"><h2>หน้าปัดและจอแสดงผล</h2><div class="kv">
-<span class="l">แบบหน้าเกจ</span><select id="sStyle"><option value="0">RING</option><option value="1">ARC</option><option value="2">BAR</option><option value="3">DIGIT</option><option value="4">TWIN</option><option value="5">CLEAN</option><option value="6">GRID</option><option value="7">SHIFT</option><option value="8">AFR</option><option value="9">ENGINE</option><option value="10">BLAZE</option><option value="11">TRACK</option><option value="12">CLUSTER</option><option value="13">NITRO</option><option value="14">STEALTH</option><option value="15">SPRINT</option><option value="16">DUAL</option><option value="17">TOWER</option><option value="18">TRIPLE</option><option value="19">PIT</option><option value="20">21 · Data Live</option><option value="21">22 · VELOCITY</option><option value="22">23 · APEX</option><option value="23">24 · HORIZON</option><option value="24">25 · VECTOR</option><option value="25">26 · NIGHT</option></select>
-<span class="l">รอบสูงสุดของหน้าปัด</span><input id="sScale" type="number" step="1000" min="6000" max="16000" style="width:110px">
-<span class="l">ความสว่างหน้าจอ (1–10)</span><input id="sBri" type="number" step="1" min="1" max="10" style="width:110px">
-<span class="l">กลับหัวจอ 180°</span><input id="sFlip" type="checkbox">
-</div></div>
-<div data-settings="alerts" hidden><h2>แจ้งเตือนเครื่องยนต์</h2><div class="kv">
+<div class="card" data-settings="alerts" hidden>
+<div><h2>แจ้งเตือนเครื่องยนต์</h2><div class="kv">
 <span class="l">รอบเตือน (RPM)</span><input id="sShift" type="number" step="250" min="3000" max="16000" style="width:110px">
 <span class="l">ขอบจอกะพริบเมื่อถึงรอบเตือน</span><input id="sFl" type="checkbox">
 <span class="l" id="sEctLabel">เตือนน้ำหล่อเย็นร้อน °C</span><input id="sEct" type="number" step="1" min="80" max="130" style="width:110px">
 <span class="l">เตือนแบตต่ำ V</span><input id="sBat" type="number" step="0.1" min="10" max="13" style="width:110px">
 </div></div>
-<div class="dim" style="margin-top:16px">บันทึกค่าหน้าปัดและการแจ้งเตือนพร้อมกัน</div>
-<div class="row" style="margin-top:10px"><button class="b r" id="sSave">บันทึกค่าเกจ</button><button class="b o" id="sPeak" data-settings="display">ล้างค่า MIN/MAX</button></div><div class="msg" id="sMsg"></div></div>
-<div class="card hide" data-settings="display" id="fcCard">
-<h2>เลือกหน้าเกจที่ใช้</h2>
-<div class="dim" style="line-height:1.6">แตะเลือกหน้าที่อยากใช้ได้สูงสุด <b id="fcMax">8</b> หน้า จาก 26 แบบ เรียงตามลำดับที่แตะ (ปัดซ้าย/ขวาบนเกจตามลำดับนี้) · แตะหน้าที่เลือกแล้วค้าง = ตั้งเป็นหน้าหลัก ★</div>
-<div class="row" style="margin-top:8px;align-items:center"><span id="fcCount" class="dim">เลือกแล้ว 0/8</span><span style="margin-left:auto" class="dim">หน้าหลัก: <b id="fcMain">TOWER</b></span></div>
-<div class="fcg" id="fcGrid" role="group" aria-label="หน้าเกจ 26 แบบ"></div>
-<div class="row" style="margin-top:10px"><button class="b r" id="fcUp" disabled>อัปโหลดลงเกจ</button><button class="b o s" id="fcReset">ใช้ชุดเริ่มต้น</button></div>
+<div class="row" style="margin-top:10px"><button class="b r" id="sSave">บันทึกค่าเกจ</button><button class="b o" id="sPeak">ล้างค่า MIN/MAX</button></div><div class="msg" id="sMsg"></div></div>
+<div class="card" data-settings="display" id="fcCard">
+<h2>เลือกหน้าปัดที่ใช้ในเกจ</h2>
+<div class="dim" style="line-height:1.6">แตะภาพที่อยากใช้ สูงสุด <b id="fcMax">8</b> จาก 26 หน้า · ตัวเลขคือลำดับตอนปัดบนเกจ · แตะค้างที่ภาพที่เลือกแล้ว = ตั้งเป็นหน้าหลัก ★</div>
+<div class="fcg" id="fcGrid" role="group" aria-label="หน้าปัด 26 แบบ"></div>
+<div class="fcbar">
+<div class="row" style="align-items:center"><b id="fcCount">เลือกแล้ว 0/8</b><span style="margin-left:auto" class="dim">หน้าหลัก: <b id="fcMain">-</b></span></div>
 <div class="msg" id="fcMsg" role="status"></div>
+<div class="row" style="margin-top:8px"><button class="b r" id="fcUp" disabled>อัปโหลดลงเกจ</button><button class="b o s" id="fcReset" disabled>ใช้ชุดเริ่มต้น</button></div>
+</div>
 </div>
 <div data-settings="logo" hidden>
 <div class="card"><h2>โลโก้ตอนเปิดเครื่อง</h2>
@@ -5092,6 +5089,7 @@ $('#bikeSave').onclick=async()=>{
 };
 function setPane(key){
  if(key==='system'){fwShow();fwLoad();}
+ if(key==='display'){fcOpen();fcKeep();}
  $('#bikePanel').hidden=key!=='display';
  if(key!=='display')$('#bikePanel').open=false;
  $$('#setNav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pane===key)));
@@ -5101,8 +5099,8 @@ $('#setNav').onclick=e=>{const b=e.target.closest('[data-pane]');if(b)setPane(b.
 async function loadCfg(){
  syncBike(null);
  try{const c=await getJ('/cfg');cfg={...cfg,...c};syncBike(c);
-  $('#wS').value=c.ssid||'';$('#wP').value=c.pass||'';$('#sShift').value=c.shift;$('#sScale').value=c.scale;$('#sBri').value=c.bright;$('#sEct').value=c.ectHot;$('#sBat').value=c.battLow;
-  $('#sFl').checked=!!c.flash;$('#sFlip').checked=!!c.flip;for(const o of $('#sStyle').options)o.hidden=o.disabled=+o.value>20?!fwNewer(c.fw,"6.12"):+o.value===20?!fwNewer(c.fw,"6.8"):+o.value>9&&!(parseFloat(c.fw)>=6);if(Array.isArray(c.fo))for(const o of $('#sStyle').options)o.hidden=o.disabled=!c.fo.includes(+o.value);$('#sStyle').value=c.style;fcSync(c);
+  $('#wS').value=c.ssid||'';$('#wP').value=c.pass||'';$('#sShift').value=c.shift;$('#sEct').value=c.ectHot;$('#sBat').value=c.battLow;
+  $('#sFl').checked=!!c.flash;fcSync(c);
   $('#info').innerHTML=`เฟิร์มแวร์ ${esc(c.fw||'-')} · ${esc(c.model||'')}<br>SD การ์ด: ${c.sd?(c.free>0?'พร้อม · ว่าง '+kb(c.free*1024):'อ่านพื้นที่ว่างไม่ได้ (ปิดเปิดเกจแล้วลองใหม่)') :esc(sdReason(c.sdw))}<br>ECM ID: ${esc(c.ecm||'-')}`;
   licShow(c);
  }catch(e){$('#info').textContent=!LINK?'ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจก่อน แล้วค่าจะขึ้นเอง':'ติดต่อเกจไม่ได้';}
@@ -5114,66 +5112,71 @@ $('#wSave').onclick=async()=>{
  const j=await postJ('/api/wifi',{ssid:s,pass:p});say('#wMsg',j.ok?'บันทึกแล้ว — เชื่อมต่อ Wi-Fi "'+s+'" ใหม่ด้วยรหัสใหม่':'บันทึกไม่สำเร็จ',j.ok?'ok':'err');
 };
 $('#sSave').onclick=async()=>{
- const j=await postJ('/set',{shift:$('#sShift').value,scale:$('#sScale').value,bright:$('#sBri').value,ect:$('#sEct').value,batt:$('#sBat').value,
-  flash:$('#sFl').checked?1:0,flip:$('#sFlip').checked?1:0,style:$('#sStyle').value});
+ const j=await postJ('/set',{shift:$('#sShift').value,ect:$('#sEct').value,batt:$('#sBat').value,
+  flash:$('#sFl').checked?1:0});
  say('#sMsg',j.ok?'บันทึกค่าเกจแล้ว ✓':'บันทึกไม่สำเร็จ',j.ok?'ok':'err');loadCfg();
 };
 $('#sPeak').onclick=async()=>{const j=await postJ('/set',{peak:1});say('#sMsg',j.ok?'ล้างค่า MIN/MAX แล้ว':'ไม่สำเร็จ',j.ok?'ok':'err');};
-/* gauge pages (FW 6.23): all 26 are in the gauge; the user picks up to 8 for the swipe and the main page (TOWER the
-   first time). Only the choice goes to the gauge. The previews (faces/fNN.png) are kept in the phone (cache fr-faces-*),
-   so the picker also works on the gauge Wi-Fi, which has no internet. */
-const FC={list:null,sel:[],main:17,cache:'fr-faces-2',busy:false,touched:false};
-async function fcLoad(){
- if(FC.list)return FC.list;
- let j=null;
- try{const r=await fetch('faces/faces.json',{cache:'no-store'});if(r.ok)j=await r.clone().json();
-  if(j&&window.caches){const c=await caches.open(FC.cache);await c.put('faces/faces.json',r);
-   for(const f of j.faces){const u='faces/f'+String(f.id).padStart(2,'0')+'.png';if(await c.match(u))continue;try{const x=await fetch(u,{cache:'no-store'});if(x.ok)await c.put(u,x);}catch(e){}}}
- }catch(e){}
- if(!j&&window.caches){try{const m=await caches.match('faces/faces.json');if(m)j=await m.json();}catch(e){}}
- if(!j)j={max:8,main:17,faces:['RING','ARC','BAR','DIGIT','TWIN','CLEAN','GRID','SHIFT','AFR','ENGINE','BLAZE','TRACK','CLUSTER','NITRO','STEALTH','SPRINT','DUAL','TOWER','TRIPLE','PIT','Data Live','VELOCITY','APEX','HORIZON','VECTOR','NIGHT'].map((name,id)=>({id,name}))};
- FC.list=j;return j;
+/* gauge pages: all 26 are in the gauge; the user picks up to 8 for the swipe and the main page. Only the choice goes
+   to the gauge. The pictures are always shown, also without a gauge, and are kept in the phone as soon as the app is
+   open with internet (cache fr-faces-*): the gauge Wi-Fi has none. New pictures: raise FC.v. */
+const FC={names:['RING','ARC','BAR','DIGIT','TWIN','CLEAN','GRID','SHIFT','AFR','ENGINE','BLAZE','TRACK','CLUSTER','NITRO','STEALTH','SPRINT','DUAL','TOWER','TRIPLE','PIT','Data Live','VELOCITY','APEX','HORIZON','VECTOR','NIGHT'],
+ max:8,v:3,sel:[],main:-1,busy:false,touched:false,keeping:false};
+const fcPic=id=>'faces/f'+String(id).padStart(2,'0')+'.png?v='+FC.v,fcName=id=>FC.names[id]||'#'+(id+1),fcCan=()=>LINK&&!!cfg.fs;
+async function fcKeep(){
+ if(FC.keeping||!window.caches)return;FC.keeping=true;
+ try{
+  const key='fr-faces-'+FC.v,c=await caches.open(key);let all=true;
+  for(let i=0;i<FC.names.length;i++){const u=fcPic(i);if(await c.match(u))continue;
+   const r=await fetch(u,{cache:'no-store'});if(r.ok)await c.put(u,r);else all=false;}
+  if(all)for(const k of await caches.keys())if(k.startsWith('fr-faces-')&&k!==key)await caches.delete(k);
+ }catch(e){}                                                 // no internet: tried again the next time the page opens
+ FC.keeping=false;
 }
-function fcName(id){const f=FC.list&&FC.list.faces.find(x=>x.id===id);return f?f.name:'#'+(id+1);}
 function fcDraw(){
- const g=$('#fcGrid');if(!FC.list)return;
- const max=FC.list.max||8,full=FC.sel.length>=max;
- g.innerHTML=FC.list.faces.map(f=>{const k=FC.sel.indexOf(f.id),on=k>=0,main=on&&f.id===FC.main;
-  return `<button type="button" data-fc="${f.id}" class="${on?'on':''}${main?' main':''}" aria-pressed="${on}" ${!on&&full?'aria-disabled="true"':''}><i>${main?'★':k+1}</i><img loading="lazy" alt="" src="faces/f${String(f.id).padStart(2,'0')}.png"><span>${esc(f.name)}</span></button>`;}).join('');
- $('#fcCount').textContent='เลือกแล้ว '+FC.sel.length+'/'+max;$('#fcMax').textContent=max;
+ const g=$('#fcGrid');
+ if(!g.children.length)g.innerHTML=FC.names.map((n,id)=>`<button type="button" data-fc="${id}"><i></i><img alt="" src="${fcPic(id)}"><span>${esc(n)}</span></button>`).join('');
+ for(const b of g.children){const id=+b.dataset.fc,k=FC.sel.indexOf(id),on=k>=0,main=on&&id===FC.main;
+  b.classList.toggle('on',on);b.classList.toggle('main',main);b.setAttribute('aria-pressed',String(on));b.firstElementChild.textContent=main?'★':on?k+1:'';}
+ $('#fcCount').textContent='เลือกแล้ว '+FC.sel.length+'/'+FC.max;$('#fcMax').textContent=FC.max;
  $('#fcMain').textContent=FC.sel.includes(FC.main)?fcName(FC.main):'-';
- $('#fcUp').disabled=FC.busy||!LINK||!FC.sel.length||!FC.sel.includes(FC.main);
+ $('#fcUp').disabled=FC.busy||!fcCan()||!FC.sel.includes(FC.main);$('#fcReset').disabled=FC.busy||!fcCan();
 }
-async function fcSync(c){
- $('#fcCard').classList.toggle('hide',!c.fs);               // older firmware: every page, no choice
- if(!c.fs)return;
- await fcLoad();
- // the gauge always shows 1..8 pages: its standard set (TOWER main) until the user has chosen
- if(!FC.touched){if(Array.isArray(c.fo)&&c.fo.length){FC.sel=c.fo.slice();FC.main=c.fm;}else{FC.sel=[FC.list.main??17];FC.main=FC.sel[0];}}
+function fcNote(){
+ if(!LINK)say('#fcMsg','เลือกไว้ก่อนได้ · ต่อ Wi-Fi เกจแล้วจึงกดอัปโหลด','');
+ else if(!cfg.fw)say('#fcMsg','กำลังอ่านค่าจากเกจ…','');
+ else if(!cfg.fs)say('#fcMsg','เกจเครื่องนี้ต้องอัปเดตเฟิร์มแวร์ก่อน จึงจะเลือกหน้าปัดจากแอปได้','err');
+ else say('#fcMsg',FC.touched?'ยังไม่ได้ส่งลงเกจ — กดอัปโหลดลงเกจ':'ภาพที่มีตัวเลขคือหน้าที่เกจใช้อยู่ตอนนี้','');
+}
+function fcOpen(){fcDraw();if(!FC.busy)fcNote();}
+function fcSync(c){
+ cfg.fs=c.fs?1:0;                                            // another, older gauge does not send it
+ if(!FC.touched&&Array.isArray(c.fo)&&c.fo.length){FC.sel=c.fo.slice();FC.main=c.fm;}
  fcDraw();
- if(!c.fp&&!FC.touched&&!$('#fcMsg').textContent)say('#fcMsg','เกจใช้ชุดเริ่มต้นอยู่ — แตะหน้าที่ไม่ใช้เพื่อเอาออก แล้วเลือกหน้าที่ชอบแทน','');
+ if(!FC.busy&&!FC.done)fcNote();FC.done=false;                        // the answer of an upload stays on the screen
 }
 let fcHold=0;
 $('#fcGrid').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-fc]');if(!b)return;const id=+b.dataset.fc;
- clearTimeout(fcHold);fcHold=setTimeout(()=>{fcHold=-1;if(FC.sel.includes(id)){FC.main=id;FC.touched=true;fcDraw();}},550);});
+ clearTimeout(fcHold);fcHold=setTimeout(()=>{fcHold=-1;if(FC.sel.includes(id)){FC.main=id;FC.touched=true;fcOpen();}},550);});
 $('#fcGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;
  if(fcHold===-1){fcHold=0;return;}clearTimeout(fcHold);
- const id=+b.dataset.fc,k=FC.sel.indexOf(id);FC.touched=true;
+ const id=+b.dataset.fc,k=FC.sel.indexOf(id);
  if(k>=0){FC.sel.splice(k,1);if(FC.main===id)FC.main=FC.sel[0]??-1;}
- else if(FC.sel.length<(FC.list.max||8)){FC.sel.push(id);if(!FC.sel.includes(FC.main))FC.main=id;}
- else{say('#fcMsg','เลือกครบ '+FC.sel.length+' หน้าแล้ว — แตะหน้าที่ไม่ใช้เพื่อเอาออกก่อน','err');return;}
- say('#fcMsg','ยังไม่ได้ส่งลงเกจ — กดอัปโหลดลงเกจ','');fcDraw();});
+ else if(FC.sel.length<FC.max){FC.sel.push(id);if(!FC.sel.includes(FC.main))FC.main=id;}
+ else{say('#fcMsg','เลือกครบ '+FC.max+' หน้าแล้ว — แตะภาพที่ไม่ใช้เพื่อเอาออกก่อน','err');return;}
+ FC.touched=true;fcOpen();});
 $('#fcGrid').addEventListener('pointercancel',()=>{clearTimeout(fcHold);fcHold=0;});   // scrolling the page is not a long press
 $('#fcGrid').addEventListener('contextmenu',e=>e.preventDefault());
+fcDraw();setTimeout(fcKeep,4000);addEventListener('online',fcKeep);
 $('#fcUp').onclick=async()=>{
- if(FC.busy)return;FC.busy=true;fcDraw();
+ if(FC.busy)return;FC.busy=true;fcDraw();say('#fcMsg','กำลังส่งลงเกจ…','');
  const j=await postJ('/api/faces',{o:FC.sel.join(','),m:FC.main});
- if(j.ok){FC.touched=false;say('#fcMsg','บันทึกแล้ว ✓ เกจแสดง '+FC.sel.length+' หน้า เปิดหน้าหลัก '+fcName(FC.main)+' ให้เลย','ok');}
- else say('#fcMsg',j.msg==='busy'?'เกจกำลังทำงานอื่นอยู่ — รอสักครู่แล้วลองใหม่':'บันทึกไม่สำเร็จ — ลองใหม่อีกครั้ง','err');
- FC.busy=false;loadCfg();
+ if(j.ok){FC.touched=false;FC.done=true;say('#fcMsg','บันทึกแล้ว ✓ เกจแสดง '+FC.sel.length+' หน้า เปิดหน้าหลัก '+fcName(FC.main)+' ให้เลย','ok');}
+ else{FC.done=true;say('#fcMsg',j.msg==='busy'?'เกจกำลังทำงานอื่นอยู่ — รอสักครู่แล้วลองใหม่':'บันทึกไม่สำเร็จ — ลองใหม่อีกครั้ง','err');}
+ FC.busy=false;fcDraw();loadCfg();
 };
 $('#fcReset').onclick=async()=>{if(!confirm('กลับไปใช้ชุดเริ่มต้น 8 หน้า (หน้าหลัก TOWER)?'))return;
- const j=await postJ('/api/faces',{a:'clear'});FC.touched=false;say('#fcMsg',j.ok?'กลับไปใช้ชุดเริ่มต้น 8 หน้าแล้ว':'ไม่สำเร็จ',j.ok?'ok':'err');loadCfg();};
+ const j=await postJ('/api/faces',{a:'clear'});if(j.ok)FC.touched=false;FC.done=true;say('#fcMsg',j.ok?'กลับไปใช้ชุดเริ่มต้น 8 หน้าแล้ว':'ไม่สำเร็จ',j.ok?'ok':'err');loadCfg();};
 /* logo (RGB565 big endian, 320x240 - same as the gauge expects) */
 const lc=$('#lgCv'),lx=lc.getContext('2d');let lImg=null,lCover=true;
 function lDraw(){lx.fillStyle='#000';lx.fillRect(0,0,320,240);if(!lImg){lx.fillStyle='#333';lx.font='bold 16px sans-serif';lx.textAlign='center';lx.fillText('ตัวอย่างบนจอเกจ',160,125);return;}
@@ -5339,6 +5342,7 @@ function unlink(){
 function linkShow(){
  if(!LINK)syncBike(null);
  garageUpdate();
+ if(tab==='set')fcOpen();
  $('#noLink').classList.toggle('hide',LINK||tab==='home'||tab==='tune'||tab==='ecu');
  const at=load('linkedAt',0),cert=load('certAt',0),d=at?new Date(at):null,
   row=(ok,a,b)=>'<div class="'+(ok?'ok':'no')+'">'+(ok?'✓ '+a:'• '+b)+'</div>';
