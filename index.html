@@ -583,14 +583,16 @@ body.cmode #newsTop,body.cmode #noLink{display:none!important}
 .fcg button i{position:absolute;top:6px;left:6px;min-width:26px;height:26px;border-radius:13px;background:var(--red);color:#fff;font:800 15px/26px var(--num);font-style:normal;display:none;box-shadow:0 0 0 2px #0b0b10}
 .fcg button.on i{display:block}.fcg button.main i{background:var(--warn);color:#000}
 #engine{max-width:1400px;margin:auto}.launchGrid button[data-open=engine]{grid-column:1/-1}#engBox iframe{display:block;width:100%;height:70vh;border:0;background:transparent;color-scheme:dark}
-.rtm{flex:none;display:flex}.rtm .seg2{flex:1;max-width:420px}.rtm .seg2 button{flex:1}
 #tune.rtset>.tbar,#tune.rtset>.tbody,#tune.rtset>.fbar{display:none}
-#rtSet{overflow:auto;flex:1;min-height:0;max-width:720px}.rts{display:flex;align-items:center;gap:12px;margin:0 0 10px}.rts>i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#381925;color:#ff7485;font-style:normal;font-weight:700}.rts>div{flex:1;min-width:0}.rts small{display:block;color:var(--dim);line-height:1.45;overflow-wrap:anywhere}.rts small.ok{color:#55f3dc}.rts small.err{color:#ff7485}.rts .b{flex:none;max-width:42%;white-space:normal}
+#rtSet{overflow:auto;flex:1;min-height:0;max-width:720px}.sah b{display:block;font-size:20px}.sah span{color:var(--dim);font-size:13.5px}.sah{margin:2px 2px 10px}
+.saw{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;margin-bottom:10px;border:1px solid #8a5a1c;border-radius:12px;background:#2a1d0b}.saw i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#ffb36c;color:#1a1206;font-style:normal;font-weight:900}.saw b{display:block;color:#ffd3a3;line-height:1.4}.saw span{display:block;color:#d9c3a8;font-size:13px;line-height:1.5;margin-top:2px}
+.sas{margin:0 0 10px}.sas h3{display:flex;align-items:center;gap:10px;font-size:15.5px;margin:0 0 8px}.sas h3 i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#381925;color:#ff7485;font-style:normal;font-size:14px}.sas small{display:block;color:var(--dim);font-size:13px;line-height:1.5;overflow-wrap:anywhere}.sas small.ok{color:#55f3dc}.sas small.err{color:#ff7485}
+.sam{display:flex;align-items:center;gap:12px;width:100%;padding:9px 11px;margin-top:7px;border:1px solid var(--line2);border-radius:12px;background:#0d0f15;color:#fff;font:inherit;text-align:left;cursor:pointer}.sam>span:nth-child(2){flex:1;min-width:0}.sam b{display:block}.sam.on{border-color:#1f8f82;background:#0c211f}.sam .lbt{width:46px;height:46px;font-size:15px;flex:none}
 .rta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#rtSet p{margin:4px 2px 12px;line-height:1.55}
 .rtbar{flex:none;background:#12141c;border:1px solid var(--line2);border-radius:12px;padding:6px 8px}.rtv{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:11px;color:var(--dim)}.rtv b{display:block;color:#fff;font-size:19px;line-height:1.2;font-variant-numeric:tabular-nums}
 .rtx{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:5px}.rtx em{flex:1 1 100%;font-style:normal;font-size:12px;color:var(--dim)}.rtx em.ok{color:#55f3dc}.rtx em.warn{color:#ffbe82}.rtx em.err{color:#ff7485}.rtx .tb{height:38px;padding:0 9px;font-size:12px;flex:1 1 auto}
 @media(min-width:900px){.rtbar{display:flex;align-items:center;gap:16px}.rtbar.hide{display:none}.rtv{flex:0 1 460px}.rtx{flex:1;margin:0}.rtx em{flex:1 1 150px}.rtx .tb{flex:none}}
-@media(max-height:490px){.rtbar{display:flex;gap:8px;align-items:center;padding:3px 8px}.rtbar.hide{display:none}.rtv{flex:1}.rtv b{font-size:15px}.rtx{margin:0;flex:1 1 auto;flex-wrap:nowrap}.rtx em{flex:1 1 60px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#tune.rt:not(.rtset) .rtm{display:none}#tune:not(.rt) .rtm .seg2{height:28px}}
+@media(max-height:490px){.rtbar{display:flex;gap:8px;align-items:center;padding:3px 8px}.rtbar.hide{display:none}.rtv{flex:1}.rtv b{font-size:15px}.rtx{margin:0;flex:1 1 auto;flex-wrap:nowrap}.rtx em{flex:1 1 60px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
 .fcbar{position:sticky;bottom:0;z-index:3;margin:12px -14px -14px;padding:8px 14px 10px;background:var(--card2);border-top:1px solid var(--line);border-radius:0 0 14px 14px}
 .fcbar .msg{margin:2px 0 0;min-height:0;font-size:13px;font-weight:500}
 @media(max-width:1049px){.fcbar{bottom:calc(61px + max(6px,env(safe-area-inset-bottom)))}}   /* above the dock */
@@ -620,6 +622,13 @@ body.cmode #newsTop,body.cmode #noLink{display:none!important}
  .flt{font-size:18px}.flv{margin:4px 0}.flg{margin:4px 0}.flk{padding:7px 11px;font-size:13px}
 }
 /* ---- คลังไฟล์: model cards */
+.k-std{--k:#9db7d8}.k-m3{--k:#ffb36c}.k-sa{--k:#53f2dd}
+.lkf{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.lkf[hidden]{display:none}.lkf button{padding:8px 13px;border:1px solid var(--line2);border-radius:20px;background:#111319;color:#c5cbdd;font:inherit;font-size:13px;font-weight:700;cursor:pointer}.lkf button.on{border-color:var(--k,#fff);color:var(--k,#fff);background:color-mix(in srgb,var(--k,#fff) 12%,#0d0f15)}
+.lkt{display:inline-block;margin:5px 5px 0 0;padding:1px 8px;border-radius:8px;border:1px solid color-mix(in srgb,var(--k) 45%,transparent);color:var(--k);font-size:11.5px;font-weight:700}
+.lks{margin-top:14px;border:1px solid var(--line2);border-radius:16px;background:#0c0d12;overflow:hidden;scroll-margin-top:80px}
+.lks>h3{display:flex;align-items:center;gap:11px;margin:0;padding:12px 14px;background:color-mix(in srgb,var(--k) 9%,#0d0f15);border-bottom:1px solid var(--line2);font-size:16px}.lks>h3 i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--k) 20%,#0d0f15);color:var(--k);font-style:normal;font-weight:900;font-size:13px}.lks>h3 small{display:block;color:var(--dim);font-size:12.5px;font-weight:500;line-height:1.4}
+.lks .lbv2{margin:0;border:0;border-radius:0;background:none}.lks details{border-top:1px solid var(--line2)}.lks summary{padding:11px 14px;color:var(--dim);font-size:13px;font-weight:700;cursor:pointer}.lks details .lbv2{border-top:1px solid var(--line2)}.lks .no{padding:13px 14px;color:var(--dim);font-size:13.5px}
+.lkp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.lkp div{padding:9px 11px;border:1px solid var(--line2);border-radius:11px;background:#101218;min-width:0}.lkp b{font-size:13px;color:#ff7485}.lkp div+div b{color:#53f2dd}.lkp span{display:block;color:#c9c9d2;font-size:12.5px;overflow-wrap:anywhere}.lkp .off{opacity:.45}
 .lbh{display:flex;align-items:center;gap:8px;margin:14px 2px 4px;font-size:13px;font-weight:800;color:var(--dim)}.lbh .b{margin-left:auto}
 .lbc{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:12px;width:100%;padding:10px 12px 10px 10px;margin-top:8px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(100deg,#141419,#0b0b0e 70%);color:#fff;font:inherit;text-align:left;cursor:pointer;animation:flI .34s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0)*28ms)}
 .lbc:active{border-color:#4a4a56}
@@ -1231,10 +1240,11 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <header><button id="backHome" data-open="home" aria-label="กลับหน้าหลัก">‹</button><div class="brand"><i></i><b>FEEL <em>RACING</em></b><span>Race Telemetry</span></div>
 <div class="navrow"><div class="msw" id="msw" role="tablist" aria-label="ใช้งาน หรือ ชุมชน"><button data-m="tool" class="on">🛠 ใช้งาน</button><button data-m="com">👥 ชุมชน<i class="hide" id="comBd"></i></button></div>
 <nav id="nav"><button data-t="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/></svg>หน้าหลัก</button>
-<button data-t="dash" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0H3M12 15l5-6"/></svg>เกจ</button><button data-t="tune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h5m4 0h9M8 4v4h4V4zM14 10v4h4v-4zM8 16v4h4v-4z"/></svg>ห้องจูน</button><button data-t="ecu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg>อัดไฟล์ ECU<span class="rd hide" id="ecuDot"></span></button><button data-t="afr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 10h18M3 15h18M9 4v16M15 4v16"/></svg>เก็บ AFR<span class="rd hide" id="capDot"></span></button><button data-t="graph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M5 15l5-6 4 3 7-8"/></svg>กราฟ</button><button data-t="dtc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20zM12 10v4m0 3v1"/></svg>รหัสเสีย<span class="bd hide" id="dtcBd"></span></button><button data-t="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8m-4-4v4M6 13l4-5 4 4 3-3"/></svg>ตั้งค่า</button>
+<button data-t="dash" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0H3M12 15l5-6"/></svg>เกจ</button><button data-t="tune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h5m4 0h9M8 4v4h4V4zM14 10v4h4v-4zM8 16v4h4v-4z"/></svg>ห้องจูน</button><button data-t="sa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>จูน Standalone</button><button data-t="ecu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></svg>อัดไฟล์ ECU<span class="rd hide" id="ecuDot"></span></button><button data-t="afr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 10h18M3 15h18M9 4v16M15 4v16"/></svg>เก็บ AFR<span class="rd hide" id="capDot"></span></button><button data-t="graph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M5 15l5-6 4 3 7-8"/></svg>กราฟ</button><button data-t="dtc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 21h20zM12 10v4m0 3v1"/></svg>รหัสเสีย<span class="bd hide" id="dtcBd"></span></button><button data-t="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3zM8 21h8m-4-4v4M6 13l4-5 4 4 3-3"/></svg>ตั้งค่า</button>
 <button data-t="news" class="cmb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h5l12-5v16L8 15H3zM6 15l2 6h3l-2-6"/></svg>ประกาศ<span class="rd hide" id="newsBd"></span></button><button data-t="group" class="cmb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h16v12H8l-5 4zM6 9h8m-8 3h5"/></svg>แชทกลุ่ม<span class="bd hide" id="grpBd"></span></button><button data-t="shop" class="cmb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v6h-4v-6h4M3 11h4v6H3zM19 17v3h-7"/></svg>แชทกับร้าน<span class="bd hide" id="shopBd"></span></button><button data-t="lib" class="cmb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6V4h8l3 3h9v13H2zM2 10h20"/></svg>คลังไฟล์</button><button data-t="contact" class="cmb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 5l9 8 9-8"/></svg>ติดต่อร้าน</button><button data-t="me" class="cmb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 1 0 .01 0M4 21a8 8 0 0 1 16 0z"/></svg>บัญชี</button>
 </nav></div>
-<div class="st"><span class="dot" id="dot"></span><span id="stt">กำลังเชื่อมต่อ</span></div><button class="hb" id="chatB" title="แชทกับร้าน" aria-label="แชทกับร้าน">💬<i class="hide" id="chatBd"></i></button></header><div id="dock"><button data-open="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/></svg>หน้าหลัก</button><button data-open="dash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0H3M12 15l5-6"/></svg>เกจ</button><button data-open="tune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h5m4 0h9M8 4v4h4V4zM14 10v4h4v-4zM8 16v4h4v-4z"/></svg>จูน</button><button data-open="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v6h-4v-6h4M3 11h4v6H3zM19 17v3h-7"/></svg>แชท</button><button data-open="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 1 0 .01 0M4 21a8 8 0 0 1 16 0z"/></svg>บัญชี</button></div>
+<div class="st"><span class="dot" id="dot"></span><span id="stt">กำลังเชื่อมต่อ</span></div><button class="hb" id="chatB" title="แชทกับร้าน" aria-label="แชทกับร้าน">💬<i class="hide" id="chatBd"></i></button></header><div id="dock"><button data-open="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-7H9v7H3z"/></svg>หน้าหลัก</button><button data-open="dash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0H3M12 15l5-6"/></svg>เกจ</button><button data-open="tune"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h5m4 0h9M8 4v4h4V4zM14 10v4h4v-4zM8 16v4h4v-4z"/></svg>จูน</button>
+<button data-open="sa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><b>จูน Standalone</b><small>จูนสดขณะเครื่องติด</small></button><button data-open="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v6h-4v-6h4M3 11h4v6H3zM19 17v3h-7"/></svg>แชท</button><button data-open="me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 1 0 .01 0M4 21a8 8 0 0 1 16 0z"/></svg>บัญชี</button></div>
 <main id="main">
 <div class="nolink hide" id="noLink"><span class="grow">ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจไว้ แอปจะต่อให้เอง</span><button class="b s" id="noLinkB">วิธีเชื่อมต่อ</button></div>
 <div id="newsTop"></div><section id="home"><div class="neon" id="pulseHome"></div></section>
@@ -1316,16 +1326,16 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 </div></div></section>
 <!-- ================= TUNE ROOM ================= -->
 <section id="tune">
-<div class="rtm"><div class="seg2" id="rtSeg" role="group" aria-label="โหมดจูน"><button class="on" data-m="std" aria-pressed="true">จูนปกติ</button><button data-m="rt" aria-pressed="false">⚡ เรียลไทม์ Standalone</button></div></div>
 <div class="rtbar hide" id="rtBar">
  <div class="rtv"><span><b id="rtR">--</b>rpm</span><span><b id="rtT">--</b>% คันเร่ง</span><span><b id="rtQ">--</b>น้ำมัน</span><span><b id="rtI">--</b>° ไฟ</span><span><b id="rtA">--</b>AFR วัด</span></div>
  <div class="rtx"><em id="rtS" role="status"></em><button class="tb r" id="rtSave">เซฟลงกล่อง</button><button class="tb" id="rtRev" title="กลับไปใช้ค่าจากไฟล์ที่อัด">คืนค่า</button><button class="tb" id="rtEr" title="ล้างค่าที่เซฟไว้ในกล่อง">ล้างที่เซฟ</button><button class="tb" id="rtStop">หยุด</button></div>
 </div>
 <div class="rtset hide" id="rtSet">
- <p class="dim">แก้ค่าในตารางแล้วส่งเข้ากล่องทันทีขณะเครื่องติดอยู่ ใช้ได้กับ <b>Click 160 K2SF-T01</b> ที่อัดไฟล์ Standalone แล้ว</p>
- <div class="card rts"><i>1</i><div><b>ไฟล์ของกล่อง</b><small id="rtF"></small></div><button class="b s" id="rtOpen">เลือกไฟล์</button></div>
- <div class="card rts"><i>2</i><div><b>อัดไฟล์ Standalone (ครั้งแรกครั้งเดียว)</b><small>แอปสร้างจากไฟล์ข้อ 1 แล้วอัดผ่านเกจ ถ้าเคยอัดแล้วข้ามได้</small></div><button class="b s" id="rtMake">สร้างไฟล์ Standalone</button></div>
- <div class="card rts"><i>3</i><div><b>ต่อกล่อง</b><small id="rtL"></small></div><button class="b r" id="rtGo">เริ่มจูนเรียลไทม์</button></div>
+ <div class="sah"><b>จูน Standalone</b><span>แก้ค่าในตารางแล้วส่งเข้ากล่องทันที ขณะเครื่องติดอยู่</span></div>
+ <div class="saw" role="note"><i>!</i><div><b>ต้องอัดไฟล์ Standalone ลงกล่องก่อน 1 ครั้ง ถึงจะจูนได้</b><span>ไฟล์เดิมและไฟล์ 3 โหมดใช้หน้านี้ไม่ได้ ถ้ากล่องเคยอัดไฟล์ Standalone แล้ว ไม่ต้องอัดซ้ำ</span></div></div>
+ <div class="card sas"><h3><i>1</i>เลือกรุ่นรถ</h3><div id="rtM"></div></div>
+ <div class="card sas"><h3><i>2</i>ไฟล์ Standalone ของรุ่นนี้</h3><small id="rtF"></small><div class="rta"><button class="b s" id="rtLib">โหลดจากคลังร้าน</button><button class="b s" id="rtOpen">เปิดไฟล์ .bin ของฉัน</button><button class="b s" id="rtMake"></button></div></div>
+ <div class="card sas"><h3><i>3</i>ต่อกล่องแล้วเริ่มจูน</h3><small id="rtL"></small><div class="rta"><button class="b r" id="rtGo">เริ่มจูน</button></div></div>
  <div class="card hide" id="rtAsk"><b id="rtAskT"></b><div class="rta"><button class="b r" id="rtBox">ใช้ค่าที่อยู่ในกล่อง</button><button class="b s" id="rtMine">ส่งค่าจากไฟล์เข้ากล่อง</button><button class="b s" id="rtNo">ยกเลิก</button></div></div>
  <div class="msg" id="rtMsg" role="status"></div>
  <p class="dim">จูนทีละน้อย 1–2% พร้อมดู AFR จริง ค่าที่ส่งสดจะหายเมื่อปิดกุญแจ จนกว่าจะกด “เซฟลงกล่อง”</p>
@@ -1500,6 +1510,7 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 <div id="vaultStore" hidden>
 <div class="chd"><b>📚 คลังไฟล์</b><span>ไฟล์ของรุ่นรถที่ร้านแชร์ให้คุณ เก็บเข้าแอปแล้วจูนหรืออัดลงกล่องได้เลย</span></div>
 <div class="gf"><input id="libQ" maxlength="40" placeholder="ค้นหารุ่นรถ เช่น Click 160, K2SF" autocomplete="off"></div>
+<div class="lkf" id="libKf" hidden></div>
 <div id="libBody"></div>
 <div class="msg" id="libMsg"></div></div>
 </div></section>
@@ -1795,11 +1806,13 @@ function dlBlob(data,name){const a=document.createElement('a');a.href=URL.create
 /* ---------------- tabs + layout ---------------- */
 let tab='dash';
 function fit(){const r=document.documentElement.style;r.setProperty('--hh',$('header').offsetHeight+'px');r.setProperty('--vh',innerHeight+'px');}
-function showTab(t){
+function showTab(v){
+ // จูน Standalone is a tab of its own but uses the editor of ห้องจูน (section #tune)
+ const t=v==='sa'?'tune':v;if(v==='sa')RT.enter();else if(v==='tune'&&RT.on&&!RT.leave())return;
  const cm=COM_TABS.includes(t);
- document.body.classList.toggle('cmode',cm);$$('#msw button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='com')===cm));if(cm)lastCom=t;else lastTool=t;
+ document.body.classList.toggle('cmode',cm);$$('#msw button').forEach(b=>b.classList.toggle('on',(b.dataset.m==='com')===cm));if(cm)lastCom=t;else lastTool=v;
  document.body.classList.toggle('atHome',t==='home');
- tab=t;$$('#dock button').forEach(b=>b.classList.toggle('on',b.dataset.open===t));$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('section').forEach(s=>s.classList.toggle('on',s.id===t));
+ tab=t;$$('#dock button').forEach(b=>b.classList.toggle('on',b.dataset.open===t));$$('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.t===v));$$('section').forEach(s=>s.classList.toggle('on',s.id===t));
  $('#main').classList.toggle('wide',t==='tune'||t==='afr');document.documentElement.classList.toggle('lock',t==='tune'||t==='afr');scrollTo(0,0);fit();popOff();$('#kp').classList.remove('on');
  linkShow();engShow(t==='engine');if(t==='set')loadCfg();if(t==='tune'){tuneShow();requestAnimationFrame(()=>TZ.after());}if(t==='afr')aDraw();if(t==='ecu')ecuShow();if(t==='graph')gDraw();if(t==='dash')showLive();if(t==='dtc'||t==='dash')status();
  if(cm)comTab(t);
@@ -1976,7 +1989,7 @@ function decodeXdf(buf){
 }
 function tMsg(t,c){const e=$('#tMsg');say('#tMsg',t||'',c);e.classList.toggle('hide',!t);clearTimeout(tMsg.h);if(t)tMsg.h=setTimeout(()=>e.classList.add('hide'),6000);}
 function useXdf(text,name){
- const nx=parseXdf(text);if(RT&&RT.on&&!RT.leave())return;X=nx;$('#xdfName').textContent=name+' · '+X.tables.length+' ตาราง';
+ const nx=parseXdf(text);if(RT&&RT.on){if(tab==='tune')showTab('tune');else RT.leave();if(RT.on)return;}X=nx;$('#xdfName').textContent=name+' · '+X.tables.length+' ตาราง';
  store('xdfName',name);try{localStorage.setItem('xdf',text);}catch(e){try{localStorage.removeItem('xdf');}catch(e2){}}
  $('#xdfForget').classList.remove('hide');
  items=[...X.tables,...X.consts,...X.flags];
@@ -2809,30 +2822,38 @@ class RtEcu extends LT.Ecu{
 }
 const rtWait=ms=>new Promise(r=>setTimeout(r,ms)),RT_INFO=LT.frame(0x72,0x52),RT_LIVE=LT.frame(0x72,0x53),RT_ECM='01046D0D01';
 const rtTables=b=>Object.fromEntries(LT.T.map(t=>[t.id,LT.readTable(b,t)]));
+// the cars this page can tune live: the box program (LT) is made for one ECU each
+const RT_CAR={name:'Honda Click 160',ecu:'K2SF-T01'};
 var RT={on:false,run:0,st:'set',ecu:null,box:null,w:-1,live:null,keep:null,busy:false,sent:0,
  kind(b){if(!b||b.length!==0x40000)return null;const same=k=>LT.PATCH.every(p=>{for(let i=0;i<p[k].length/2;i++)if(b[p[0]+i]!==parseInt(p[k].substr(2*i,2),16))return false;return true;});return same(2)?'live':same(1)?'orig':null;},
  xdf(){const ax=(id,u,a,n,eq,d)=>`<XDFAXIS id="${id}"><EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="${a}" mmedelementsizebits="16" mmedrowcount="${n}"/><units>${u}</units><indexcount>${n}</indexcount><decimalpl>${d}</decimalpl><embedinfo type="1"/><MATH equation="${eq}"/></XDFAXIS>`;
   const nm={fuel1:'น้ำมัน A',fuel2:'น้ำมัน B',fuel3:'น้ำมันรอง',ign1:'องศาไฟ 1',ign2:'องศาไฟ 2',afr:'แลมบ์ดา (เป้าหมาย)'},u={fuel1:'mm³/st',fuel2:'mm³/st',fuel3:'mm³/st',ign1:'°',ign2:'°',afr:'λ'};
-  return parseXdf('<XDFFORMAT version="1.60"><XDFHEADER><CATEGORY index="0x0" name="จูนเรียลไทม์"/></XDFHEADER>'+LT.T.map((t,i)=>`<XDFTABLE uniqueid="${i+1}"><title>${nm[t.id]}</title><CATEGORYMEM index="0" category="1"/>`+
+  return parseXdf('<XDFFORMAT version="1.60"><XDFHEADER><CATEGORY index="0x0" name="จูน Standalone"/></XDFHEADER>'+LT.T.map((t,i)=>`<XDFTABLE uniqueid="${i+1}"><title>${nm[t.id]}</title><CATEGORYMEM index="0" category="1"/>`+
    ax('x','%',LT.TPS_AX,29,'X*0.0976',1)+ax('y','RPM',LT.RPM_AX,35,'X',0)+`<XDFAXIS id="z"><EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="${t.flash}" mmedelementsizebits="${t.w*8}" mmedrowcount="35" mmedcolcount="29"/><units>${u[t.id]}</units><decimalpl>${t.dp}</decimalpl><MATH equation="X*${t.k}"/></XDFAXIS></XDFTABLE>`).join('')+'</XDFFORMAT>');},
- enter(){if(RT.on)return;RT.on=true;RT.keep={X,cur};X=RT.xdf();items=[...X.tables];cur=X.tables[0];undoS=[];redoS=[];RT.st='set';RT.msg('');RT.show();clearInterval(RT.tm);RT.tm=setInterval(RT.look,4000);RT.look();},
+ // the shop's Standalone file for this car
+ shop(){return(libList||[]).find(m=>libKinds(m).includes('sa')&&(/K2SF/i.test(m.ecu)||m.ids.includes(RT_ECM.slice(0,6))));},
+ enter(){if(RT.on){RT.show();return;}if(!libList&&unlocked())libShow().then(()=>RT.show());RT.on=true;RT.keep={X,cur};X=RT.xdf();items=[...X.tables];cur=X.tables[0];undoS=[];redoS=[];RT.st='set';RT.msg('');RT.show();clearInterval(RT.tm);RT.tm=setInterval(RT.look,4000);RT.look();},
  // waiting for the key: ask the gauge which box it sees
  look(){if(RT.on&&RT.st==='set'&&LINK&&tab==='tune'&&!FL.job)getJ('/cfg').then(c=>{cfg={...cfg,...c};if(RT.on&&RT.st==='set')RT.show();}).catch(()=>{});},
  leave(){if(!RT.on)return true;if(RT.busy){tMsg('กำลังเขียนลงกล่อง รอให้เสร็จก่อน','warn');return false;}
+  if(RT.st==='go'&&!confirm('ออกจากจูน Standalone?\nค่าที่ยังไม่ได้เซฟลงกล่องจะหายเมื่อปิดกุญแจ'))return false;
   RT.stop();clearInterval(RT.tm);RT.on=false;const k=RT.keep;RT.keep=null;X=k.X;items=X?[...X.tables,...X.consts,...X.flags]:[];cur=items.includes(k.cur)?k.cur:null;undoS=[];redoS=[];RT.show();ready();return true;},
  stop(){RT.run++;RT.st='set';RT.ecu=null;RT.box=null;RT.live=null;RT.show();},
  msg(t,c){say('#rtMsg',t||'',c);},
  // ---- what is on the screen
  show(){const s=$('#tune'),set=RT.on&&RT.st!=='go';s.classList.toggle('rt',RT.on);s.classList.toggle('rtset',set);
-  $$('#rtSeg button').forEach(b=>{const on=(b.dataset.m==='rt')===RT.on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
   $('#rtSet').classList.toggle('hide',!set);$('#rtBar').classList.toggle('hide',!RT.on||set);
   if(!RT.on)return;
   if(set){const k=RT.kind(BIN),ecm=LINK&&cfg.ecm||'';
-   $('#rtF').textContent=!BIN?'เปิดไฟล์ .bin ที่อ่านจากกล่องคันนี้':k?binName+(k==='live'?' · เป็นไฟล์ Standalone แล้ว ✓':' · ใช้ได้ ✓'):binName+' · ไม่ใช่ไฟล์ Click 160 K2SF-T01 ใช้โหมดนี้ไม่ได้';
-   $('#rtF').className=!BIN?'':k?'ok':'err';$('#rtMake').disabled=!k||RT.st!=='set';$('#rtGo').disabled=!k||RT.st!=='set';
-   $('#rtMake').textContent=k==='live'?'อัดไฟล์นี้ลงกล่อง':'สร้างไฟล์ Standalone';
+   const sm=RT.shop(),other=(libList||[]).filter(m=>m!==sm&&libKinds(m).includes('sa'));
+   $('#rtM').innerHTML='<div class="sam on"><span class="lbt">160</span><span><b>'+RT_CAR.name+'</b><small>กล่อง '+RT_CAR.ecu+' · จูนสดได้</small></span><small class="ok">✓ เลือกอยู่</small></div>'+
+    other.map(m=>'<button class="sam" data-sm="'+esc(m.id)+'"><span class="lbt">'+libTile(m)+'</span><span><b>'+esc(m.model)+'</b><small>มีไฟล์ในคลัง แต่แอปยังจูนสดรุ่นนี้ไม่ได้</small></span><small>ดูไฟล์ ›</small></button>').join('');
+   $('#rtF').textContent=!BIN?'ยังไม่ได้เปิดไฟล์':k==='live'?binName+' · เป็นไฟล์ Standalone พร้อมอัดและจูน ✓':k?binName+' · เป็นไฟล์เดิมของรุ่นนี้ กดสร้างไฟล์ Standalone ก่อน':binName+' · ไม่ใช่ไฟล์ของ '+RT_CAR.name+' กล่อง '+RT_CAR.ecu;
+   $('#rtF').className=!BIN?'':k==='live'?'ok':k?'':'err';$('#rtMake').classList.toggle('hide',!k);$('#rtMake').disabled=RT.st!=='set';$('#rtGo').disabled=!k||RT.st!=='set';
+   $('#rtLib').disabled=!sm;$('#rtLib').textContent=sm?'โหลดจากคลังร้าน':libList?'คลังร้านยังไม่มีไฟล์รุ่นนี้':'คลังร้าน · ต่อเน็ตเพื่อโหลดรายการ';
+   $('#rtMake').textContent=k==='live'?'⚡ อัดไฟล์นี้ลงกล่อง':'สร้างไฟล์ Standalone';
    $('#rtL').textContent=!LINK?'ยังไม่ได้ต่อเกจ':!cfg.lt?'เกจต้องอัปเดตเฟิร์มแวร์ก่อนถึงใช้โหมดนี้ได้':ecm&&ecm!==RT_ECM?'กล่องนี้คือ '+ecm+' ไม่ใช่ K2SF-T01':ecm?'เจอกล่อง K2SF-T01 แล้ว ✓':'ต่อเกจแล้ว — เปิดกุญแจรถ';
-   $('#rtL').className=LINK&&cfg.lt&&ecm===RT_ECM?'ok':'';$('#rtAsk').classList.toggle('hide',RT.st!=='ask');$('#rtGo').textContent=RT.st==='join'?'กำลังต่อกล่อง…':'เริ่มจูนเรียลไทม์';}
+   $('#rtL').className=LINK&&cfg.lt&&ecm===RT_ECM?'ok':'';$('#rtAsk').classList.toggle('hide',RT.st!=='ask');$('#rtGo').textContent=RT.st==='join'?'กำลังต่อกล่อง…':'เริ่มจูน';}
   else{tuneShow();RT.bar();}
  },
  bar(){const v=RT.live,f=(x,d)=>v?x.toFixed(d):'--';
@@ -2918,7 +2939,7 @@ var RT={on:false,run:0,st:'set',ecu:null,box:null,w:-1,live:null,keep:null,busy:
   RT.busy=false;if(bad)alert(bad+(op?'\n\nถ้าการเซฟไม่จบ ให้กดเซฟอีกครั้งหรือกดล้างที่เซฟให้สำเร็จก่อน ห้ามอัดไฟล์เดิมโรงงานกลับทั้งที่ยังค้าง เพราะกล่องอาจไม่ติด':''));else tMsg(done,'ok');
   if(RT.on&&RT.run===id)RT.loop(++RT.run);}
 };
-$('#rtSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m==='rt')RT.enter();else RT.leave();};
+$('#rtM').onclick=e=>{const b=e.target.closest('[data-sm]');if(b)libGo(b.dataset.sm,'sa');};$('#rtLib').onclick=()=>{const m=RT.shop();if(m)libGo(m.id,'sa');};
 $('#rtOpen').onclick=()=>fileWin('bin');$('#rtMake').onclick=()=>RT.make();$('#rtGo').onclick=()=>RT.start();
 $('#rtBox').onclick=()=>{RT.adopt(RT.box);RT.go();};$('#rtMine').onclick=()=>RT.go();$('#rtNo').onclick=()=>{RT.stop();RT.msg('');};
 $('#rtSave').onclick=()=>RT.act(1);$('#rtRev').onclick=()=>RT.act(0);$('#rtEr').onclick=()=>RT.act(2);
@@ -4350,13 +4371,15 @@ $('#chPick').onclick=e=>{if(e.target.closest('[data-attx]')){cAtt=null;attPick('
    The shop shares a version with everyone approved (audience 'all') or with chosen customers (uids).
    The list and the versions seen are kept on the phone: they open at once, also with no internet. settings/libIndex.at
    changes whenever the shop changes the library, so an unchanged library costs one read instead of one per model */
+const KINDS=[['std','ไฟล์เดิม','ไฟล์ธรรมดาจากโรงงาน ใช้จูนปกติหรือคืนค่าเดิม','เดิม'],['m3','ไฟล์ระบบ 3 โหมด','ไฟล์ที่ใส่ระบบ 3 โหมดแล้ว','3M'],['sa','ไฟล์จูน Standalone','อัดลงกล่องก่อน 1 ครั้ง แล้วจูนสดได้','⚡']],kindOf=k=>KINDS.some(x=>x[0]===k)?k:'std',libKinds=m=>Array.isArray(m.kinds)?m.kinds:[];
+let libK='',libWant='';
 let libList=null,libSel=null,libVerMap=new Map(),libBusy='';
 const libNet=p=>Promise.race([p,zz(9000).then(()=>{throw new Error('net');})]);
 // the car's ECU (first 3 bytes of its ECM ID) against the IDs found in the shop's files
 const myEcm=()=>{const g=acGaugeLocal(),e=String(load('lastEcm','')||(g&&g.ecm)||'').toUpperCase();return /^[0-9A-F]{6,}$/.test(e)&&e.slice(6)!=='0000'?e.slice(0,6):'';};
 function ecmSeen(e){e=String(e||'').toUpperCase();if(/^[0-9A-F]{6,}$/.test(e)&&e.slice(6)!=='0000'&&load('lastEcm','')!==e)store('lastEcm',e);}
 const libFit=ids=>{const e=myEcm(),a=(ids||[]).filter(Boolean);return !e||!a.length?0:a.includes(e)?1:-1;};   // 1 = this car, -1 = another one, 0 = not known
-function libStore(){const u=curUser(),c=load('libC',null);return c&&u&&c.uid===u.uid?c:{uid:u?u.uid:'',ver:0,list:null,v:{}};}
+function libStore(){const u=curUser(),c=load('libC',null);return c&&u&&c.uid===u.uid?c.k===2?c:{...c,ver:0,v:{},k:2}:{k:2,uid:u?u.uid:'',ver:0,list:null,v:{}};}
 // what is in the app: libGot[NAME.BIN] = {vid, t}; t = the time it was stored, another time = the customer changed it
 async function libHave(v){
  const f=v.bin||v.xdf;if(!f)return '';const g=load('libGot',{})[f.name],e=(await LIB.ls(v.bin?'/MAPS':'/XDF')).find(x=>x.n===f.name);
@@ -4371,29 +4394,33 @@ async function libShow(force){
   let ver=0;try{const i=await libNet(fs.getDoc(fs.doc(db,'settings','libIndex')));ver=i.exists()?tms(i.data().at):0;}catch(e){if(e.message==='net')throw e;}
   if(!force&&libList&&ver&&c.ver===ver)return;
   const s=await libNet(fs.getDocs(fs.collection(db,'library')));
-  const list=s.docs.map(d=>{const x=d.data();return{id:d.id,model:String(x.model||d.id),year:String(x.year||''),ecu:String(x.ecu||''),note:String(x.note||''),ids:Array.isArray(x.ids)?x.ids:[],at:tms(x.at)};});
+  const list=s.docs.map(d=>{const x=d.data();return{id:d.id,model:String(x.model||d.id),year:String(x.year||''),ecu:String(x.ecu||''),note:String(x.note||''),ids:Array.isArray(x.ids)?x.ids:[],kinds:Array.isArray(x.kinds)?x.kinds.filter(k=>kindOf(k)===k):[],at:tms(x.at)};});
   // versions whose model did not change stay
   const v={};for(const m of list){const o=c.v&&c.v[m.id];if(o&&o.at===m.at)v[m.id]=o;}
-  store('libC',{uid:fbUser.uid,ver,list,v});libList=list;if(!libSel)libRender();
+  store('libC',{k:2,uid:fbUser.uid,ver,list,v});libList=list;if(!libSel)libRender();
  }catch(e){off(e&&e.code==='permission-denied'?'ร้านยังไม่ได้เปิดคลังให้ หรือบัญชียังไม่ได้รับอนุมัติ':'เปิดคลังไฟล์ไม่ได้ — ตรวจอินเทอร์เน็ตแล้วลองใหม่');}}
 const libTile=m=>{const s=String(m.model||m.id),n=(s.match(/\d{2,4}(?!\d)/g)||[]).find(x=>!/^20\d\d$/.test(x));return esc(n||s.replace(/^honda\s+/i,'').slice(0,3).toUpperCase());};
 function libCard(m,i,mine){
  const seen=load('libSeen',{}),nw=m.at&&Date.now()-m.at<14*86400000&&(seen[m.id]||0)<m.at;
  return '<button class="lbc'+(mine?' mine':'')+'" style="--i:'+Math.min(i,14)+'" data-lm="'+esc(m.id)+'"><span class="lbt">'+libTile(m)+'</span><span><b>'+esc(m.model)+'</b><small>'+esc([m.year,m.ecu].filter(Boolean).join(' · ')||'-')+'</small>'+
-  (mine?'<span class="lbg g">✓ ตรงกับรถของคุณ</span>':'')+(nw?'<span class="lbg r">ใหม่</span>':'')+'</span><span class="dim">›</span></button>';}
+  (mine?'<span class="lbg g">✓ ตรงกับรถของคุณ</span>':'')+(nw?'<span class="lbg r">ใหม่</span>':'')+'<span>'+KINDS.filter(k=>libKinds(m).includes(k[0])).map(k=>'<span class="lkt k-'+k[0]+'">'+k[1]+'</span>').join('')+'</span></span><span class="dim">›</span></button>';}
 function libRender(note){
  if(!libList)return;
+ $('#libKf').innerHTML=[['','ทุกประเภท'],...KINDS].map(k=>'<button type="button" class="k-'+k[0]+(libK===k[0]?' on':'')+'" data-lk="'+k[0]+'" aria-pressed="'+(libK===k[0])+'">'+k[1]+'</button>').join('');$('#libKf').hidden=false;
  const q=($('#libQ').value||'').trim().toLowerCase(),e=myEcm();
- const rows=libList.filter(m=>!q||[m.model,m.ecu,m.year,m.id].join(' ').toLowerCase().includes(q)).sort((a,c)=>a.model.localeCompare(c.model,'th',{numeric:true}));
+ const rows=libList.filter(m=>(!libK||libKinds(m).includes(libK)||(libK==='std'&&!libKinds(m).length))&&(!q||[m.model,m.ecu,m.year,m.id].join(' ').toLowerCase().includes(q))).sort((a,c)=>a.model.localeCompare(c.model,'th',{numeric:true}));
  const mine=rows.filter(m=>libFit(m.ids)===1),rest=rows.filter(m=>libFit(m.ids)!==1);let h='';
  if(note)h+='<div class="wzx info" style="margin-top:10px">'+note+'</div>';
  if(mine.length)h+='<div class="lbh">รถของคุณ</div>'+mine.map((m,i)=>libCard(m,i,true)).join('');
  else if(!e&&rows.length)h+='<div class="dim" style="margin:10px 2px 0">ต่อเกจตอนเปิดกุญแจรถสักครั้ง แอปจะจำรหัสกล่อง แล้วเลือกไฟล์ที่ตรงกับรถให้เอง</div>';
  h+=rest.length?'<div class="lbh">'+(mine.length?'รุ่นอื่น':'ทุกรุ่น')+' · '+rest.length+'<button class="b s" id="libRe" type="button">↻ โหลดใหม่</button></div>'+rest.map((m,i)=>libCard(m,i+mine.length,false)).join(''):'';
- $('#libBody').innerHTML=rows.length?h:'<div class="cempty">'+(libList.length?'ไม่พบรุ่นที่ค้นหา':'ยังไม่มีไฟล์ในคลัง')+'</div>';}
+ $('#libBody').innerHTML=rows.length?h:'<div class="cempty">'+(libList.length?(libK&&!q?'ยังไม่มีรุ่นไหนมี'+KINDS.find(k=>k[0]===libK)[1]:'ไม่พบรุ่นที่ค้นหา'):'ยังไม่มีไฟล์ในคลัง')+'</div>';}
 $('#libQ').oninput=()=>{libSel=null;libRender();};
+$('#libKf').onclick=e=>{const b=e.target.closest('[data-lk]');if(b){libK=b.dataset.lk;libRender();}};
+// open one model of the shop's library from another page
+async function libGo(mid,kind){showTab('lib');window.Neon?.vault(true);for(let i=0;i<40&&!libList;i++)await zz(150);libWant=kind||'';if(libList&&tab==='lib')libOpen(mid);}
 async function libOpen(mid){
- libSel=mid;libVerMap=new Map();say('#libMsg','');
+ libSel=mid;libVerMap=new Map();$('#libKf').hidden=true;say('#libMsg','');
  const m=(libList||[]).find(x=>x.id===mid)||{id:mid,model:mid,ids:[]},seen=load('libSeen',{});seen[mid]=Date.now();store('libSeen',seen);
  $('#libBody').innerHTML='<button class="b s" id="libBack" type="button" style="margin-top:10px">‹ รายการรุ่น</button><div class="lbc" style="cursor:default;margin-top:10px;grid-template-columns:58px 1fr"><span class="lbt">'+libTile(m)+'</span><span><b>'+esc(m.model)+'</b><small>'+esc([m.year,m.ecu].filter(Boolean).join(' · '))+'</small>'+(m.note?'<small>'+esc(m.note)+'</small>':'')+'</span></div><div id="libVer"><div class="cempty">กำลังโหลด...</div></div>';
  scrollTo(0,0);
@@ -4402,20 +4429,24 @@ async function libOpen(mid){
  if(!fbUser||!navigator.onLine){if(!o)$('#libVer').innerHTML='<div class="cempty">ต้องต่ออินเทอร์เน็ตเพื่อดูไฟล์ของรุ่นนี้ครั้งแรก</div>';return;}
  try{const {fs,db}=await libNet(fbInit()),col=fs.collection(db,'library',mid,'versions');
   const qs=[fs.getDocs(fs.query(col,fs.where('audience','==','all'))),fs.getDocs(fs.query(col,fs.where('uids','array-contains',fbUser.uid)))];
-  const all=new Map();(await libNet(Promise.all(qs))).forEach(s=>s.docs.forEach(d=>{const x=d.data();all.set(d.id,{id:d.id,label:String(x.label||'เวอร์ชัน'),note:String(x.note||''),at:tms(x.at),bin:x.bin||null,xdf:x.xdf||null});}));
+  const all=new Map();(await libNet(Promise.all(qs))).forEach(s=>s.docs.forEach(d=>{const x=d.data();all.set(d.id,{id:d.id,kind:kindOf(x.kind),label:String(x.label||'เวอร์ชัน'),note:String(x.note||''),at:tms(x.at),bin:x.bin||null,xdf:x.xdf||null});}));
   const list=[...all.values()].sort((a,b)=>b.at-a.at),n=libStore();n.v=n.v||{};n.v[mid]={at:m.at,list};if(n.uid)store('libC',n);
   if(libSel===mid&&!libBusy)await libVers(mid,list);
  }catch(e){if(libSel===mid&&!o)$('#libVer').innerHTML='<div class="cempty">โหลดไม่ได้ — ตรวจอินเทอร์เน็ตแล้วลองใหม่</div>';}}
-const libAct=(v,st)=>(st?'<button class="b r" type="button" data-lvfl="'+esc(v.id)+'"'+(v.bin?'':' disabled')+'>⚡ อัด ECU</button><button class="b" type="button" data-lvtune="'+esc(v.id)+'">เปิดในห้องจูน</button>':'')+
+const libAct=(v,st)=>(st?'<button class="b r" type="button" data-lvfl="'+esc(v.id)+'"'+(v.bin?'':' disabled')+'>⚡ อัด ECU</button>'+(v.kind==='sa'?'<button class="b" type="button" data-lvsa="'+esc(v.id)+'">จูน Standalone</button>':'')+'<button class="b" type="button" data-lvtune="'+esc(v.id)+'">เปิดในห้องจูน</button>':'')+
  (st==='got'?'':'<button class="b '+(st?'':'r')+'" type="button" data-lvget="'+esc(v.id)+'">⬇ '+(st?'โหลดต้นฉบับใหม่':'เก็บเข้าแอป')+'</button>');
 async function libVers(mid,list){
  const st=await Promise.all(list.map(v=>libHave(v).catch(()=>'')));if(libSel!==mid)return;
  libVerMap=new Map(list.map(v=>[v.id,v]));
- $('#libVer').innerHTML=list.length?list.map((v,i)=>{const f=libFit(v.bin&&v.bin.id?[v.bin.id]:[]);return '<div class="lbv2" style="--i:'+i+'"><b>'+esc(v.label)+'</b><div>'+
-   (f===1?'<span class="lbg g">✓ ตรงกับรถของคุณ</span>':f===-1?'<span class="lbg y">รหัสไม่ตรงกับรถของคุณ</span>':'')+(i===0&&list.length>1?'<span class="lbg r">ล่าสุด</span>':'')+(st[i]?'<span class="lbg c">'+(st[i]==='got'?'อยู่ในแอปแล้ว':'อยู่ในแอป · คุณแก้ไขแล้ว')+'</span>':'')+'</div>'+
-   (v.note?'<p>'+esc(v.note)+'</p>':'')+'<small>'+[v.at?new Date(v.at).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'',v.bin?'BIN '+attSz(v.bin.size):'',v.xdf?'XDF '+attSz(v.xdf.size):''].filter(Boolean).join(' · ')+'</small>'+
-   '<div class="bt">'+libAct(v,st[i])+'</div></div>';}).join('')
-  :'<div class="cempty">ร้านยังไม่ได้แชร์ไฟล์รุ่นนี้ให้คุณ</div>';}
+ const part=(k,f)=>'<div'+(f?'':' class="off"')+'><b>'+k+'</b><span>'+(f?esc(f.name)+'<br>'+attSz(f.size):'ไม่มีไฟล์นี้')+'</span></div>';
+ const card=(v,i,newest)=>{const f=libFit(v.bin&&v.bin.id?[v.bin.id]:[]),s=st[list.indexOf(v)];return '<div class="lbv2" style="--i:'+i+'"><b>'+esc(v.label)+'</b><div>'+
+   (f===1?'<span class="lbg g">✓ ตรงกับรถของคุณ</span>':f===-1?'<span class="lbg y">รหัสไม่ตรงกับรถของคุณ</span>':'')+(newest?'<span class="lbg r">ล่าสุด</span>':'')+(s?'<span class="lbg c">'+(s==='got'?'อยู่ในแอปแล้ว':'อยู่ในแอป · คุณแก้ไขแล้ว')+'</span>':'')+'</div>'+
+   (v.note?'<p>'+esc(v.note)+'</p>':'')+(v.at?'<small>'+new Date(v.at).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'})+'</small>':'')+
+   '<div class="lkp">'+part('BIN',v.bin)+part('XDF',v.xdf)+'</div><div class="bt">'+libAct(v,s)+'</div></div>';};
+ $('#libVer').innerHTML=list.length?KINDS.map(([k,name,sub,ic])=>{const a=list.filter(v=>kindOf(v.kind)===k);
+   return '<div class="lks k-'+k+'" data-ks="'+k+'"><h3><i>'+ic+'</i><span>'+name+'<small>'+sub+'</small></span></h3>'+(a.length?card(a[0],0,a.length>1)+(a.length>1?'<details><summary>เวอร์ชันก่อนหน้า '+(a.length-1)+' ไฟล์</summary>'+a.slice(1).map((v,i)=>card(v,i+1)).join('')+'</details>':''):'<div class="no">ร้านยังไม่ได้ลงไฟล์ประเภทนี้</div>')+'</div>';}).join('')
+  :'<div class="cempty">ร้านยังไม่ได้แชร์ไฟล์รุ่นนี้ให้คุณ</div>';
+ const w=libWant&&$('#libVer [data-ks="'+libWant+'"]');if(w){libWant='';w.scrollIntoView({block:'start'});}}
 // one version → BIN / XDF into the app (same 8.3 names as the shop's); every file is checked before it replaces anything
 async function libGet(btn){
  const mid=libSel,vid=btn.dataset.lvget,v=libVerMap.get(vid);if(!v||!mid||libBusy)return;
@@ -4444,23 +4475,25 @@ async function libGet(btn){
   for(const [dir,n,raw] of out){const old=await LIB.get(dir+n);
    if(old&&!sameBytes(old,raw.buffer)&&!confirm(n+' มีอยู่ในแอปแล้ว (คนละไฟล์กัน)\nแทนที่ด้วยไฟล์ของร้าน?'))throw new Error('ยกเลิก — ไฟล์เดิมยังอยู่');}
   for(const [dir,n,raw] of out)await LIB.put(dir+n,raw.buffer);
-  const got=load('libGot',{});for(const [dir,n] of out){const e=(await LIB.ls(dir.slice(0,-1))).find(x=>x.n===n);got[n]={vid,t:e?e.t:0};}store('libGot',got);
+  const got=load('libGot',{});for(const [dir,n] of out){const e=(await LIB.ls(dir.slice(0,-1))).find(x=>x.n===n);got[n]={vid,t:e?e.t:0,kind:kindOf(v.kind),model:String(((libList||[]).find(x=>x.id===mid)||{}).model||mid)};}store('libGot',got);
   clearInterval(tick);bar.style.width='100%';pc.textContent='100%';tx.textContent='เก็บเข้าแอปแล้ว ✓';await zz(450);
   // how often this version was taken (the shop sees it); must never stop the download
   fs.setDoc(fs.doc(db,'library',mid,'versions',vid,'dl',fbUser.uid),{uid:fbUser.uid,n:fs.increment(1),at:fs.serverTimestamp()},{merge:true}).catch(()=>{});
   libBusy='';const c=libStore().v[mid];if(libSel===mid)await libVers(mid,c?c.list:[...libVerMap.values()]);loadBins();loadXdfs();
  }catch(x){clearInterval(tick);libBusy='';if(document.contains(bt))bt.innerHTML=keep;say('#libMsg',x.message==='net'?'อินเทอร์เน็ตไม่ตอบ — ลองใหม่':x.code?'โหลดไม่สำเร็จ ('+x.code+')':x.message||'โหลดไม่สำเร็จ — ลองใหม่','err');}}
+// Standalone page: it has its own tables, only the BIN is opened
+async function libSa(v){if(!v||!v.bin)return;showTab('sa');if(RT.on)await loadBinSd(v.bin.name);}
 async function libTune(v){
- if(!v)return;
+ if(!v)return;if(RT.on){showTab('tune');if(RT.on)return;}
  if(v.xdf)await loadXdfSd(v.xdf.name,false);     // XDF first: the BIN opens with it
  if(v.bin)await loadBinSd(v.bin.name);
  showTab('tune');}
 $('#libBody').onclick=e=>{
- const q=s=>e.target.closest(s),m=q('[data-lm]'),g=q('[data-lvget]'),t=q('[data-lvtune]'),f=q('[data-lvfl]');
+ const q=s=>e.target.closest(s),m=q('[data-lm]'),g=q('[data-lvget]'),t=q('[data-lvtune]'),sa=q('[data-lvsa]'),f=q('[data-lvfl]');
  if(q('#libRe')){libShow(true);return;}
  if(libBusy)return;
  if(q('#libBack')){libSel=null;libRender();}
- else if(m)libOpen(m.dataset.lm);else if(g)libGet(g);else if(t)libTune(libVerMap.get(t.dataset.lvtune));
+ else if(m)libOpen(m.dataset.lm);else if(g)libGet(g);else if(sa)libSa(libVerMap.get(sa.dataset.lvsa));else if(t)libTune(libVerMap.get(t.dataset.lvtune));
  else if(f){const v=libVerMap.get(f.dataset.lvfl);if(v&&v.bin)flOpen(v.bin.name);}};
 
 /* ================= flash the ECU from the app (gauge FW 6.1+) =================
@@ -5793,13 +5826,13 @@ function arc(cx,cy,r,a,b){let pt=t=>[cx+r*Math.sin(t*Math.PI/180),cy-r*Math.cos(
 function dial(x,y,r,v){return '<g fill="none" stroke-linecap="butt">'+many(65,i=>'<path transform="rotate('+(-122+i*244/64)+' '+x+' '+y+')" d="M'+x+' '+(y-r)+'v'+(r*(i%4?.086:.134))+'" stroke="'+(i<=64*v?(i<46?'#50f4e0':'#ff314d'):i>47?'#9e233e':'#343e50')+'" stroke-width="'+r*.047+'"/>')+'<path d="'+arc(x,y,r*1.05,-122,-122+244*v)+'" stroke="#42ffdf" stroke-width="1.7"/>'+many(9,i=>'<text x="'+(x+r*.73*Math.sin((-122+i*30.5)*Math.PI/180))+'" y="'+(y-r*.73*Math.cos((-122+i*30.5)*Math.PI/180)+r*.044)+'" fill="'+(i>5?'#ff4356':'#d6deea')+'" text-anchor="middle" font-family="B" font-size="'+r*.125+'">'+i*2+'</text>')+'</g>'}
 function device(){return '<svg class="machine" viewBox="0 0 276 224"><defs><linearGradient id="body" x2=".56" y2="1"><stop stop-color="#9298a9"/><stop offset=".1" stop-color="#2c303c"/><stop offset=".5" stop-color="#11141e"/><stop offset=".83" stop-color="#383748"/><stop offset="1" stop-color="#0c0d14"/></linearGradient><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#222837"/><stop offset=".49" stop-color="#080d16"/><stop offset=".5" stop-color="#060811"/><stop offset="1" stop-color="#130e1d"/></linearGradient></defs><g transform="matrix(.94 -.14 .13 .94 2 34)">'+many(13,i=>'<rect x="'+(17-i*.88)+'" y="'+(23-i)+'" width="240" height="177" rx="22" fill="'+(i===2?'#fa294a':i%3?'#0e0e14':'#292331')+'"/>')+'<rect x="5" y="9" width="240" height="177" rx="21" fill="url(#body)" stroke="#81818e"/><rect x="9" y="13" width="232" height="169" rx="18" stroke="#383844" stroke-width="1.5" fill="#15171f"/><rect x="18" y="20" width="214" height="147" rx="11" stroke="#050507" stroke-width="5" fill="url(#glass)"/><path d="M23 133L77 26h36L58 133zM67 133l55-107h15L82 133z" opacity=".13" fill="#ff2046"/><path d="M25 117L224 73M25 125l199-44" stroke="#ff364c" opacity=".36"/><g font-family="B" text-anchor="middle"><text x="124" y="104" font-size="48" fill="#fff">FR <tspan fill="#ff364c">TUNE</tspan></text><text x="124" y="124" font-family="Arial" font-size="8" letter-spacing="4" fill="#bdd3e6">SMARTGAUGE</text></g><image href="data:image/png;base64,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" x="89" y="171" width="72" height="10"/>'+[[18,21],[231,21],[18,174],[231,174]].map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="4.4" fill="#090a0e" stroke="#53545b"/><path d="M'+(x-2)+' '+(y+2)+'l4-4" stroke="#656670" stroke-width="1.5"/>').join('')+'</g></svg>'}
 function tunnel(){return floor(255,184)+'<svg class="lines" viewBox="0 0 390 255" preserveAspectRatio="none"><defs><filter id="glow"><feGaussianBlur stdDeviation="5"/></filter></defs>'+many(2,i=>'<g transform="'+(i?'translate(390) scale(-1 1)':'')+'">'+many(14,j=>'<path d="M0 '+(55+j*10)+'L144 184" stroke="#ff1f45" opacity="'+(.09+.15*Math.sin(j*.2))+'" stroke-width=".7"/>')+'<path d="M-10 152L128 184H0" stroke="#fa153f" fill="#ff134215" stroke-width="3" filter="url(#glow)"/><path d="M-5 152L128 184H0" stroke="#ff445e" fill="none" stroke-width="1.5" class="trail" stroke-dasharray="30 70"/></g>')+many(63,i=>'<path transform="rotate('+(-94+i*188/62)+' 195 166)" stroke="'+(i%5?'#813040':'#ff4161')+'" stroke-width="'+(i%5?1.2:2.1)+'" d="M195 15v'+(i%5?6:11)+'"/>')+'<g fill="none"><path d="'+arc(195,166,134,-97,97)+'" stroke="#ed254b" opacity=".36"/><path d="'+arc(195,166,134,-97,-40)+'" stroke="#f71b40" stroke-width="5" filter="url(#glow)"/><path d="'+arc(195,166,134,-97,-40)+'" stroke="#ff4d68" stroke-width="2"/><path d="'+arc(195,166,134,40,97)+'" stroke="#ff4d68" stroke-width="2"/></g></svg>'}
-const R='#ff5167',T='#53f2dd',B='#709fff',V='#b79afa',A='#ffb36c',titles={admin:'คลังแอดมิน',home:'หน้าหลัก',dash:'เกจสด',tune:'ห้องจูน',ecu:'อัดไฟล์ ECU',menu:'เมนูทั้งหมด',update:'อัปเดตเกจ',graph:'กราฟสด',afr:'เก็บ AFR',dtc:'รหัสเสีย',set:'ตั้งค่าเกจ',wifi:'เชื่อมต่อเกจ',display:'หน้าปัด',alerts:'แจ้งเตือน',logo:'โลโก้เปิดเครื่อง',lib:'คลังไฟล์',group:'แชทกลุ่ม',shop:'แชทกับร้าน',news:'ประกาศ',contact:'ติดต่อร้าน',me:'บัญชีของฉัน',bike:'เลือกรุ่นรถ',history:'ประวัติการอัด',service:'เครื่องมือ ECU',data:'Data Live'}
+const R='#ff5167',T='#53f2dd',B='#709fff',V='#b79afa',A='#ffb36c',titles={admin:'คลังแอดมิน',home:'หน้าหลัก',dash:'เกจสด',tune:'ห้องจูน',sa:'จูน Standalone',ecu:'อัดไฟล์ ECU',menu:'เมนูทั้งหมด',update:'อัปเดตเกจ',graph:'กราฟสด',afr:'เก็บ AFR',dtc:'รหัสเสีย',set:'ตั้งค่าเกจ',wifi:'เชื่อมต่อเกจ',display:'หน้าปัด',alerts:'แจ้งเตือน',logo:'โลโก้เปิดเครื่อง',lib:'คลังไฟล์',group:'แชทกลุ่ม',shop:'แชทกับร้าน',news:'ประกาศ',contact:'ติดต่อร้าน',me:'บัญชีของฉัน',bike:'เลือกรุ่นรถ',history:'ประวัติการอัด',service:'เครื่องมือ ECU',data:'Data Live'}
 const tap=(id,content,cls='',extra='')=>'<button class="'+cls+'" data-neon="'+id+'" '+extra+'>'+content+'</button>',icon=(id,k)=>tap(id,I(k),'icon','aria-label="'+(titles[id]||id)+'"'),tile=(k,c)=>'<span class="tile tint" style="--ink:'+c+'">'+I(k)+'</span>',action=(id,t,k='',q='')=>tap(id,(k?I(k):'')+t,'btn '+q),h=(t,id='',txt='ดูทั้งหมด')=>'<div class="between h2"><b>'+t+'</b>'+(id?tap(id,txt+I('next')):'')+'</div>',row=(id,k,t,d='',c='#c5cbdd',end=I('next'))=>tap(id,tile(k,c)+'<span><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span>'+end,'row'),group=(...a)=>'<div class="group">'+a.join('')+'</div>',pan=(s)=>'<div class="panel">'+s+'</div>',gap='<div style="height:15px"></div>',badge=(txt)=>'<span class="badge"><i class="dot"></i>'+txt+'</span>',tabs=(a,j=0)=>'<div class="tabs">'+a.map((t,i)=>tap('!tab',t,i===j?'active':'')).join('')+'</div>',field=(label,values)=>'<label class="label">'+label+'</label><select class="select">'+values.split('|').map(x=>'<option>'+x+'</option>').join('')+'</select>',toggle=(k,t,active=true)=>row('!toggle',k,t,'',T,'<span class="switch '+(active?'active':'')+'"></span>')
 function quick(entries){return '<div class="shortcuts">'+entries.map(([id,k,t,c])=>tap(id,tile(k,c)+t)).join('')+'</div>'}
 function home(){return '<div class="hero hhome">'+floor(248,178)+'<svg class="lines" viewBox="0 0 390 248" preserveAspectRatio="none">'+many(14,i=>'<path d="M90 '+(170+i*4)+'L390 '+(12+i*9)+'" stroke="#ff2745" opacity="'+(.08+.14*(i%4))+'" stroke-width="'+(i%4===1?2:.55)+'" class="trail" stroke-dasharray="'+(30+i*5)+' 120"/>')+'</svg>'+tap('bike','<small id="nMake"></small><span id="nBike" class="num"></span><span class="sub" id="nLink"></span><span class="id" id="nId"></span>','bike')+device()+'<div class="deviceId"><div class="cap">SMARTGAUGE</div><div class="num" id="nVersion"></div></div></div>'+
  tap('update',tile('update',R)+'<span class="grow"><b id="nTitle"></b><small style="display:block" id="nNote"></small></span>'+I('next'),'banner flex')+
  h('เครื่องมือด่วน','menu')+quick([['graph','graph','กราฟสด',T],['afr','afr','เก็บ AFR',B],['dtc','dtc','รหัสเสีย',A],['lib','lib','คลังไฟล์',V]])+
- h('เกจของฉัน','set','ตั้งค่า')+group(row('display','display','หน้าปัด','26 แบบ • Data Live + Speed',R),row('engine','engine','จำลองเครื่องยนต์','คำนวณ CC และกำลังอัด แบบ 3 มิติ',A),row('ecu','ecu','เครื่องมือ ECU','อ่านข้อมูลและจัดการกล่อง',T),row('shop','shop','แชทกับร้าน','สอบถามหรือส่งไฟล์',V))}
+ h('เกจของฉัน','set','ตั้งค่า')+group(row('display','display','หน้าปัด','26 แบบ • Data Live + Speed',R),row('sa','tune','จูน Standalone','จูนสดขณะเครื่องติด แยกตามรุ่นรถ',T),row('engine','engine','จำลองเครื่องยนต์','คำนวณ CC และกำลังอัด แบบ 3 มิติ',A),row('ecu','ecu','เครื่องมือ ECU','อ่านข้อมูลและจัดการกล่อง',T),row('shop','shop','แชทกับร้าน','สอบถามหรือส่งไฟล์',V))}
 const variants=['RING','TRACK','TWIN','GRID']
 function pref(k,x){try{return localStorage.getItem('neon3.'+k)||x}catch{return x}}
 function remember(k,x){try{localStorage.setItem('neon3.'+k,x)}catch{}}
@@ -5952,7 +5985,7 @@ async function vault(store){
   const dirs=[privateDir(uid),'/MAPS','/XDF'],got=load('libGot',{})
   const lists=await Promise.all(dirs.map(dir=>LIB.ls(dir)))
   if(epoch!==run||uid!==owner())return
-  rows=lists.flatMap((list,i)=>list.filter(f=>/\.(bin|xdf)$/i.test(f.n)).map(f=>({...f,uid,dir:dirs[i],ext:f.n.slice(-3).toUpperCase(),zone:!i?0:got[f.n]?.t===f.t?2:1}))).sort((a,b)=>b.t-a.t)
+  rows=lists.flatMap((list,i)=>list.filter(f=>/\.(bin|xdf)$/i.test(f.n)).map(f=>({...f,uid,dir:dirs[i],from:got[f.n]?.t===f.t&&got[f.n].model?got[f.n].model+' · '+KINDS.find(k=>k[0]===kindOf(got[f.n].kind))[1]:'',ext:f.n.slice(-3).toUpperCase(),zone:!i?0:got[f.n]?.t===f.t?2:1}))).sort((a,b)=>b.t-a.t)
   draw()
  }catch{msg('เปิดพื้นที่จัดเก็บไม่ได้ ตรวจสอบสิทธิ์และพื้นที่ว่าง',true)}
 }
@@ -5965,7 +5998,7 @@ function draw(){
   rows.forEach((f,i)=>{
    if(f.zone!==z||!f.n.toLowerCase().includes(q)||kind&&kind!==f.ext)return
    count++
-   cards+=tap('v:item'+i,docIcon(f.ext)+'<span class="grow"><b>'+esc(f.n)+'</b><small>'+bytesLabel(f.s)+' · '+new Date(f.t).toLocaleDateString('th-TH')+'</small></span>'+I('down'),'vRow')+
+   cards+=tap('v:item'+i,docIcon(f.ext)+'<span class="grow"><b>'+esc(f.n)+'</b>'+(f.from?'<small class="ice">'+esc(f.from)+'</small>':'')+'<small>'+bytesLabel(f.s)+' · '+new Date(f.t).toLocaleDateString('th-TH')+'</small></span>'+I('down'),'vRow')+
    '<div class="vActions" id="opts'+i+'" hidden>'+action('v:open'+i,z?'เปิดในห้องจูน':'คัดลอกไปห้องจูน','tune','quiet')+action('v:send'+i,'ส่งสำเนาให้ร้าน','send','quiet')+action('v:save'+i,'บันทึกลงเครื่อง','download','quiet')+action('v:del'+i,'ลบจากแอป','trash','quiet')+'</div>'
   })
   return !cards&&z?'':'<div class="vGroup" style="--ink:'+T+'">'+I(['shield','tune','lib'][z])+'<strong>'+title+'</strong></div>'+(cards||'<div class="vEmpty">'+(q||kind?'ไม่พบไฟล์ที่ตรงกัน':'เพิ่มไฟล์ BIN หรือ XDF ได้สูงสุด 4 MB ต่อไฟล์')+'</div>')
