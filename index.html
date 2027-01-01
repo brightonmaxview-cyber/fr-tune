@@ -575,6 +575,14 @@ body.cmode #newsTop,body.cmode #noLink{display:none!important}
 .flq{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:#0c0c0f;overflow:hidden;margin:10px 0}
 .flq div{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:10px;padding:11px 13px;border-top:1px solid #17171c;font-size:14.5px}
 .flq div:first-child{border-top:0}
+.fcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:10px}
+.fcg button{position:relative;padding:0;border:2px solid #25252d;border-radius:10px;background:#0b0b10;overflow:hidden;cursor:pointer;color:var(--dim);font:700 10px var(--num);text-align:center}
+.fcg button img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#05060c}
+.fcg button span{display:block;padding:3px 2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fcg button.on{border-color:var(--red);color:#fff}.fcg button.main{border-color:var(--warn)}
+.fcg button i{position:absolute;top:4px;left:4px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font:800 11px/18px var(--num);font-style:normal;display:none}
+.fcg button.on i{display:block}.fcg button.main i{background:var(--warn);color:#000}
+.fcg button[aria-disabled]{opacity:.35}.fcg button,.fcg img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}.fcg img{pointer-events:none}
 .flq i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--num);font-style:normal;background:#17171c;color:var(--dim)}
 .flq .k i{background:#123a22;color:var(--ok)}.flq .y i{background:#3a2c0c;color:var(--warn)}.flq .r i{background:#3d0f14;color:var(--red2)}
 .flq small{color:var(--dim);font-size:13px;text-align:right}.flq .y small{color:#ffcf7a}.flq .r small{color:#ff8a92}
@@ -1415,6 +1423,14 @@ setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove();},
 </div></div>
 <div class="dim" style="margin-top:16px">บันทึกค่าหน้าปัดและการแจ้งเตือนพร้อมกัน</div>
 <div class="row" style="margin-top:10px"><button class="b r" id="sSave">บันทึกค่าเกจ</button><button class="b o" id="sPeak" data-settings="display">ล้างค่า MIN/MAX</button></div><div class="msg" id="sMsg"></div></div>
+<div class="card hide" data-settings="display" id="fcCard">
+<h2>เลือกหน้าเกจที่ใช้</h2>
+<div class="dim" style="line-height:1.6">แตะเลือกหน้าที่อยากใช้ได้สูงสุด <b id="fcMax">8</b> หน้า จาก 26 แบบ เรียงตามลำดับที่แตะ (ปัดซ้าย/ขวาบนเกจตามลำดับนี้) · แตะหน้าที่เลือกแล้วค้าง = ตั้งเป็นหน้าหลัก ★</div>
+<div class="row" style="margin-top:8px;align-items:center"><span id="fcCount" class="dim">เลือกแล้ว 0/8</span><span style="margin-left:auto" class="dim">หน้าหลัก: <b id="fcMain">TOWER</b></span></div>
+<div class="fcg" id="fcGrid" role="group" aria-label="หน้าเกจ 26 แบบ"></div>
+<div class="row" style="margin-top:10px"><button class="b r" id="fcUp" disabled>อัปโหลดลงเกจ</button><button class="b o s" id="fcReset">ใช้ชุดเริ่มต้น</button></div>
+<div class="msg" id="fcMsg" role="status"></div>
+</div>
 <div data-settings="logo" hidden>
 <div class="card"><h2>โลโก้ตอนเปิดเครื่อง</h2>
 <div class="row"><label class="b s">📷 เลือกรูป<input type="file" id="lgIn" accept="image/*"></label><button class="b s" id="lgMode">เต็มจอ (ตัดขอบ)</button></div>
@@ -1994,16 +2010,26 @@ $('#binList').addEventListener('click',async e=>{
 });
 /* ---- the gauge's SD next to the phone's files (only while linked) ---- */
 let sdOn=[],sdX=[],sdSkip=0;
+function sdReason(reason){
+ const messages={none:'การ์ดไม่ตอบ ตรวจว่าเสียบแน่นแล้วลองใหม่',read:'อ่านการ์ดไม่ได้ ลองตรวจหน้าสัมผัส',ram:'หน่วยความจำเกจไม่พอ รอแล้วลองใหม่',mount:'เปิดระบบไฟล์ไม่ได้',blank:'ไม่พบระบบไฟล์ FAT',format:'ไม่รองรับระบบไฟล์นี้',exfat:'พบ exFAT เกจต้องใช้ FAT32',ntfs:'พบ NTFS เกจต้องใช้ FAT32'};
+ return Object.hasOwn(messages,reason)?messages[reason]:'ไม่พบการ์ด SD';
+}
 async function loadSd(){
  if(LINK&&FL.job){$('#sdInfo2').textContent='กำลังอัดไฟล์อยู่';return;}
  if(!LINK){sdOn=[];sdX=[];sdSkip=0;$('#sdInfo2').textContent='';sdShow();return;}
- try{const a=await getJ('/api/ls?d=/MAPS');sdOn=a.sd?(a.files||[]):[];sdSkip=a.skip||0;$('#sdInfo2').textContent=a.sd?'ว่าง '+kb(a.free*1024):'ไม่พบ SD การ์ด';
-  try{const x=await getJ('/api/ls?d=/XDF');sdX=x.sd?(x.files||[]):[];sdSkip+=x.skip||0;}catch(e){sdX=[];}
+ const id=cfg.id;
+ try{const a=await getJ('/api/ls?d=/MAPS');
+  if(!LINK||cfg.id!==id)return;
+  if(a.sd!==0&&a.sd!==1)throw Error('SD status');
+  Object.assign(cfg,{sd:a.sd,sdw:a.sdw,free:a.free});sdOn=a.sd?(a.files||[]):[];sdSkip=a.skip||0;$('#sdInfo2').textContent=a.sd?'ว่าง '+kb(a.free*1024):sdReason(a.sdw);
+  if(!a.sd){sdX=[];sdShow();return;}
+  try{const x=await getJ('/api/ls?d=/XDF');if(!LINK||cfg.id!==id)return;sdX=x.sd?(x.files||[]):[];sdSkip+=x.skip||0;}catch(e){sdX=[];}
  }catch(e){sdOn=[];sdX=[];sdSkip=0;$('#sdInfo2').textContent='อ่าน SD ไม่ได้';}
  sdShow();
 }
 function sdShow(){
  if(!LINK){$('#sdList').innerHTML='<div class="fe">ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจแล้วไฟล์ใน SD จะขึ้นที่นี่<br><button class="b s" data-link style="margin-top:8px">วิธีเชื่อมต่อ</button></div>';$('#sdXList').innerHTML='<div class="fe">ยังไม่ได้ต่อเกจ</div>';return;}
+ if(cfg.sd===0){$('#sdList').textContent=$('#sdXList').textContent='เชื่อมต่อเกจแล้ว · '+sdReason(cfg.sdw);return;}
  const row=(f,dir)=>fRow(f.n,kb(f.s)+' · แตะ = คัดลอกเข้าแอปแล้วเปิด',false,'take',`<button class="b s o" data-sdel="${dir}/${esc(f.n)}">🗑 ลบออกจาก SD</button>`,dir==='/MAPS'?'sd':'').replace(`data-take="${esc(f.n)}"`,`data-take="${dir}/${esc(f.n)}"`);
  // names with Thai letters (or longer than 39) are on the card but the gauge cannot use them
  const sk=sdSkip?'<div class="fe">มีอีก '+sdSkip+' ไฟล์ใน SD ที่ชื่อมีภาษาไทยหรือยาวเกินไป เกจใช้ไม่ได้ — เปลี่ยนชื่อเป็นภาษาอังกฤษ/ตัวเลขที่คอมพิวเตอร์</div>':'';
@@ -3239,33 +3265,59 @@ const FW_KEY='_fw/update.frup';
 const fwVerOf=b=>new TextDecoder().decode(b.slice(32,48)).replace(/\0[\s\S]*$/,'');
 const fwTarget=b=>Array.from(b.subarray(84,90),x=>x.toString(16).padStart(2,'0')).join('').replace(/^000000000000$/,'');
 const fwId=()=>String((LINK&&cfg.id)||acGaugeLocal()?.id||'').replace(/[:-]/g,'').toLowerCase();
-const fwFits=m=>!m.chip||String(m.chip).toLowerCase()===fwId();
+function fwUser(){
+ if(typeof fbUser!=='undefined'&&fbUser?.uid)return fbUser.uid;
+ return typeof fbKnown!=='undefined'&&!fbKnown?load('acUser',null)?.uid||'':'';
+}
+const fwFits=m=>(!m.mine||!!m.owner&&m.owner===fwUser())&&(!m.chip||String(m.chip).toLowerCase()===fwId());
+const fwKey=m=>m.mine?FW_KEY+'/'+encodeURIComponent(m.owner):FW_KEY;
+const fwPref=uid=>uid?'fwTrial:'+encodeURIComponent(uid):'fwLatest';
+function fwAccountChanged(){
+ if(fwMeta?.mine&&!fwFits(fwMeta)){fwMeta=null;fwReady='';fwStatus='';fwShow();}
+ if(fwTask)fwTask.then(()=>fwLoad());
+}
 async function fwCheckFile(b,m){
  if(!fwValid(b)||!m||fwVerOf(b)!==String(m.ver)||fwTarget(b)!==String(m.chip||'').toLowerCase()||(m.size&&b.length!==Number(m.size)))return false;
- if(m.sha256){
-  const hash=await crypto.subtle.digest('SHA-256',b);
-  if(Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')!==m.sha256.toLowerCase())return false;
- }
- return true;
+ if(!/^[0-9a-f]{64}$/i.test(m.sha256||''))return false;
+ const hash=await crypto.subtle.digest('SHA-256',b);
+ return Array.from(new Uint8Array(hash),x=>x.toString(16).padStart(2,'0')).join('')===m.sha256.toLowerCase();
 }
 async function fwCached(){
  try{
-  const d=await LIB.get(FW_KEY);if(!d)return null;
-  const b=new Uint8Array(d),m=fwMeta;
-  return m&&fwFits(m)&&await fwCheckFile(b,m)&&m===fwMeta?b:null;
+  const m=fwMeta;if(!m||!fwFits(m))return null;
+  const d=await LIB.get(fwKey(m));if(!d)return null;
+  const b=new Uint8Array(d);
+  return m&&fwFits(m)&&await fwCheckFile(b,m)&&m===fwMeta&&fwFits(m)?b:null;
  }catch(e){return null;}
 }
 async function fwAdmin(){
  let m=null;
- try{const {fs,db}=await fbInit();const g=acGaugeLocal(),R=fs.collection(db,'releases');
+ try{const {fs,db}=await fbInit();const g=acGaugeLocal(),R=fs.collection(db,'releases'),uid=fbUser?.uid||'';
+  if(!uid&&fwUser())return undefined;
   const qs=[fs.getDocs(fs.query(R,fs.where('audience','array-contains','all')))];
   if(fbUser)qs.push(fs.getDocs(fs.query(R,fs.where('audience','array-contains',fbUser.uid))));
-  const all=[];(await Promise.all(qs)).forEach(q=>q.forEach(d=>all.push({id:d.id,...d.data()})));
+  const snapshots=await Promise.all(qs);
+  if(snapshots.some(q=>q.metadata?.fromCache)||uid!==(fbUser?.uid||''))return undefined;
+  const all=[];snapshots.forEach(q=>q.forEach(d=>all.push({id:d.id,...d.data()})));
   const t=r=>r.createdAt&&r.createdAt.toMillis?r.createdAt.toMillis():0;
   const fit=all.filter(r=>r.active!==false&&r.file&&(!r.chip||(g&&r.chip===g.id))).sort((a,b)=>t(b)-t(a));
-  if(fit.length){const r=fit[0];m={ver:String(r.ver),chip:r.chip||'',file:r.file,notes:r.notes||'',mine:(r.audience||[]).indexOf('all')<0,date:t(r)?new Date(t(r)).toLocaleDateString('th-TH'):''};}
- }catch(e){}
-
+  if(fit.length){
+   const r=fit[0],mine=!(r.audience||[]).includes('all');
+   if(mine&&(!uid||!r.audience?.includes(uid)))return undefined;
+   let sha256=r.sha256,size=r.size;
+   // Older release documents did not include the digest. Resolve the exact catalog entry.
+   if(!sha256){
+    const base='https://brightonmaxview-cyber.github.io/fr-admin/';
+    const trial=r.file.startsWith(base);
+    const response=await fetch(trial?base+'fw-test.json':'fw-list.json',{cache:'no-store'});
+    if(!response.ok)return undefined;
+    const entry=(await response.json()).find(f=>(trial?base:'')+f.file===r.file&&String(f.ver)===String(r.ver));
+    sha256=entry?.sha256;size=entry?.size;
+   }
+   if(!/^[0-9a-f]{64}$/i.test(sha256||''))return undefined;
+   m={ver:String(r.ver),chip:r.chip||'',file:r.file,notes:r.notes||'',mine,owner:mine?uid:'',sha256,size,date:t(r)?new Date(t(r)).toLocaleDateString('th-TH'):''};
+  }
+ }catch(e){return undefined;}
  return m;
 }
 async function fwPublic(){
@@ -3274,7 +3326,7 @@ async function fwPublic(){
   const r=await fetch('fw.json',{cache:'no-store',signal:c.signal});
   if(!r.ok)return null;
   const j=await r.json();
-  if(j?.ver&&j.file)return {ver:String(j.ver),file:j.file,date:j.date||'',notes:j.name||'',size:j.size,sha256:j.sha256};
+  if(j?.ver&&j.file&&/^[0-9a-f]{64}$/i.test(j.sha256||''))return {ver:String(j.ver),file:j.file,date:j.date||'',notes:j.name||'',size:j.size,sha256:j.sha256};
  }catch(e){}finally{clearTimeout(timer);}
  return null;
 }
@@ -3306,29 +3358,42 @@ async function fwFetch(m){
   b=new Uint8Array(got);let o=0;for(const part of parts){b.set(part,o);o+=part.length;}
  }else b=new Uint8Array(await r.arrayBuffer());
  if(!fwFits(m)||!await fwCheckFile(b,m))throw Error();
- try{await LIB.put(FW_KEY,b.buffer);}catch(e){throw Error('storage');}
+ if(!fwFits(m)||fwMeta!==m)throw Error();
+ try{await LIB.put(fwKey(m),b.buffer);}catch(e){throw Error('storage');}
  }finally{clearTimeout(timer);}
 }
 async function fwRefresh(){
- const prev=load('fwLatest',null);
- if(!fwMeta&&prev?.ver&&fwFits(prev))fwMeta=prev;
+ const uid=fwUser(),trial=uid&&load(fwPref(uid),null),pubSaved=load('fwLatest',null);
  if(fwMeta&&!fwFits(fwMeta)){fwMeta=null;fwReady='';}
+ const prev=trial?.mine&&fwFits(trial)&&(!pubSaved||!fwNewer(pubSaved.ver,trial.ver))?trial:pubSaved;
+ if(prev?.ver&&prev.sha256&&fwFits(prev)&&(!fwMeta||prev.mine&&!fwMeta.mine)){fwMeta=prev;fwReady='';}
  if(fwMeta&&!fwReady&&await fwCached())fwReady=fwMeta.ver;
  fwShow();
  if(navigator.onLine===false||fwActive||document.hidden)return;
  let timer;
- const [pub,admin]=await Promise.all([fwPublic(),Promise.race([fwAdmin(),new Promise(r=>timer=setTimeout(()=>r(null),4500))])]);
+ const [pub,admin]=await Promise.all([fwPublic(),Promise.race([fwAdmin(),new Promise(r=>timer=setTimeout(()=>r(undefined),4500))])]);
  clearTimeout(timer);
- if(fwActive)return;
+ if(fwActive||uid!==fwUser())return;
+ // Only a fresh, successful audience lookup may revoke a cached tester release.
+ if(admin===undefined&&fwMeta?.mine&&(!pub||!fwNewer(pub.ver,fwMeta.ver))){
+  clearTimeout(fwRetry);fwRetry=setTimeout(fwLoad,45000);
+  if(!fwReady)throw Error();
+  return;
+ }
  let m=admin&&fwFits(admin)?admin:null;
  if(pub&&(!m||fwNewer(pub.ver,m.ver)||(pub.ver===m.ver&&!m.chip&&!m.mine)))m=pub;
+ if(uid&&!m?.mine&&(admin!==undefined||pub&&trial&&fwNewer(pub.ver,trial.ver))){
+  store(fwPref(uid),null);
+  if(fwMeta?.mine){fwMeta=null;fwReady='';}
+ }
  if(!m){if(!fwReady)throw Error();return;}
  if(fwMeta&&!fwMeta.mine&&!fwMeta.chip&&fwNewer(fwMeta.ver,m.ver))m=fwMeta;
- if(!fwMeta||['ver','file','chip','sha256'].some(k=>fwMeta[k]!==m[k]))fwReady='';
- fwMeta=m;store('fwLatest',m);
+ if(!fwMeta||['ver','file','chip','sha256','owner','mine'].some(k=>fwMeta[k]!==m[k]))fwReady='';
+ fwMeta=m;store(fwPref(m.mine?uid:''),m);
  if(!fwReady){
   fwStatus='กำลังเตรียม FW '+m.ver+' อัตโนมัติ…';fwShow();
-  if(!await fwCached())await fwFetch(m);
+  if(!await fwCached()){if(m!==fwMeta||!fwFits(m))return;await fwFetch(m);}
+  if(m!==fwMeta||!fwFits(m))return;
   fwReady=m.ver;
  }
  fwStatus='';
@@ -3427,7 +3492,8 @@ async function fwCheckGauge(id){
  if(!c)throw new Error('เกจไม่ตอบ กรุณาตรวจ Wi-Fi ของเกจแล้วลองใหม่');
  if(!id||c.id!==id)throw new Error('ยืนยันเกจเครื่องเดิมไม่ได้ กรุณาต่อ Wi-Fi ของเกจเครื่องเดิม');
  if(!c.fwup||c.flr)throw new Error('เกจยังไม่พร้อมอัปเดต');
- if(!c.sd)throw new Error(FWERR.sd);
+ cfg.sd=c.sd;cfg.sdw=c.sdw;cfg.free=c.free;
+ if(!c.sd)throw new Error(c.sdw?sdReason(c.sdw):FWERR.sd);
  return c;
 }
 async function fwSend(b,id){
@@ -3444,7 +3510,7 @@ async function fwSend(b,id){
    if(!c.fw||!fwNewer(fwVerOf(b),c.fw))throw Error('เกจมีรุ่นนี้หรือใหม่กว่าแล้ว');
    const offset=c.fwtag===tag&&Number.isInteger(c.fwpart)&&c.fwpart>=224&&c.fwpart<blob.size?c.fwpart:0;
    const suffix=offset?'&offset='+offset+'&tag='+tag+'&sum='+flHex(b):'';
-   if(!i&&c.free!=null&&c.free*1024<blob.size-offset+262144)throw new Error('พื้นที่การ์ด SD ไม่พอ กรุณาตรวจสอบการ์ด');
+   if(!i&&c.free>0&&c.free*1024<blob.size-offset+262144)throw new Error('พื้นที่การ์ด SD ไม่พอ กรุณาตรวจสอบการ์ด');
    const labelSend=label+(offset?'ส่งต่อจาก SD':'ส่งไฟล์เข้าเกจ');
    bar('#fwBar',Math.floor(offset*100/blob.size));say('#fwMsg',labelSend+'…');
    await gq(()=>{
@@ -3469,13 +3535,13 @@ $('#fwWifi').onclick=async()=>{
  if(FL.job||FL.on){say('#fwMsg',FWERR.busy,'err');return;}
  if(!LINK){say('#fwMsg','ต่อ Wi-Fi ของเกจก่อน แล้วรอให้ขึ้น “ต่อเกจแล้ว”','err');return;}
  if(!cfg.fwup){say('#fwMsg','เกจนี้ (FW '+(cfg.fw||'?')+') ยังอัปเดตผ่าน Wi-Fi ไม่ได้ — อัปเดตครั้งแรกด้วยสาย USB กับคอมพิวเตอร์','err');return;}
- if(!cfg.sd){say('#fwMsg',FWERR.sd,'err');return;}
+ // fwCheckGauge reads current SD status before every transfer.
  const id=cfg.id,f=await fwCached();
  if(fwActive||!LINK||cfg.id!==id)return;
  if(!f){fwReady='';fwShow();fwLoad();say('#fwMsg','กรุณาต่ออินเทอร์เน็ตเพื่อให้แอปเตรียมไฟล์อีกครั้ง','err');return;}
  const ver=fwVerOf(f);
  if(!cfg.fw){say('#fwMsg','ยังอ่านรุ่นเฟิร์มแวร์ไม่ได้ กรุณาต่อเกจใหม่','err');return;}
- if(!fwNewer(ver,cfg.fw)||FL.job||FL.on||!cfg.sd||!cfg.fwup){fwShow();return;}
+ if(!fwNewer(ver,cfg.fw)||FL.job||FL.on||!cfg.fwup){fwShow();return;}
  fwActive=true;fwBusy(true);fwKeepScreen();
  try{
   bar('#fwBar',0);say('#fwMsg','กำลังตรวจเกจก่อนส่งไฟล์…');
@@ -3492,13 +3558,17 @@ $('#fwWifi').onclick=async()=>{
  }catch(e){bar('#fwBar',null);say('#fwMsg',e.message||'ส่งไฟล์ไม่สำเร็จ','err');fwFinish();}};
 // the gauge restarts into its update mode (its screen shows %), then the new program: wait for its answer on the gauge Wi-Fi
 function fwWait(id,ver,previous){
- const t0=Date.now();let gone=false;
+ const t0=Date.now();let gone=false,confirmed=0;
  const end=(t,c)=>{bar('#fwBar',null);say('#fwMsg',t,c);fwFinish();};
  const tick=async()=>{
   const s=Math.round((Date.now()-t0)/1000);let c=null;
   try{const r=await gFetch('/cfg',null,3000,true);if(r.ok)c=await r.json();}catch(e){}
   if(!c)gone=true;
   if(c&&c.id!==id){end('เชื่อมต่อเกจคนละเครื่อง กรุณากลับไปตรวจเกจเดิม','err');return;}
+  // Some SD cards cannot provide RESULT.TXT after reboot. Confirm the same
+  // device and the new running version on two consecutive polls.
+  confirmed=c&&c.fw===ver&&ver!==previous&&!c.fwr?confirmed+1:0;
+  if(confirmed>=2){cfg={...cfg,...c};linkCfg(c);fwShow();end('ตรวจสอบแล้ว เกจใช้ FW '+ver+' อยู่ (ไม่มีบันทึกผลจาก SD)','ok');return;}
   if(c&&(gone||c.fw!==previous)&&c.fwr){
    if(/^OK/.test(c.fwr)&&c.fw!==ver){end('เกจรายงาน FW '+c.fw+' ต่างจากไฟล์ FW '+ver+' กรุณาตรวจสอบก่อนอัปเดตอีกครั้ง','err');return;}
    if(/^OK/.test(c.fwr)){cfg={...cfg,...c};linkCfg(c);fwShow();end('อัปเดตเสร็จ ✓ เกจเป็น FW '+c.fw+' แล้ว','ok');return;}
@@ -3528,7 +3598,7 @@ function fbInit(){
   au.onAuthStateChanged(auth,u=>{
    const was=fbUser&&fbUser.uid;fbUser=u;fbKnown=true;
    if(u)store('acUser',{uid:u.uid,email:u.email||''});else{['acUser','linkSent','acProf','acOk'].forEach(k=>localStorage.removeItem(k));}
-   if(!u||was!==u.uid){chatStop();accStop();grpStop();profKnown=false;}
+   if(!u||was!==u.uid){fwAccountChanged();chatStop();accStop();grpStop();profKnown=false;}
    acShow();
    if(u){acPing(true);accWatch();acLic();chatWatch();acRestore().then(()=>gateSync());}
    newsLoad();ctLoad();fwLoad();gateSync();});
@@ -3676,7 +3746,7 @@ $('#gate').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(
 async function acSignOut(){
  if(!confirm('ออกจากระบบ?'))return;
  try{const {au,auth}=await fbInit();await au.signOut(auth);}
- catch(e){['acUser','acProf','acOk'].forEach(k=>localStorage.removeItem(k));fbKnown=true;fbUser=null;acShow();gateSync();}}
+ catch(e){['acUser','acProf','acOk'].forEach(k=>localStorage.removeItem(k));fbKnown=true;fbUser=null;fwAccountChanged();acShow();gateSync();}}
 // approval by the shop: access/{uid} (admin writes it) - live, so the app opens the moment the shop approves
 function accWatch(){
  if(!FB||!fbUser||accUnsub)return;const {fs,db}=FB,uid=fbUser.uid;
@@ -4188,6 +4258,16 @@ function flStop(t,s,retry,upd){FL.err={t,s,retry,upd};flStep('stop');}
 async function flGo(){
  const my=++FL.tk,gone=()=>my!==FL.tk||!FL.on;
  if(!cfg.fl)return flStop('เกจต้องอัปเดตก่อน','การอัดผ่านแอปใช้ได้ตั้งแต่เฟิร์มแวร์ 6.1 (เกจตัวนี้ '+(cfg.fw||'รุ่นเก่า')+') อัปเดตผ่าน Wi-Fi ได้ที่หน้า ตั้งค่า',false,true);
+ // FW 6.23: a file from the app goes into the gauge's own flash (no SD card needed) when the gauge has room for it
+ FL.in=FL.src==='app'&&cfg.gs===1&&!!FL.data&&FL.data.length<=(cfg.gcap||0);
+ if(FL.in)return flGoIn(my,gone);
+ if(cfg.sd===0){
+  const id=cfg.id;
+  try{const c=await getJ('/cfg');if(gone())return;
+   if(!LINK||!id||c.id!==id)return flStop('ยืนยันเกจเดิมไม่ได้','ต่อเกจเดิมแล้วลองใหม่',true);
+   cfg.sd=c.sd===1?1:0;cfg.sdw=c.sdw;cfg.free=c.free;
+  }catch(e){if(gone())return;return flStop('ตรวจการ์ดไม่ได้','ตรวจ Wi-Fi ของเกจแล้วลองใหม่',true);}
+ }
  if(cfg.sd===0)return flStop('ไม่พบการ์ด SD ในเกจ','ใส่การ์ด SD แล้วลองใหม่ เพราะเกจอ่านไฟล์จากการ์ดตอนอัด',true);
  flStep('send');const ask=()=>postJ('/api/flash',{a:'open',p:FL.n}),bad=j=>{
   if(j.msg==='busy')return flStop('เกจกำลังทำงานอื่นอยู่','รอสักครู่ หรือกลับไปหน้าเกจก่อน แล้วลองใหม่',true);
@@ -4214,6 +4294,30 @@ async function flGo(){
   if(!j||!j.ok)return bad(j||{});
   if(FL.src==='app'&&j.crc!==FL.crc)return flStop('ไฟล์ที่เกจได้รับไม่ครบ','ยังไม่มีอะไรถูกอัด กดลองใหม่เพื่อส่งไฟล์อีกครั้ง',true);
   FL.crc=j.crc;FL.st=j;if(j.st==='run'||j.st==='done')return flResume(j);flStep('check');
+ }catch(e){if(!gone()){if(LINK)flStop('ส่งไฟล์ไม่สำเร็จ',e.message||'การเชื่อมต่อหลุด',true);else flStep('link');}}}
+// the file kept inside the gauge: the gauge saves it, reads it back and checks its CRC before it reports "saved";
+// then it is opened like a file of the SD card and checked again (same flasher, same checks, nothing skipped)
+async function flGoIn(my,gone){
+ const P='/GAUGE/';
+ flStep('send');
+ try{let j=null;
+  if(!is83(FL.n)){FL.n=shortName(FL.n)+'.BIN';$('#flF').textContent=FL.n;}
+  const ask=()=>postJ('/api/flash',{a:'open',p:P+FL.n});
+  const ls=await getJ('/api/ls?d=/GAUGE');if(gone())return;
+  const old=(ls.files||[])[0],same=old&&old.n===FL.n&&old.s===FL.data.length&&old.c===FL.crc;
+  if(!same){
+   const u=await upload('/api/put?p='+P+FL.n,new Blob([FL.data]),p=>{FL.tgt=p;});if(gone())return;
+   if(!u.ok)return flStop('เกจเก็บไฟล์ไม่สำเร็จ',u.msg==='busy'?'เกจกำลังอัดไฟล์อยู่ รอให้เสร็จก่อน':u.msg==='size'?'ไฟล์ใหญ่เกินที่เกจเก็บได้':u.msg==='store'?'เกจเครื่องนี้ยังไม่มีที่เก็บในเครื่อง':'ลองใหม่อีกครั้ง',true);
+  }
+  FL.tgt=100;j=await ask();
+  for(let k=0;k<3&&j&&j.ok&&j.st==='check'&&j.block==='read'&&j.fe==='ram'&&!gone();k++){await new Promise(z=>setTimeout(z,1500));if(gone())return;j=await ask();}
+  if(gone())return;
+  if(!j||!j.ok){
+   if(j&&j.msg==='busy')return flStop('เกจกำลังทำงานอื่นอยู่','รอสักครู่ หรือกลับไปหน้าเกจก่อน แล้วลองใหม่',true);
+   if(j&&j.msg==='nofile')return flStop('ไฟล์ในเกจไม่ครบ','ยังไม่มีอะไรถูกอัด กดลองใหม่เพื่อส่งไฟล์อีกครั้ง',true);
+   return flStop('เกจไม่ตอบ','ขยับมือถือเข้าใกล้เกจ แล้วลองใหม่',true);}
+  if(j.crc!==FL.crc)return flStop('ไฟล์ที่เกจได้รับไม่ครบ','ยังไม่มีอะไรถูกอัด กดลองใหม่เพื่อส่งไฟล์อีกครั้ง',true);
+  FL.st=j;if(j.st==='run'||j.st==='done')return flResume(j);flStep('check');
  }catch(e){if(!gone()){if(LINK)flStop('ส่งไฟล์ไม่สำเร็จ',e.message||'การเชื่อมต่อหลุด',true);else flStep('link');}}}
 // held for 2 s: the gauge starts; from here on it does not need the phone
 async function flFire(){
@@ -4998,8 +5102,8 @@ async function loadCfg(){
  syncBike(null);
  try{const c=await getJ('/cfg');cfg={...cfg,...c};syncBike(c);
   $('#wS').value=c.ssid||'';$('#wP').value=c.pass||'';$('#sShift').value=c.shift;$('#sScale').value=c.scale;$('#sBri').value=c.bright;$('#sEct').value=c.ectHot;$('#sBat').value=c.battLow;
-  $('#sFl').checked=!!c.flash;$('#sFlip').checked=!!c.flip;for(const o of $('#sStyle').options)o.hidden=o.disabled=+o.value>20?!fwNewer(c.fw,"6.12"):+o.value===20?!fwNewer(c.fw,"6.8"):+o.value>9&&!(parseFloat(c.fw)>=6);$('#sStyle').value=c.style;
-  $('#info').innerHTML=`เฟิร์มแวร์ ${esc(c.fw||'-')} · ${esc(c.model||'')}<br>SD การ์ด: ${c.sd?'พร้อม · ว่าง '+kb(c.free*1024):'ไม่พบ'}<br>ECM ID: ${esc(c.ecm||'-')}`;
+  $('#sFl').checked=!!c.flash;$('#sFlip').checked=!!c.flip;for(const o of $('#sStyle').options)o.hidden=o.disabled=+o.value>20?!fwNewer(c.fw,"6.12"):+o.value===20?!fwNewer(c.fw,"6.8"):+o.value>9&&!(parseFloat(c.fw)>=6);if(Array.isArray(c.fo))for(const o of $('#sStyle').options)o.hidden=o.disabled=!c.fo.includes(+o.value);$('#sStyle').value=c.style;fcSync(c);
+  $('#info').innerHTML=`เฟิร์มแวร์ ${esc(c.fw||'-')} · ${esc(c.model||'')}<br>SD การ์ด: ${c.sd?(c.free>0?'พร้อม · ว่าง '+kb(c.free*1024):'อ่านพื้นที่ว่างไม่ได้ (ปิดเปิดเกจแล้วลองใหม่)') :esc(sdReason(c.sdw))}<br>ECM ID: ${esc(c.ecm||'-')}`;
   licShow(c);
  }catch(e){$('#info').textContent=!LINK?'ยังไม่ได้ต่อเกจ — ต่อ Wi-Fi ของเกจก่อน แล้วค่าจะขึ้นเอง':'ติดต่อเกจไม่ได้';}
 }
@@ -5015,6 +5119,61 @@ $('#sSave').onclick=async()=>{
  say('#sMsg',j.ok?'บันทึกค่าเกจแล้ว ✓':'บันทึกไม่สำเร็จ',j.ok?'ok':'err');loadCfg();
 };
 $('#sPeak').onclick=async()=>{const j=await postJ('/set',{peak:1});say('#sMsg',j.ok?'ล้างค่า MIN/MAX แล้ว':'ไม่สำเร็จ',j.ok?'ok':'err');};
+/* gauge pages (FW 6.23): all 26 are in the gauge; the user picks up to 8 for the swipe and the main page (TOWER the
+   first time). Only the choice goes to the gauge. The previews (faces/fNN.png) are kept in the phone (cache fr-faces-*),
+   so the picker also works on the gauge Wi-Fi, which has no internet. */
+const FC={list:null,sel:[],main:17,cache:'fr-faces-2',busy:false,touched:false};
+async function fcLoad(){
+ if(FC.list)return FC.list;
+ let j=null;
+ try{const r=await fetch('faces/faces.json',{cache:'no-store'});if(r.ok)j=await r.clone().json();
+  if(j&&window.caches){const c=await caches.open(FC.cache);await c.put('faces/faces.json',r);
+   for(const f of j.faces){const u='faces/f'+String(f.id).padStart(2,'0')+'.png';if(await c.match(u))continue;try{const x=await fetch(u,{cache:'no-store'});if(x.ok)await c.put(u,x);}catch(e){}}}
+ }catch(e){}
+ if(!j&&window.caches){try{const m=await caches.match('faces/faces.json');if(m)j=await m.json();}catch(e){}}
+ if(!j)j={max:8,main:17,faces:['RING','ARC','BAR','DIGIT','TWIN','CLEAN','GRID','SHIFT','AFR','ENGINE','BLAZE','TRACK','CLUSTER','NITRO','STEALTH','SPRINT','DUAL','TOWER','TRIPLE','PIT','Data Live','VELOCITY','APEX','HORIZON','VECTOR','NIGHT'].map((name,id)=>({id,name}))};
+ FC.list=j;return j;
+}
+function fcName(id){const f=FC.list&&FC.list.faces.find(x=>x.id===id);return f?f.name:'#'+(id+1);}
+function fcDraw(){
+ const g=$('#fcGrid');if(!FC.list)return;
+ const max=FC.list.max||8,full=FC.sel.length>=max;
+ g.innerHTML=FC.list.faces.map(f=>{const k=FC.sel.indexOf(f.id),on=k>=0,main=on&&f.id===FC.main;
+  return `<button type="button" data-fc="${f.id}" class="${on?'on':''}${main?' main':''}" aria-pressed="${on}" ${!on&&full?'aria-disabled="true"':''}><i>${main?'★':k+1}</i><img loading="lazy" alt="" src="faces/f${String(f.id).padStart(2,'0')}.png"><span>${esc(f.name)}</span></button>`;}).join('');
+ $('#fcCount').textContent='เลือกแล้ว '+FC.sel.length+'/'+max;$('#fcMax').textContent=max;
+ $('#fcMain').textContent=FC.sel.includes(FC.main)?fcName(FC.main):'-';
+ $('#fcUp').disabled=FC.busy||!LINK||!FC.sel.length||!FC.sel.includes(FC.main);
+}
+async function fcSync(c){
+ $('#fcCard').classList.toggle('hide',!c.fs);               // older firmware: every page, no choice
+ if(!c.fs)return;
+ await fcLoad();
+ // the gauge always shows 1..8 pages: its standard set (TOWER main) until the user has chosen
+ if(!FC.touched){if(Array.isArray(c.fo)&&c.fo.length){FC.sel=c.fo.slice();FC.main=c.fm;}else{FC.sel=[FC.list.main??17];FC.main=FC.sel[0];}}
+ fcDraw();
+ if(!c.fp&&!FC.touched&&!$('#fcMsg').textContent)say('#fcMsg','เกจใช้ชุดเริ่มต้นอยู่ — แตะหน้าที่ไม่ใช้เพื่อเอาออก แล้วเลือกหน้าที่ชอบแทน','');
+}
+let fcHold=0;
+$('#fcGrid').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-fc]');if(!b)return;const id=+b.dataset.fc;
+ clearTimeout(fcHold);fcHold=setTimeout(()=>{fcHold=-1;if(FC.sel.includes(id)){FC.main=id;FC.touched=true;fcDraw();}},550);});
+$('#fcGrid').addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;
+ if(fcHold===-1){fcHold=0;return;}clearTimeout(fcHold);
+ const id=+b.dataset.fc,k=FC.sel.indexOf(id);FC.touched=true;
+ if(k>=0){FC.sel.splice(k,1);if(FC.main===id)FC.main=FC.sel[0]??-1;}
+ else if(FC.sel.length<(FC.list.max||8)){FC.sel.push(id);if(!FC.sel.includes(FC.main))FC.main=id;}
+ else{say('#fcMsg','เลือกครบ '+FC.sel.length+' หน้าแล้ว — แตะหน้าที่ไม่ใช้เพื่อเอาออกก่อน','err');return;}
+ say('#fcMsg','ยังไม่ได้ส่งลงเกจ — กดอัปโหลดลงเกจ','');fcDraw();});
+$('#fcGrid').addEventListener('pointercancel',()=>{clearTimeout(fcHold);fcHold=0;});   // scrolling the page is not a long press
+$('#fcGrid').addEventListener('contextmenu',e=>e.preventDefault());
+$('#fcUp').onclick=async()=>{
+ if(FC.busy)return;FC.busy=true;fcDraw();
+ const j=await postJ('/api/faces',{o:FC.sel.join(','),m:FC.main});
+ if(j.ok){FC.touched=false;say('#fcMsg','บันทึกแล้ว ✓ เกจแสดง '+FC.sel.length+' หน้า เปิดหน้าหลัก '+fcName(FC.main)+' ให้เลย','ok');}
+ else say('#fcMsg',j.msg==='busy'?'เกจกำลังทำงานอื่นอยู่ — รอสักครู่แล้วลองใหม่':'บันทึกไม่สำเร็จ — ลองใหม่อีกครั้ง','err');
+ FC.busy=false;loadCfg();
+};
+$('#fcReset').onclick=async()=>{if(!confirm('กลับไปใช้ชุดเริ่มต้น 8 หน้า (หน้าหลัก TOWER)?'))return;
+ const j=await postJ('/api/faces',{a:'clear'});FC.touched=false;say('#fcMsg',j.ok?'กลับไปใช้ชุดเริ่มต้น 8 หน้าแล้ว':'ไม่สำเร็จ',j.ok?'ok':'err');loadCfg();};
 /* logo (RGB565 big endian, 320x240 - same as the gauge expects) */
 const lc=$('#lgCv'),lx=lc.getContext('2d');let lImg=null,lCover=true;
 function lDraw(){lx.fillStyle='#000';lx.fillRect(0,0,320,240);if(!lImg){lx.fillStyle='#333';lx.font='bold 16px sans-serif';lx.textAlign='center';lx.fillText('ตัวอย่างบนจอเกจ',160,125);return;}
@@ -5143,14 +5302,23 @@ function appInit(){
  if((location.protocol==='https:'||location.hostname==='localhost')&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 // app ⇄ gauge over https: found by itself every 3 s; 3 missed live values in a row = gone
-let linkBusy=false, discovery=null;
+let linkBusy=false, discovery=null, linkIssue='';
 const installingCa=()=>wzI===2&&wzOn();
 async function linkTry(){
  if(fwActive||LINK||linkBusy||document.hidden||installingCa())return;
  linkBusy=true;discovery=new AbortController();
- try{const r=await gFetch('/cfg',null,4000,true,discovery);if(r.ok){const c=await r.json();if(discovery.signal.aborted||installingCa())return;cfg={...cfg,fl:0,flr:0,bike:null,bikeDetected:null,...c};linkUp(c);}}catch(e){}
- finally{linkBusy=false;discovery=null;}
- if(!LINK&&wzOn()&&!installingCa()){wzTry++;wzDraw();}
+ try{
+  let r=await gFetch('/cfg?quick=1',null,10000,true,discovery);
+  if(r.status===404&&!discovery.signal.aborted)r=await gFetch('/cfg',null,10000,true,discovery);
+  if(!r.ok){linkIssue=r.status===503?'เกจกำลังทำงานอยู่ จะลองใหม่อัตโนมัติ':'เกจตอบ HTTP '+r.status;return;}
+  const c=await r.json();
+  if(discovery.signal.aborted||installingCa())return;
+  if(!c?.id||!c.fw||c.ok===false){linkIssue='ข้อมูลเกจไม่ครบ จะลองใหม่';return;}
+  linkIssue='';cfg={...cfg,fl:0,flr:0,bike:null,bikeDetected:null,...c};linkUp(c);
+ }catch(e){if(!LINK)linkIssue=discovery.signal.aborted?'เกจตอบช้า กำลังลองใหม่':'ยังติดต่อเกจผ่าน HTTPS ไม่ได้';}
+ finally{linkBusy=false;discovery=null;
+  if(!LINK&&wzOn()&&!installingCa()){wzTry++;wzDraw();}
+ }
 }
 function linkUp(c){
  lastAfrAt=null;prevS=null;
@@ -5266,8 +5434,8 @@ function wzDraw(){
   }
  }else{
   h='<div class="wzh">④ ทดสอบการเชื่อมต่อ</div>';
-  if(LINK)h+=box('ok','<b style="font-size:17px">✓ ต่อเกจสำเร็จ พร้อมใช้งาน</b><br>ครั้งต่อไป: แค่ต่อ Wi-Fi ของเกจ แล้วเปิดแอป — แอปต่อให้เอง');
-  else h+=box('warn','กำลังค้นหาเกจ...'+(wzTry?' (ลองแล้ว '+wzTry+' ครั้ง)':''))+(wzTry>=2?'<div class="dim" style="margin:0 0 6px">ยังไม่เจอ ลองเช็ค:</div>'+li(['มือถือต่อ Wi-Fi ตามชื่อบนจอเกจอยู่ (ขั้นที่ ②)','ติดตั้งใบรับรอง และเปิดความเชื่อถือแล้ว (ขั้นที่ ③)','ถ้ามือถือถามขอเข้าถึง <i>อุปกรณ์ในเครือข่าย</i> — กด <b>อนุญาต</b>','หาก Safari เตือนว่าเว็บไซต์อาจปลอม ให้หยุดและตรวจสอบใบรับรองกับร้าน']):'');
+  if(LINK)h+=box('ok','<b style="font-size:17px">✓ ต่อเกจสำเร็จ</b><br>'+(cfg.sd===0?'SD: '+sdReason(cfg.sdw)+'<br>':'')+'ครั้งต่อไป: แค่ต่อ Wi-Fi ของเกจ แล้วเปิดแอป — แอปต่อให้เอง');
+  else h+=box('warn',(linkIssue||'กำลังค้นหาเกจ...')+(wzTry?' (ลองแล้ว '+wzTry+' ครั้ง)':''))+(wzTry>=2?'<div class="dim" style="margin:0 0 6px">ยังไม่เจอ ลองเช็ค:</div>'+li(['มือถือต่อ Wi-Fi ตามชื่อบนจอเกจอยู่ (ขั้นที่ ②)','ติดตั้งใบรับรอง และเปิดความเชื่อถือแล้ว (ขั้นที่ ③)','ถ้ามือถือถามขอเข้าถึง <i>อุปกรณ์ในเครือข่าย</i> — กด <b>อนุญาต</b>','หาก Safari เตือนว่าเว็บไซต์อาจปลอม ให้หยุดและตรวจสอบใบรับรองกับร้าน']):'');
  }
  $('#wzB').innerHTML=h;
  $('#wzP').disabled=wzI===0;
